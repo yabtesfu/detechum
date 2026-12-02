@@ -681,6 +681,32 @@ rule of §2 changes, except where item 4 says so.
    nonnative false positive rate on the held out folds is not above that of GPTTrace alone. The head's log
    odds replace the raw score in calibration. Extracting the features is one GPTTrace pass per text, about one
    night for the texts of train.
+   *Fixed on 28 Nov 2026, before any result of the head was seen* (`eval/extract_features.py`,
+   `eval/train_head.py`):
+   * The pooled vector is the input of GPTTrace's classifier head, which pools by mean. In a check on 16 texts
+     the score saved with it equalled the eval_v2 score, and the head applied to it gave the score back to
+     within 3e-5.
+   * Train is every text of `eval/manifests` and `eval/manifests_v2` with at least 150 words. The positive
+     class is every text not written by a person alone, attacked and AI edited texts included.
+   * The two classes carry the same total weight; within the human class a nonnative text weighs
+     `w_nonnative` times as much as the others.
+   * Grid: penalty 1e-4, 1e-3, 1e-2, 1e-1 or 1 (on the weighted mean log loss of standardized features),
+     `w_nonnative` 1, 2 or 4. Five folds of groups, seeded from run.SEED.
+   * On student essays, at the threshold that flags 1% of the human essays of the held out scores, the
+     setting with the highest true positive rate (AI essays not attacked) is chosen among those whose
+     nonnative flag rate is not above that of GPTTrace alone. Ties go to the larger penalty. If none
+     qualifies, no head is fitted and eval_plan_v3 uses GPTTrace alone.
+
+   *Result of 2 Dec 2026* (`results/head_v3/cv.json`): 17,386 texts of train in 6,143 groups. **No setting
+   qualifies, so no head is fitted and eval_plan_v3 uses GPTTrace alone.** On the held out student essays,
+   GPTTrace alone catches 92.3% of the AI essays (3,565 of 3,863) and flags 3 of 6,475 nonnative essays. Every
+   setting catches more, 93.8% to 96.8%, and flags more nonnative essays, 13 (penalty 1, `w_nonnative` 4) to 68.
+   A larger penalty and a larger `w_nonnative` each lowered the count, and no setting came near 3. Both scores
+   flag 1% of the human essays, but GPTTrace alone spends almost all of that share on writers of unknown
+   background (72 of 978), while every head moves part of it onto nonnative writers. These are texts already
+   seen in eval_v1 and eval_v2, so the result says no more than that the head is not worth a rehearsal. The
+   rule is not changed and the grid is not widened after this result; any other attempt needs its own rule,
+   written before it is run.
 3. **Adoption rule, the same as for Desklib (§10).** On the rehearsal halves of the new calib, student essays,
    at the threshold that flags 1% of the human essays of the fitting half, the head is adopted only if its true
    positive rate is higher than that of GPTTrace alone, the 95% upper bound of its nonnative flag rate is at
