@@ -732,6 +732,23 @@ rule of §2 changes, except where item 4 says so.
      No score of these essays has been computed.
    * Polished human essays of known and unknown writers, so that the calibration learns not to flag them.
    * Native human essays beyond the 336 of BAWE, so that M3 has power on its own.
+
+   *Fetched on 3 Dec 2026, before any of its texts was scored:* **ICNALE Written Essays v2.6**
+   (language.sakura.ne.jp/icnale; `ICNALE_WE_2.6.zip`, 19,732,286 bytes, SHA 256 `fbf4ef4b…07ca1c00`, download
+   approved by the owner). Terms of use: no reproduction or redistribution, and the ICNALE Guide (Ishikawa
+   2023) is cited. The essays never enter git; only scores and counts are published. The zip is locked with
+   the password of a registered user, so the owner unzips it. Loader: `corpora.icnale`.
+   * Two essays per writer, on a part-time job for college students and on smoking in restaurants, of 200 to
+     300 words, written under the same conditions in every region. All are at least 150 words.
+   * 5,571 essays of 2,798 writers: 3,779 of learners in EFL regions (China, Indonesia, Japan, Korea, Taiwan,
+     Thailand), 1,392 of learners in ESL regions (Hong Kong, Pakistan, the Philippines, Singapore) and 400 of
+     English native speakers. The level of each learner is a CEFR band (A2 to B2).
+   * 5,568 essay files are dated 2012 in the zip and 3 dated 2013. 29 files were changed in January 2024; they
+     are left out, since they cannot be shown to be untouched by AI.
+   * Split rule, fixed now: every essay of a writer goes to the same split. Within each region the writers are
+     shuffled with the seed `{run.SEED}/icnale/{region}` and dealt to the smaller split, as in eval_v1, so that
+     calib and test each hold about half of every region. ESL and EFL writers are reported apart, because ESL
+     writers write more fluently and are the harder case for a detector.
 6. **Test discipline.** The scores of test texts are not summarized before the tag. `score_corpora.py --splits
    calib` scores calib first; test is scored after the tag. This prevents the pooled look recorded in §10.
 
@@ -750,5 +767,10 @@ Open questions for the project owner before any data is fetched:
     rehearsal will show how many before the tag.
   * **Writers of unknown background are a writer group of their own**, with its own claim of 1% or lower when
     it has 300 texts, as for the other groups.
-* Which data sources of item 5 to fetch, once each is listed with its size and license.
+* Which data sources of item 5 to fetch, once each is listed with its size and license. *3 Dec 2026:* ICNALE
+  is fetched (item 5). Listed and not fetched: LOCNESS (native, application form, non-commercial use),
+  Uppsala Student English (advanced Swedish learners, research use), MICUSP (polished university papers,
+  browsing only) and PELIC (CC BY-NC-ND 4.0, mostly under 150 words). Rejected: Write & Improve 2024 and
+  CLC FCE (their terms bar published statistics without written consent), ICLE (paid), EFCAMDAT (nationality,
+  not first language).
 * Whether to write Claude essays for test again, at about 250,000 tokens per 100 essays.
