@@ -190,6 +190,37 @@ def dactyl(root: Path) -> list[dict]:
     return out
 
 
+ICNALE_ESL = {"HKG", "PAK", "PHL", "SIN"}  # English as a second language; the other six regions are EFL
+ICNALE_TOPICS = {"PTJ0": "part-time job", "SMK0": "smoking"}
+CHATGPT_RELEASE = (2022, 11, 30)
+
+
+def icnale(root: Path) -> list[dict]:
+    """The Written Essays v2.6 of ICNALE (plan §11, item 5): two essays of 200 to 300 words per writer, by
+    Asian learners of English in ten regions and by English native speakers (ENS).
+
+    The zip is locked; the owner unzips it into `root`, and only its file dates are read from the zip. An
+    essay whose file was changed after the release of ChatGPT is left out (29 files dated January 2024),
+    since it cannot be shown to be untouched by AI. Both essays of a writer share one group. The level is the
+    CEFR band of a learner; for ENS it is the corpus's type code (XX_1 is college students).
+    """
+    folder = root / "ICNALE_WE_2.6" / "WE_0_Unclassified_Unmerged"
+    with zipfile.ZipFile(root / "ICNALE_WE_2.6.zip") as archive:
+        changed = {Path(i.filename).name for i in archive.infolist() if i.date_time[:3] > CHATGPT_RELEASE}
+    out = []
+    for path in sorted(folder.glob("WE_*.txt")):
+        if path.name in changed:
+            continue
+        _, region, task, number, *level = path.stem.split("_")
+        writer = "native" if region == "ENS" else "esl" if region in ICNALE_ESL else "efl"
+        out.append(_record(path.read_text(encoding="utf-8-sig"), "icnale", path.stem, "human",
+                           "native" if writer == "native" else "nonnative", "student_essay", None,
+                           f"writer/{region}_{number}", "ICNALE terms of use (no redistribution)",
+                           "2013 or earlier (file dates)", region=region, writer_type=writer,
+                           level="_".join(level), topic=ICNALE_TOPICS[task]))
+    return out
+
+
 def generated(root: Path, name: str, flags=()) -> list[dict]:
     """Essays written for this project from `essay_tasks` (plan §10), with their records.jsonl."""
     out = []
