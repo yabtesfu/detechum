@@ -801,9 +801,10 @@ rule of §2 changes, except where item 4 says so.
    calib` scores calib first; test is scored after the tag. This prevents the pooled look recorded in §10.
    *Deviation, 4 Dec 2026:* a test scoring process started before `eval_plan_v3` existed and was paused
    after 160 of 3,480 test texts. The committed `results/eval_v3/scores.jsonl` holds 3,491 calib rows and
-   those 160 early test rows, without labels. The freeze review checked their hashes and count without
-   inspecting their score values. The owner approved recording the deviation and freezing the rules
-   unchanged. The rehearsal used only the original calib rows; their complete file prefix still matches
+   those 160 early test rows, without labels. Initial freeze checks used their hashes and count. A later
+   verification command accidentally printed a diff containing the score file. No test performance metrics
+   were calculated from those rows, and the owner-approved rules remain unchanged. The rehearsal used only
+   the original calib rows; their complete file prefix still matches
    the scores hash in the rehearsal metrics. Remaining test scoring must wait until after the tag.
 
 Not covered still: commercial humanizers, light human edits, revision mode (§3), the RAID submission (§5), the
