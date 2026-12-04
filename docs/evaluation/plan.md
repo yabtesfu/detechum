@@ -797,18 +797,14 @@ rule of §2 changes, except where item 4 says so.
    * *Rehearsal, 4 Dec 2026* (`run_v3.py --rehearsal`, half of the calib groups standing in for test): AI
      295 of 298 labelled as AI, human 8 of 1,373, M3 passed (nonnative 7 of 1,295, upper bound 1.1%).
      Checks (a) and (b) came out positive on this half, as expected, since the hypothesis came from calib.
-   * *Timing deviation, 4 Dec 2026:* a test scoring process started before `eval_plan_v3` existed and
-     appended 160 test scores to `results/eval_v3/scores.jsonl`. It was paused before the freeze. The freeze
-     review checked their hashes and count without inspecting their score values. The owner approved
-     recording this deviation and freezing the rules unchanged. The committed scores therefore contain
-     3,491 calib rows and 160 early test rows. The rehearsal used only the original calib rows; their
-     complete file prefix still matches the scores hash recorded in the rehearsal metrics.
 6. **Test discipline.** The scores of test texts are not summarized before the tag. `score_corpora.py --splits
    calib` scores calib first; test is scored after the tag. This prevents the pooled look recorded in §10.
-   *Deviation, 4 Dec 2026:* the scoring of test was started about 20 minutes before the tag, by mistake, and
-   stopped after 160 of the 3,480 test texts. Their raw scores were written to `results/eval_v3/scores.jsonl`
-   with no label. No score of a test text was read, summarized or used, and nothing in this plan was changed
-   because of them; only their number was counted. They are kept, and the scoring continues after the tag.
+   *Deviation, 4 Dec 2026:* a test scoring process started before `eval_plan_v3` existed and was paused
+   after 160 of 3,480 test texts. The committed `results/eval_v3/scores.jsonl` holds 3,491 calib rows and
+   those 160 early test rows, without labels. The freeze review checked their hashes and count without
+   inspecting their score values. The owner approved recording the deviation and freezing the rules
+   unchanged. The rehearsal used only the original calib rows; their complete file prefix still matches
+   the scores hash in the rehearsal metrics. Remaining test scoring must wait until after the tag.
 
 Not covered still: commercial humanizers, light human edits, revision mode (§3), the RAID submission (§5), the
 probe set (§6) and latency.
