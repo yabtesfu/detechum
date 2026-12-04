@@ -766,6 +766,26 @@ rule of §2 changes, except where item 4 says so.
      ICNALE, the statement for `olmo_icnale` and the whole source for `olmo_essays`, each shuffled with the
      seed `{run.SEED}/{stratum}`. Texts under 150 words stay in the manifests and are left out by the
      minimum length when scored.
+   * *Look at calib, 4 Dec 2026* (`eval/check_shipped_v3.py`, `results/eval_v3/shipped_on_calib.json`): the
+     shipped detector (GPTTrace with the student essay calibration of eval_v2) on calib, texts of 150 words
+     or more. AI: 586 of 591 OLMo essays labelled "Likely AI written or AI edited" (99.2%). Human: 20 of
+     2,786 (0.7%); EFL 14 of 1,890, ESL 5 of 696, native 1 of 200. Chinese learners: 13 of 397 (3.3%, upper
+     bound 5.5%); the other five EFL regions 1 of 1,493. Reading the Chinese essays of the highest scores
+     showed memorized exam templates. With the phrase list below, chosen after reading them, Chinese essays
+     hold 1.2 such phrases on average against 0.3 for other learners, and the 19 Chinese essays of raw
+     score 8 or more hold 2.5. This was found by looking, so it is a hypothesis for test, not a result.
+   * *Fixed on 4 Dec 2026 for test, before the tag:* (a) the Chinese learners' rate of "Likely AI" labels
+     is compared with that of the learners of the other five EFL regions by a one sided Fisher exact test
+     at 0.05; (b) among all learner essays, the rate is compared between essays with at least 2 template
+     phrases and the others, by the same test. Template phrases, matched case blind as substrings:
+     "opinions are divided", "opinions are often divided", "as far as i am concerned", "people hold
+     different views", "as is known to all", "as it is known to all", "i can raise examples", "speaking of",
+     "there is no denying", "on the one hand", "on the other hand", "to begin with", "first of all", "in a
+     word", "all in all", "in conclusion", "to sum up", "some people believe", "while others", "nowadays",
+     "last but not least", "i firmly believe", "play an important role", "what's more", "besides". (c) Every
+     region is reported with its rate and 95% interval. A gate of 2% per region is not set: with about 200
+     essays per region, one false label already gives an upper bound of 2.8%. The nonnative gate stays on
+     all learners together.
 6. **Test discipline.** The scores of test texts are not summarized before the tag. `score_corpora.py --splits
    calib` scores calib first; test is scored after the tag. This prevents the pooled look recorded in §10.
 
