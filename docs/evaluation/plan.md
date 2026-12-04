@@ -749,6 +749,23 @@ rule of §2 changes, except where item 4 says so.
      shuffled with the seed `{run.SEED}/icnale/{region}` and dealt to the smaller split, as in eval_v1, so that
      calib and test each hold about half of every region. ESL and EFL writers are reported apart, because ESL
      writers write more fluently and are the harder case for a detector.
+   * *AI essays on the same topics, fixed on 4 Dec 2026 before they are written:* 600 argument essays of
+     OLMo 2 1B Instruct on the two ICNALE statements (`generate_qwen_essays.py --model olmo --icnale`, the
+     model downloaded again with the owner's approval, 2.97 GB). 300 per statement, targets of 150 and 200
+     words, voices plain, learner and humanlike, each naming a college student, as the writers of ICNALE
+     are. Each essay is its own group and is dealt to calib or test like the human writers, within its
+     statement, so that both splits hold human and AI essays on both statements.
+     *Written on 4 Dec 2026:* 600 essays, 567 of at least 150 words (medians 222 and 304 words for the two
+     targets). 5 stopped at the token budget, 4 begin with a title and 10 hold a list; they are kept as
+     written. No score of these essays has been computed.
+   * *Manifests of eval_plan_v3, fixed on 4 Dec 2026 before any of their texts was scored*
+     (`eval/build_manifests_v3.py`, `eval/manifests_v3`): calib and test hold only ICNALE, the 800 OLMo
+     essays on ELLIPSE topics (`olmo_essays`) and the 600 on the ICNALE statements (`olmo_icnale`). A text
+     whose SHA 256 is in train is left out. The 800 OLMo essays keep one group per ELLIPSE topic, so that
+     no topic is in both splits. Groups are dealt by the rule of eval_v1 within a stratum: the region for
+     ICNALE, the statement for `olmo_icnale` and the whole source for `olmo_essays`, each shuffled with the
+     seed `{run.SEED}/{stratum}`. Texts under 150 words stay in the manifests and are left out by the
+     minimum length when scored.
 6. **Test discipline.** The scores of test texts are not summarized before the tag. `score_corpora.py --splits
    calib` scores calib first; test is scored after the tag. This prevents the pooled look recorded in §10.
 

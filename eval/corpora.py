@@ -226,7 +226,8 @@ def generated(root: Path, name: str, flags=()) -> list[dict]:
     out = []
     for r in _jsonl(root / "records.jsonl"):
         text = (root / f"{r['id']}.txt").read_text(encoding="utf-8")
-        out.append(_record(text, name, r["id"], "ai", None, "student_essay", r["generator"], f"topic/{r['topic']}",
+        group = r.get("group", f"topic/{r['topic']}")  # essays on the ICNALE topics are each their own group
+        out.append(_record(text, name, r["id"], "ai", None, "student_essay", r["generator"], group,
                            "written for this project", r["written_at"][:10], flags=flags,
                            variant=f"{r['kind']}/{r['voice']}", topic=r["topic"]))
     return out
@@ -248,6 +249,12 @@ def load_all_v2(root: Path) -> list[dict]:
     if (root / "generated" / "qwen" / "records.jsonl").exists():
         out += generated(root / "generated" / "qwen", "qwen_essays")
     return out
+
+
+def load_all_v3(root: Path) -> list[dict]:
+    """Every record of the calib and test sources of eval_plan_v3 (plan §11, item 5)."""
+    return (icnale(root / "icnale") + generated(root / "generated" / "olmo", "olmo_essays")
+            + generated(root / "generated" / "olmo_icnale", "olmo_icnale"))
 
 
 def load_all(root: Path) -> list[dict]:

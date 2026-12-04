@@ -20,6 +20,12 @@ and 160 words, with a larger token budget so that the essays are not cut off.
 to 2 times its target (247 words for 120, 427 for 300), so its targets are 80, 120, 250 and 400 words:
 
     cd eval && caffeinate -i ../.venv/bin/python generate_qwen_essays.py --model olmo
+
+`--model olmo --icnale` writes 600 argument essays on the two ICNALE topics (`essay_tasks.icnale_tasks`),
+the topics of the human essays of eval_plan_v3, into ../data/external/generated/olmo_icnale. Targets of 150 and 200 words
+should give essays of about 200 to 400 words, the length of the ICNALE essays:
+
+    cd eval && caffeinate -i ../.venv/bin/python generate_qwen_essays.py --model olmo --icnale
 """
 
 import argparse
@@ -31,7 +37,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from detechum.models import OLMO_INSTRUCT, QWEN_INSTRUCT, ModelVerificationError, verify_model
-from essay_tasks import LENGTHS, V3_VOICES, VOICES, tasks
+from essay_tasks import LENGTHS, V3_VOICES, VOICES, icnale_tasks, tasks
 
 SEED = 20261121
 N_ESSAYS = 400
@@ -41,7 +47,8 @@ TOKENS_PER_WORD = 1.6  # the token budget is this times the target length, plus 
 # (id prefix, seed, target lengths, number of essays, tokens per word, voices) of each batch
 BATCHES = {("qwen", "main"): ("qwen-", SEED, LENGTHS, N_ESSAYS, TOKENS_PER_WORD, VOICES),
            ("qwen", "short"): ("qwen-short-", 20261122, [120, 160], 400, 2.5, VOICES),
-           ("olmo", "main"): ("olmo-", 20261127, [80, 120, 250, 400], 800, 2.5, V3_VOICES)}
+           ("olmo", "main"): ("olmo-", 20261127, [80, 120, 250, 400], 800, 2.5, V3_VOICES),
+           ("olmo", "icnale"): ("olmo-icnale-", 20261204, [150, 200], 600, 2.5, None)}
 # (pinned model, generator name in the records, default output folder)
 GENERATORS = {"qwen": (QWEN_INSTRUCT, "qwen2.5-1.5b-instruct", "../data/external/generated/qwen"),
               "olmo": (OLMO_INSTRUCT, "olmo-2-0425-1b-instruct", "../data/external/generated/olmo")}
@@ -53,11 +60,14 @@ def main():
     ap.add_argument("--model", choices=GENERATORS, default="qwen")
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--short", action="store_true", help="write the batch of short essays (Qwen only)")
+    ap.add_argument("--icnale", action="store_true", help="write the essays on the ICNALE topics (OLMo only)")
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
     args = ap.parse_args()
     pinned, generator, default_out = GENERATORS[args.model]
+    if args.icnale:
+        default_out += "_icnale"
     args.out = args.out or Path(default_out)
-    key = (args.model, "short" if args.short else "main")
+    key = (args.model, "short" if args.short else "icnale" if args.icnale else "main")
     if key not in BATCHES:
         raise SystemExit(f"no batch {key[1]!r} for {args.model}")
     prefix, seed, lengths, n, tokens_per_word, voices = BATCHES[key]
@@ -67,7 +77,8 @@ def main():
     except ModelVerificationError as exc:
         raise SystemExit(f"{exc}; rerun eval/fetch_models.py")
     args.out.mkdir(parents=True, exist_ok=True)
-    todo = [t for t in tasks(n, seed, prefix, lengths, voices) if not (args.out / f"{t['id']}.txt").exists()]
+    batch_tasks = icnale_tasks(n, seed, prefix, lengths) if args.icnale else tasks(n, seed, prefix, lengths, voices)
+    todo = [t for t in batch_tasks if not (args.out / f"{t['id']}.txt").exists()]
     print(f"{len(todo)} of {n} essays to write", flush=True)
     if not todo:
         print("done", flush=True)
