@@ -521,6 +521,15 @@ What the run shows:
 Limits: the 300 Claude essays, the texts of eval_v1 and one pooled look at the new scores (§10) were seen
 before the run. Commercial humanizers, light human edits and revision mode are still not covered.
 
+### eval_v3 (4 Dec 2026)
+
+Run once on test at the tag eval_plan_v3 (`eval/run_v3.py`, [report](../../results/eval_v3/report.md)). The
+shipped detector labelled 561 of 566 OLMo essays as AI (99.1%) and 16 of 2,785 ICNALE essays (0.6%); native
+speakers 0 of 200. M3 passed under the rule of upper bounds (learners 16 of 2,585, upper bound 1.0%). Check
+(a) was confirmed: Chinese learners 9 of 397 against 2 of 1,492 for the other EFL regions, p = 0.00003.
+Check (b) was not: essays with at least 2 template phrases 1 of 265 against 15 of 2,320, p = 0.82. Singapore
+had 5 of 199, seen after the tag and not tested. The deviations are listed in the report.
+
 ## 10. Changes of eval_plan_v2 (frozen at the tag eval_plan_v2 on 23 Nov 2026)
 
 Reason: after eval_v1, an AI written personal essay of 182 words was scored with the eval_v1 calibration. Its
@@ -801,9 +810,10 @@ rule of §2 changes, except where item 4 says so.
    calib` scores calib first; test is scored after the tag. This prevents the pooled look recorded in §10.
    *Deviation, 4 Dec 2026:* a test scoring process started before `eval_plan_v3` existed and was paused
    after 160 of 3,480 test texts. The committed `results/eval_v3/scores.jsonl` holds 3,491 calib rows and
-   those 160 early test rows, without labels. The freeze review checked their hashes and count without
-   inspecting their score values. The owner approved recording the deviation and freezing the rules
-   unchanged. The rehearsal used only the original calib rows; their complete file prefix still matches
+   those 160 early test rows, without labels. Initial freeze checks used their hashes and count. A later
+   verification command accidentally printed a diff containing the score file. No test performance metrics
+   were calculated from those rows before the tag. The owner approved recording the deviation and freezing
+   the rules unchanged. The rehearsal used only the original calib rows; their complete file prefix still matches
    the scores hash in the rehearsal metrics. Remaining test scoring must wait until after the tag.
 
 Not covered still: commercial humanizers, light human edits, revision mode (§3), the RAID submission (§5), the
