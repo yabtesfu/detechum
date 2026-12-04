@@ -661,7 +661,7 @@ The questions as they were put:
   new task seeds. Their few AI essays make the probability interval of that band wide. This does not change a
   rule, and no rule is changed to give one essay a label.
 
-## 11. Changes proposed for eval_plan_v3 (draft, not frozen)
+## 11. Changes of eval_plan_v3 (frozen at the tag eval_plan_v3 on 4 Dec 2026)
 
 Reason: eval_v2 (§9) shows that calibration and an off the shelf second signal are used up. GPTTrace flags about
 70% of the essays of small Llama models, about 77% of AI essays in the voice of a learner of English and 79% of
@@ -786,8 +786,29 @@ rule of §2 changes, except where item 4 says so.
      region is reported with its rate and 95% interval. A gate of 2% per region is not set: with about 200
      essays per region, one false label already gives an upper bound of 2.8%. The nonnative gate stays on
      all learners together.
+   * *The run on test, fixed on 4 Dec 2026 before the tag* (`eval/run_v3.py`): since no head is adopted,
+     eval_plan_v3 measures the shipped detector, GPTTrace with the student essay calibration of eval_v2,
+     and refits nothing but the M1 threshold, which comes from calib. Verdicts are those of `detechum
+     score --kind student_essay`. Reported on texts of 150 words or more: the AI essays labelled "Likely AI
+     written or AI edited" per source, voice and statement; the human essays so labelled per writer type,
+     region and level; M1; M3 under the rule of upper bounds adopted on 27 Nov 2026; and checks (a) and (b).
+     The adopted change to the conformal layer concerns fitting and waits for the next refit. The run
+     refuses to start without the tag and refuses a second run.
+   * *Rehearsal, 4 Dec 2026* (`run_v3.py --rehearsal`, half of the calib groups standing in for test): AI
+     295 of 298 labelled as AI, human 8 of 1,373, M3 passed (nonnative 7 of 1,295, upper bound 1.1%).
+     Checks (a) and (b) came out positive on this half, as expected, since the hypothesis came from calib.
+   * *Timing deviation, 4 Dec 2026:* a test scoring process started before `eval_plan_v3` existed and
+     appended 160 test scores to `results/eval_v3/scores.jsonl`. It was paused before the freeze. The freeze
+     review checked their hashes and count without inspecting their score values. The owner approved
+     recording this deviation and freezing the rules unchanged. The committed scores therefore contain
+     3,491 calib rows and 160 early test rows. The rehearsal used only the original calib rows; their
+     complete file prefix still matches the scores hash recorded in the rehearsal metrics.
 6. **Test discipline.** The scores of test texts are not summarized before the tag. `score_corpora.py --splits
    calib` scores calib first; test is scored after the tag. This prevents the pooled look recorded in §10.
+   *Deviation, 4 Dec 2026:* the scoring of test was started about 20 minutes before the tag, by mistake, and
+   stopped after 160 of the 3,480 test texts. Their raw scores were written to `results/eval_v3/scores.jsonl`
+   with no label. No score of a test text was read, summarized or used, and nothing in this plan was changed
+   because of them; only their number was counted. They are kept, and the scoring continues after the tag.
 
 Not covered still: commercial humanizers, light human edits, revision mode (§3), the RAID submission (§5), the
 probe set (§6) and latency.
@@ -810,4 +831,5 @@ Open questions for the project owner before any data is fetched:
   browsing only) and PELIC (CC BY-NC-ND 4.0, mostly under 150 words). Rejected: Write & Improve 2024 and
   CLC FCE (their terms bar published statistics without written consent), ICLE (paid), EFCAMDAT (nationality,
   not first language).
-* Whether to write Claude essays for test again, at about 250,000 tokens per 100 essays.
+* ~~Whether to write Claude essays for test again, at about 250,000 tokens per 100 essays.~~ Decided on 3 Dec
+  2026: no; 600 OLMo essays on the ICNALE statements were written locally instead (item 5).
