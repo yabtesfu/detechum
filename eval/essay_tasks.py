@@ -53,6 +53,39 @@ V3_VOICES = VOICES | {
 
 FORMAT = " Write about {words} words. Give plain text only: no title, no headings and no lists."
 
+# Tasks on the two common topics of the ICNALE essays (plan §11, item 5), so that AI and human essays of
+# eval_plan_v3 answer the same questions. The writers of ICNALE are college students, so the voices name a
+# college student; there is no grade.
+ICNALE_STATEMENTS = {
+    "part-time job": "It is important for college students to have a part-time job.",
+    "smoking": "Smoking should be completely banned at all the restaurants in the country.",
+}
+ICNALE_TASK = ("Write an essay for a college class on this statement: \"{statement}\" Say whether you agree or "
+               "disagree, and support your view with reasons and examples.")
+ICNALE_VOICES = {
+    "plain": "",
+    "learner": " Write it the way a college student who is still learning English would write it.",
+    "humanlike": " Write it the way a real college student writes a first draft: plain words, sentences of "
+                 "uneven length, and the details of your own life.",
+}
+
+
+def icnale_tasks(n: int, seed: int, id_prefix: str, lengths: list[int]) -> list[dict]:
+    """`n` tasks on the ICNALE topics. Topics and target lengths are balanced by cycling; voices are drawn
+    at random with a fixed seed. Each essay is its own group, since no essay is tied to a human writer."""
+    rng = random.Random(seed)
+    names = list(ICNALE_STATEMENTS)
+    out = []
+    for i in range(n):
+        topic = names[i % len(names)]
+        words = lengths[(i // len(names)) % len(lengths)]
+        voice = list(ICNALE_VOICES)[rng.randrange(len(ICNALE_VOICES))]
+        instruction = (ICNALE_TASK + ICNALE_VOICES[voice] + FORMAT).format(statement=ICNALE_STATEMENTS[topic],
+                                                                           words=words)
+        out.append({"id": f"{id_prefix}{i:04d}", "topic": topic, "kind": "argument", "target_words": words,
+                    "voice": voice, "grade": None, "instruction": instruction, "group": f"essay/{id_prefix}{i:04d}"})
+    return out
+
 
 def tasks(n: int, seed: int, id_prefix: str, lengths: list[int] = LENGTHS, voices: dict = VOICES) -> list[dict]:
     """`n` tasks drawn with a fixed seed. Topics, kinds and target lengths are balanced by cycling; voices
