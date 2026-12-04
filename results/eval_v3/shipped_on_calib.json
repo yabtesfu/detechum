@@ -1,0 +1,480 @@
+{
+ "calibration": "calibration_eval_v2/student_essay",
+ "manifest": "eval/manifests_v3/calib.jsonl",
+ "groups": {
+  "ai": {
+   "n": 591,
+   "likely_ai": 586,
+   "rate": 0.9915397631133672,
+   "ci95": [
+    0.9803678065385919,
+    0.9972474415435237
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 586,
+    "Can't tell reliably": 5
+   }
+  },
+  "ai/olmo_essays": {
+   "n": 307,
+   "likely_ai": 303,
+   "rate": 0.9869706840390879,
+   "ci95": [
+    0.9669775920745799,
+    0.9964388461399163
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 303,
+    "Can't tell reliably": 4
+   }
+  },
+  "ai/olmo_essays/grade": {
+   "n": 71,
+   "likely_ai": 70,
+   "rate": 0.9859154929577465,
+   "ci95": [
+    0.9240065838788964,
+    0.9996434747253966
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 70,
+    "Can't tell reliably": 1
+   }
+  },
+  "ai/olmo_essays/humanlike": {
+   "n": 80,
+   "likely_ai": 80,
+   "rate": 1.0,
+   "ci95": [
+    0.9549359649323077,
+    1.0
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 80
+   }
+  },
+  "ai/olmo_essays/learner": {
+   "n": 92,
+   "likely_ai": 91,
+   "rate": 0.9891304347826086,
+   "ci95": [
+    0.9409221488501852,
+    0.9997248442972293
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 91,
+    "Can't tell reliably": 1
+   }
+  },
+  "ai/olmo_essays/plain": {
+   "n": 64,
+   "likely_ai": 62,
+   "rate": 0.96875,
+   "ci95": [
+    0.8916294777754828,
+    0.9961928186181276
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 62,
+    "Can't tell reliably": 2
+   }
+  },
+  "ai/olmo_icnale": {
+   "n": 284,
+   "likely_ai": 283,
+   "rate": 0.9964788732394366,
+   "ci95": [
+    0.9805387137529827,
+    0.9999108567622823
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 283,
+    "Can't tell reliably": 1
+   }
+  },
+  "ai/olmo_icnale/humanlike": {
+   "n": 91,
+   "likely_ai": 91,
+   "rate": 1.0,
+   "ci95": [
+    0.9602735023081505,
+    1.0
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 91
+   }
+  },
+  "ai/olmo_icnale/learner": {
+   "n": 90,
+   "likely_ai": 89,
+   "rate": 0.9888888888888889,
+   "ci95": [
+    0.9396425194252681,
+    0.9997187305860573
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 89,
+    "Can't tell reliably": 1
+   }
+  },
+  "ai/olmo_icnale/plain": {
+   "n": 103,
+   "likely_ai": 103,
+   "rate": 1.0,
+   "ci95": [
+    0.9648193824256598,
+    1.0
+   ],
+   "verdicts": {
+    "Likely AI written or AI edited": 103
+   }
+  },
+  "human": {
+   "n": 2786,
+   "likely_ai": 20,
+   "rate": 0.007178750897343862,
+   "ci95": [
+    0.004390320289482516,
+    0.011065324817203178
+   ],
+   "verdicts": {
+    "Likely human written": 2678,
+    "Can't tell reliably": 88,
+    "Likely AI written or AI edited": 20
+   }
+  },
+  "human/efl": {
+   "n": 1890,
+   "likely_ai": 14,
+   "rate": 0.007407407407407408,
+   "ci95": [
+    0.004055442606012812,
+    0.012397168172417601
+   ],
+   "verdicts": {
+    "Likely human written": 1813,
+    "Can't tell reliably": 63,
+    "Likely AI written or AI edited": 14
+   }
+  },
+  "human/efl/A2_0": {
+   "n": 435,
+   "likely_ai": 1,
+   "rate": 0.0022988505747126436,
+   "ci95": [
+    5.8200163739903586e-05,
+    0.01274127293513177
+   ],
+   "verdicts": {
+    "Likely human written": 427,
+    "Can't tell reliably": 7,
+    "Likely AI written or AI edited": 1
+   }
+  },
+  "human/efl/B1_1": {
+   "n": 828,
+   "likely_ai": 9,
+   "rate": 0.010869565217391304,
+   "ci95": [
+    0.004981968062148423,
+    0.020533159744478127
+   ],
+   "verdicts": {
+    "Likely human written": 789,
+    "Likely AI written or AI edited": 9,
+    "Can't tell reliably": 30
+   }
+  },
+  "human/efl/B1_2": {
+   "n": 483,
+   "likely_ai": 4,
+   "rate": 0.008281573498964804,
+   "ci95": [
+    0.0022609271654683077,
+    0.021067447664823498
+   ],
+   "verdicts": {
+    "Likely human written": 458,
+    "Can't tell reliably": 21,
+    "Likely AI written or AI edited": 4
+   }
+  },
+  "human/efl/B2_0": {
+   "n": 144,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.02529188148751663
+   ],
+   "verdicts": {
+    "Likely human written": 139,
+    "Can't tell reliably": 5
+   }
+  },
+  "human/efl/CHN": {
+   "n": 397,
+   "likely_ai": 13,
+   "rate": 0.0327455919395466,
+   "ci95": [
+    0.017548612480218117,
+    0.05534505975500618
+   ],
+   "verdicts": {
+    "Likely human written": 327,
+    "Can't tell reliably": 57,
+    "Likely AI written or AI edited": 13
+   }
+  },
+  "human/efl/IDN": {
+   "n": 200,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.01827534035513624
+   ],
+   "verdicts": {
+    "Likely human written": 198,
+    "Can't tell reliably": 2
+   }
+  },
+  "human/efl/JPN": {
+   "n": 400,
+   "likely_ai": 1,
+   "rate": 0.0025,
+   "ci95": [
+    6.32925169048572e-05,
+    0.013849769962013272
+   ],
+   "verdicts": {
+    "Likely human written": 397,
+    "Can't tell reliably": 2,
+    "Likely AI written or AI edited": 1
+   }
+  },
+  "human/efl/KOR": {
+   "n": 299,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.012261595907535044
+   ],
+   "verdicts": {
+    "Likely human written": 297,
+    "Can't tell reliably": 2
+   }
+  },
+  "human/efl/THA": {
+   "n": 395,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.009295462904318446
+   ],
+   "verdicts": {
+    "Likely human written": 395
+   }
+  },
+  "human/efl/TWN": {
+   "n": 199,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.018366327694415267
+   ],
+   "verdicts": {
+    "Likely human written": 199
+   }
+  },
+  "human/esl": {
+   "n": 696,
+   "likely_ai": 5,
+   "rate": 0.007183908045977011,
+   "ci95": [
+    0.0023365896509010297,
+    0.016684659852119685
+   ],
+   "verdicts": {
+    "Likely human written": 677,
+    "Can't tell reliably": 14,
+    "Likely AI written or AI edited": 5
+   }
+  },
+  "human/esl/A2_0": {
+   "n": 22,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.15437251281557457
+   ],
+   "verdicts": {
+    "Likely human written": 22
+   }
+  },
+  "human/esl/B1_1": {
+   "n": 130,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.027977178415451696
+   ],
+   "verdicts": {
+    "Likely human written": 130
+   }
+  },
+  "human/esl/B1_2": {
+   "n": 440,
+   "likely_ai": 3,
+   "rate": 0.006818181818181818,
+   "ci95": [
+    0.0014082861539551354,
+    0.019795406447589082
+   ],
+   "verdicts": {
+    "Likely human written": 426,
+    "Can't tell reliably": 11,
+    "Likely AI written or AI edited": 3
+   }
+  },
+  "human/esl/B2_0": {
+   "n": 104,
+   "likely_ai": 2,
+   "rate": 0.019230769230769232,
+   "ci95": [
+    0.0023374796086099887,
+    0.06774489489176364
+   ],
+   "verdicts": {
+    "Likely human written": 99,
+    "Can't tell reliably": 3,
+    "Likely AI written or AI edited": 2
+   }
+  },
+  "human/esl/HKG": {
+   "n": 100,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.03621669264517641
+   ],
+   "verdicts": {
+    "Likely human written": 98,
+    "Can't tell reliably": 2
+   }
+  },
+  "human/esl/PAK": {
+   "n": 200,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.01827534035513624
+   ],
+   "verdicts": {
+    "Likely human written": 199,
+    "Can't tell reliably": 1
+   }
+  },
+  "human/esl/PHL": {
+   "n": 196,
+   "likely_ai": 2,
+   "rate": 0.01020408163265306,
+   "ci95": [
+    0.0012381593673534157,
+    0.03637261750208804
+   ],
+   "verdicts": {
+    "Likely human written": 194,
+    "Likely AI written or AI edited": 2
+   }
+  },
+  "human/esl/SIN": {
+   "n": 200,
+   "likely_ai": 3,
+   "rate": 0.015,
+   "ci95": [
+    0.003104107621553509,
+    0.0432082819177126
+   ],
+   "verdicts": {
+    "Likely human written": 186,
+    "Can't tell reliably": 11,
+    "Likely AI written or AI edited": 3
+   }
+  },
+  "human/native": {
+   "n": 200,
+   "likely_ai": 1,
+   "rate": 0.005,
+   "ci95": [
+    0.00012658102786701825,
+    0.02754189845720562
+   ],
+   "verdicts": {
+    "Likely human written": 188,
+    "Can't tell reliably": 11,
+    "Likely AI written or AI edited": 1
+   }
+  },
+  "human/native/ENS": {
+   "n": 200,
+   "likely_ai": 1,
+   "rate": 0.005,
+   "ci95": [
+    0.00012658102786701825,
+    0.02754189845720562
+   ],
+   "verdicts": {
+    "Likely human written": 188,
+    "Can't tell reliably": 11,
+    "Likely AI written or AI edited": 1
+   }
+  },
+  "human/native/XX_1": {
+   "n": 98,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.03694198703519287
+   ],
+   "verdicts": {
+    "Likely human written": 89,
+    "Can't tell reliably": 9
+   }
+  },
+  "human/native/XX_2": {
+   "n": 50,
+   "likely_ai": 1,
+   "rate": 0.02,
+   "ci95": [
+    0.000506227983040829,
+    0.1064695457114999
+   ],
+   "verdicts": {
+    "Likely human written": 47,
+    "Can't tell reliably": 2,
+    "Likely AI written or AI edited": 1
+   }
+  },
+  "human/native/XX_3": {
+   "n": 52,
+   "likely_ai": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.06848220870331956
+   ],
+   "verdicts": {
+    "Likely human written": 52
+   }
+  }
+ }
+}

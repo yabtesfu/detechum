@@ -69,6 +69,11 @@ Current limits:
   flagged. 15 of 3,910 human student essays of 150 words or more were labelled as AI, all of them polished
   essays by unknown writers from one source (IvyPanda). Of the AI student essays, 90.6% were flagged at a 1%
   false positive rate.
+* On new essays of Asian learners of English (ICNALE, calib split of eval_plan_v3, not yet confirmed on test),
+  the same calibration labelled 19 of 2,586 learner essays as AI (0.7%), but 13 of 397 essays of Chinese
+  learners (3.3%, up to 5.5%). Many of them follow memorized exam templates ("As far as I am concerned",
+  "Opinions are often divided"), whose fixed structure resembles AI essays. Treat a "Likely AI" label on
+  such an essay with extra care.
 * Weak spots: AI essays of small Llama models (about 70% flagged), AI essays written in the voice of an
   English learner (about 77%) and Claude student essays (79%). A humanlike AI essay can get "Can't tell
   reliably": its score overlaps human essays, and a second detector tested on calib did not separate them
