@@ -221,6 +221,39 @@ def icnale(root: Path) -> list[dict]:
     return out
 
 
+PELIC_TASKS = {"1": "paragraph", "4": "essay"}  # question_type_id of the writing tasks kept
+
+
+def pelic(root: Path) -> list[dict]:
+    """Writing of the English Language Institute of the University of Pittsburgh, 2006 to 2012 (PELIC, plan
+    §12): paragraphs and essays of students in an intensive English program, with each student's first
+    language as the student entered it.
+
+    Only the first version of an answer is kept, since later versions are revisions of the same text after
+    feedback. All texts of a student share one group. The text is kept exactly as stored, outer whitespace
+    included, because the input check of plan §12 needs it.
+    """
+    csv.field_size_limit(10 ** 9)
+
+    def table(name):
+        with (root / f"{name}.csv").open(newline="", encoding="utf-8") as fh:
+            return list(csv.DictReader(fh))
+
+    students = {r["anon_id"]: r for r in table("student_information")}
+    tasks = {r["question_id"]: r["question_type_id"] for r in table("question")}
+    out = []
+    for r in table("answer"):
+        task = PELIC_TASKS.get(tasks.get(r["question_id"], ""))
+        if task is None or r["version"] != "1" or r["anon_id"] not in students:
+            continue
+        l1 = students[r["anon_id"]]["native_language"].strip() or "unknown"
+        out.append(_record(r["text"], "pelic", r["answer_id"], "human",
+                           "native" if l1.lower() == "english" else "nonnative", "student_essay", None,
+                           f"student/{r['anon_id']}", "CC BY-NC-ND 4.0 (no derivatives)",
+                           r["created_date"][:10], l1=l1, task=task, question_id=r["question_id"]))
+    return out
+
+
 def generated(root: Path, name: str, flags=()) -> list[dict]:
     """Essays written for this project from `essay_tasks` (plan §10), with their records.jsonl."""
     out = []
@@ -255,6 +288,11 @@ def load_all_v3(root: Path) -> list[dict]:
     """Every record of the calib and test sources of eval_plan_v3 (plan §11, item 5)."""
     return (icnale(root / "icnale") + generated(root / "generated" / "olmo", "olmo_essays")
             + generated(root / "generated" / "olmo_icnale", "olmo_icnale"))
+
+
+def load_all_v4(root: Path) -> list[dict]:
+    """Every record of the calib and test sources of eval_plan_v4 (plan §12)."""
+    return pelic(root / "pelic")
 
 
 def load_all(root: Path) -> list[dict]:
