@@ -1,0 +1,154 @@
+{
+ "scope": "In-sample calibration check, not a held-out evaluation",
+ "manifest": "eval/manifests_v2/calib.jsonl",
+ "calibration": "calibration_eval_v4",
+ "inputs": {
+  "eval/manifests_v2/calib.jsonl": "4959ab6e0c633231a2b0ef723b62e19ca3f85b1787cad351c49cbb0d7a5f08c1",
+  "results/eval_v4/v2_calib_fixed/scores.jsonl": "fec177dcf5521aeefdab159e823f985ff41334f4569df42e01b198a2af641baf",
+  "results/eval_v4/calibration.json": "a759d2f549f4937904245d46717e420c007dfacd053d74b2752dcc8fd639ba68"
+ },
+ "groups": {
+  "all": {
+   "above_m1_v3": {
+    "human": {
+     "k": 38,
+     "n": 4653,
+     "rate": 0.008166774124220932,
+     "ci95": [
+      0.005785591300826974,
+      0.011192465614092694
+     ]
+    },
+    "ai": {
+     "k": 3474,
+     "n": 4011,
+     "rate": 0.8661181750186986,
+     "ci95": [
+      0.8551882915358674,
+      0.8765116352892992
+     ]
+    }
+   },
+   "threshold_1pct_refit": 7.733975410461426,
+   "ai_above_refit": {
+    "k": 3514,
+    "n": 4011,
+    "rate": 0.8760907504363001,
+    "ci95": [
+     0.8654950225350788,
+     0.8861351621274395
+    ]
+   },
+   "auroc": 0.9883253569340236,
+   "median": {
+    "human": -8.7821626663208,
+    "ai": 12.994575500488281
+   },
+   "verdicts": {
+    "human": {
+     "Likely human written": 4185,
+     "No verdict (outside calibrated conditions)": 308,
+     "Can't tell reliably": 140,
+     "Likely AI written or AI edited": 20
+    },
+    "ai": {
+     "Likely AI written or AI edited": 3123,
+     "Can't tell reliably": 387,
+     "Likely human written": 180,
+     "No verdict (outside calibrated conditions)": 321
+    }
+   },
+   "likely_ai": {
+    "human": {
+     "k": 20,
+     "n": 4653,
+     "rate": 0.004298302170642596,
+     "ci95": [
+      0.0026274315479769875,
+      0.006630610145123121
+     ]
+    },
+    "ai": {
+     "k": 3123,
+     "n": 4011,
+     "rate": 0.7786088257292446,
+     "ci95": [
+      0.7654348851417524,
+      0.7913756789865173
+     ]
+    }
+   }
+  },
+  "student_essay": {
+   "above_m1_v3": {
+    "human": {
+     "k": 22,
+     "n": 4197,
+     "rate": 0.005241839409101739,
+     "ci95": [
+      0.0032878610715138474,
+      0.007925512724990053
+     ]
+    },
+    "ai": {
+     "k": 1935,
+     "n": 2187,
+     "rate": 0.8847736625514403,
+     "ci95": [
+      0.8706448472224284,
+      0.8978618707234767
+     ]
+    }
+   },
+   "threshold_1pct_refit": 7.082245349884033,
+   "ai_above_refit": {
+    "k": 1985,
+    "n": 2187,
+    "rate": 0.9076360310928212,
+    "ci95": [
+     0.8947200984421013,
+     0.9194470691116641
+    ]
+   },
+   "auroc": 0.9877822238738472,
+   "median": {
+    "human": -9.009942054748535,
+    "ai": 14.79741382598877
+   },
+   "verdicts": {
+    "human": {
+     "Likely human written": 3888,
+     "No verdict (outside calibrated conditions)": 161,
+     "Can't tell reliably": 124,
+     "Likely AI written or AI edited": 24
+    },
+    "ai": {
+     "Likely AI written or AI edited": 1940,
+     "No verdict (outside calibrated conditions)": 35,
+     "Can't tell reliably": 113,
+     "Likely human written": 99
+    }
+   },
+   "likely_ai": {
+    "human": {
+     "k": 24,
+     "n": 4197,
+     "rate": 0.005718370264474625,
+     "ci95": [
+      0.003667201946539986,
+      0.008496606881749878
+     ]
+    },
+    "ai": {
+     "k": 1940,
+     "n": 2187,
+     "rate": 0.8870598994055784,
+     "ci95": [
+      0.8730440245521005,
+      0.9000287847846583
+     ]
+    }
+   }
+  }
+ }
+}

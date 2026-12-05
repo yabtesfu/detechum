@@ -846,13 +846,16 @@ Reason: after eval_v3, an exploration on texts already seen ([results/explore_v4
 found that one space at the start of a learner's essay raised GPTTrace's score by about 10, and that 13 of the 16
 learner essays labelled as AI on the test split of eval_v3 started with a space. `detechum score` now strips
 outer whitespace before scoring (PR #19). eval_plan_v4 measures that detector on learners it has never seen, and
-how much its verdict depends on the layout of a text. No metric, threshold or verdict rule of §2 changes, except
-where this section says so.
+how much its verdict depends on the layout of a text. The calib look of item 3 found a second layout effect,
+blank lines between paragraphs, and the detector was fixed and refitted on calib before the tag. No metric,
+threshold or verdict rule of §2 changes, except where this section says so.
 
-1. **The detector under test** is the one users get after PR #19: GPTTrace v8s 1B with the student essay
-   calibration of eval_v2, as `detechum score --kind student_essay` applies it. Nothing is refitted except the
-   M1 threshold, which comes from calib. The sentence stability rule of the exploration is withdrawn and is not
-   tested.
+1. **The detector under test** is GPTTrace v8s 1B as `detechum score --kind student_essay` runs it after the
+   fixes of PR #19 and of item 3: outer whitespace is stripped, Windows line endings and blank lines between
+   paragraphs become single line breaks, and the calibration is `results/eval_v4/calibration.json`, the
+   calibration of eval_v2 refitted on the same calib texts with the scores of the fixed detector. The M1
+   threshold is the score that flags 1% of the human texts of that calib: **7.734** (7.864 on their original scores). The
+   sentence stability rule of the exploration is withdrawn and is not tested.
 2. **New data.** *Fetched on 5 Dec 2026, before any of its texts was scored:* the written part of **PELIC**
    (github.com/ELI-Data-Mining-Group/PELIC-dataset, branch master, from Git LFS; download approved by the owner):
    `corpus_files/answer.csv` (181,598,254 bytes, SHA 256 `aed51c29…75500416`), `question.csv` (651,736 bytes,
@@ -874,17 +877,69 @@ where this section says so.
    (`python eval/score_corpora.py --v4 --manifests eval/manifests_v4 --splits calib --out results/eval_v4`): rates
    by first language, task and layout, and the M1 threshold. The checks of test are written into item 4 after
    that look and before the tag; the owner then tags `eval_plan_v4`, and test is scored once.
-4. **Checks of test, draft to be fixed after the calib look:**
+   *Done on 5 Dec 2026, before the tag. Every file below holds hashes, groups, scores and counts, no text.*
+   * **Detector of PR #19** (`eval/check_shipped_v4.py`, [shipped_on_calib.json](../../results/eval_v4/shipped_on_calib.json)):
+     36 of 3,568 texts labelled "Likely AI" (1.0%, up to 1.4%); Chinese learners 4 of 692 (p = 0.93 against
+     the other learners, so the gap of eval_v3 is gone); texts that start with whitespace 4 of 899; 49 texts
+     above 7.945. Texts with blank lines between paragraphs were above 7.945 more often (2.4% against 0.3%).
+   * **Layout test** (`eval/layout_calib_v4.py`, [layout_calib.jsonl](../../results/eval_v4/layout_calib.jsonl)):
+     the 2,862 texts with line breaks, scored again with only their layout changed. Score shifts against the
+     text as scored, and texts that cross 7.945:
+
+     | Change | Texts changed | Median shift | Fall below | Rise above |
+     |---|---|---|---|---|
+     | V1 blank lines made single line breaks | 1,872 | −1.29 | 42 | 0 |
+     | V2 all line breaks made spaces | 2,862 | +0.31 | 41 | 5 |
+     | V3 indentation removed | 1,619 | −0.44 | 7 | 3 |
+     | V4 single line breaks made blank lines | 990 | +1.00 | 0 | 10 |
+     | V5 Windows line endings | 2,862 | +0.05 | 21 | 7 |
+
+     Blank lines carry no words but raise the score: removing them takes 42 of the 49 texts above 7.945 below
+     it and raises none; adding them pushes 10 over.
+   * **Fix.** `normalize` now turns Windows and old Mac line endings into line breaks and a blank line between
+     paragraphs (with any spaces or tabs on it) into one line break. On every PELIC text of calib it gives the
+     text of V1.
+   * **AI side of the fix** (`eval/seed_v2_calib_fixed.py`, then `score_corpora.py --v2 --manifests eval/manifests_v2 --splits calib --out
+     results/eval_v4/v2_calib_fixed`; `eval/compare_v2_calib_fixed.py`,
+     [comparison.json](../../results/eval_v4/v2_calib_fixed/comparison.json)): normalization changes 6,958 of the
+     9,865 calib texts of eval_plan_v2; the others keep their score of eval_v2. The reuse check compares with
+     `eval_plan_v2`, including 226 texts changed only by outer whitespace removal in PR #19. Blank lines raised AI scores
+     too: at 7.945, AI texts flagged fall from 95.2% to 86.6% (student essays: 92.3% to 88.5%), human texts
+     from 42 to 38 of 4,653. With the calibration of eval_v2 unchanged, AI student essays labelled "Likely AI"
+     fall from 90.7% to 85.1%; AUROC on student essays goes from 0.989 to 0.988.
+   * **Refit** (`eval/refit_v4.py`): the code, seed, texts and choices of `run_v2.py`, with the fixed scores. On
+     the old scores it gives the calibration of eval_v2 exactly. On calib with the fixed scores, the refitted
+     student essay calibration labels 88.7% of the AI student essays and 24 of the 4,197 human ones
+     ([in-sample check](../../results/eval_v4/v2_calib_fixed/refit_on_calib.json), not a held out measure).
+   * **PELIC calib with the fix** (scores of V1 where the fix changes the text,
+     [scores_fixed.jsonl](../../results/eval_v4/scores_fixed.jsonl)): 7 texts above 7.945. "Likely AI": 6 of
+     3,568 with the calibration of eval_v2 ([file](../../results/eval_v4/shipped_on_calib_fixed_eval_v2.json)),
+     **11 of 3,568 (0.3%, up to 0.6%) with the refit**
+     ([file](../../results/eval_v4/shipped_on_calib_fixed_eval_v4.json)); Chinese learners 0 of 692.
+   * **Decision** (the owner left it to the maintainer, 5 Dec 2026): ship the fix with the refit. A calibration
+     fitted on scores the tool no longer computes is not calibrated; the refit gives back 3.6 points of AI
+     essays for 5 more learner labels on calib, both well inside the gate of item 4(a).
+4. **Checks of test, fixed after the calib look:**
    * **(a) Learner gate:** the 95% upper bound of the share of PELIC texts labelled "Likely AI written or AI
      edited" is at most 2%. The native part of the rule of upper bounds does not apply (item 2).
    * **(b) Chinese learners:** labelled as AI no more often than the other learners of PELIC (one sided Fisher
      exact test; a p value under 0.05 means the gap of eval_v3 is still there).
-   * **(c) Layout:** each human text of test is also scored with layout changes that keep its words (the list
-     is fixed after calib, among: a space or line break added at the start, line breaks joined, indentation
-     removed or added, Windows line endings). Reported: the texts whose verdict changes, per change.
-5. **Open questions for the owner:**
-   * The AI side of test: (i) none, since eval_plan_v4 is about false labels, and the AI detection rates of
-     eval_v2 and eval_v3 stand (the fix changes only texts with outer whitespace); or (ii) new AI texts on
-     PELIC's tasks by a local model, its download size stated first.
-   * Whether to rescore the ICNALE essays of eval_v3 with the fix, reported as texts already seen and not as a
-     rerun of eval_v3.
+   * **(c) Layout:** each PELIC text of test is also run with layout changes that keep its words, applied to the
+     text as stored: a space added at the start, a line break added at the start, V1 to V5 of item 3, and
+     four spaces added at the start of each line after a line break. A change that `normalize` turns back into
+     the same text is checked to give the same scoring text and is not scored; the others are scored.
+     Reported per change: the texts whose verdict changes, and those that cross the M1 threshold. Reported, not
+     a gate.
+   * **(d) AI side, reported, not a gate.** The fix lowers AI scores, so the AI detection rates of eval_v2 and
+     eval_v3 no longer describe the shipped detector. After the tag, the test split of eval_plan_v2 is scored
+     with the fixed detector: texts the fix leaves unchanged keep their score of eval_v2
+     (`seed_v2_calib_fixed.py --manifest eval/manifests_v2/test.jsonl --out
+     results/eval_v4/v2_test_fixed/scores.jsonl`), the others are scored by `score_corpora.py --v2 --splits test
+     --manifests eval/manifests_v2 --out results/eval_v4/v2_test_fixed`. Reported with the refit, beside the values of eval_v2: AI texts above
+     the M1 threshold, AI and human texts labelled "Likely AI", for all texts and for student essays. These
+     texts were seen in eval_v2, so this is reported as a measure on texts already seen and not as a rerun of
+     eval_v2; the refit never used them. Chosen by the maintainer on 5 Dec 2026 over new AI texts on PELIC's
+     tasks: no download, thousands of AI texts of many generators instead of one small local model, which v3
+     already covered on the ICNALE topics.
+5. **Open question for the owner:** whether to rescore the ICNALE essays of eval_v3 with the fix, reported as
+   texts already seen and not as a rerun of eval_v3.

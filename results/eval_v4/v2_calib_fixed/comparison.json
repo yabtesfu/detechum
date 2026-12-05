@@ -1,0 +1,323 @@
+{
+ "m1_v3": 7.945,
+ "groups": {
+  "all": {
+   "calibration": "calibration_eval_v2",
+   "moved": {
+    "human": {
+     "changed": 3131,
+     "median_shift_of_changed": -0.34683799743652344,
+     "fell_below_m1_v3": 4,
+     "rose_above_m1_v3": 0
+    },
+    "ai": {
+     "changed": 3392,
+     "median_shift_of_changed": -2.077364921569824,
+     "fell_below_m1_v3": 349,
+     "rose_above_m1_v3": 4
+    }
+   },
+   "before": {
+    "above_m1_v3": {
+     "human": {
+      "k": 42,
+      "n": 4653,
+      "rate": 0.009026434558349452,
+      "ci95": [
+       0.006512984489695421,
+       0.012181728601736861
+      ]
+     },
+     "ai": {
+      "k": 3819,
+      "n": 4011,
+      "rate": 0.9521316379955124,
+      "ci95": [
+       0.9450632094750038,
+       0.9585316390491547
+      ]
+     }
+    },
+    "threshold_1pct_refit": 7.864039421081543,
+    "ai_above_refit": {
+     "k": 3821,
+     "n": 4011,
+     "rate": 0.9526302667663924,
+     "ci95": [
+      0.9455941655156374,
+      0.9589971237490168
+     ]
+    },
+    "auroc": 0.9924360169430906,
+    "median": {
+     "human": -8.523534774780273,
+     "ai": 14.935199737548828
+    },
+    "verdicts": {
+     "human": {
+      "Likely human written": 4294,
+      "No verdict (outside calibrated conditions)": 308,
+      "Likely AI written or AI edited": 16,
+      "Can't tell reliably": 35
+     },
+     "ai": {
+      "Likely AI written or AI edited": 3482,
+      "Likely human written": 156,
+      "Can't tell reliably": 52,
+      "No verdict (outside calibrated conditions)": 321
+     }
+    },
+    "likely_ai": {
+     "human": {
+      "k": 16,
+      "n": 4653,
+      "rate": 0.003438641736514077,
+      "ci95": [
+       0.0019667190231709253,
+       0.005578147846548123
+      ]
+     },
+     "ai": {
+      "k": 3482,
+      "n": 4011,
+      "rate": 0.8681126901022189,
+      "ci95": [
+       0.8572480208872357,
+       0.878437961409129
+      ]
+     }
+    }
+   },
+   "after": {
+    "above_m1_v3": {
+     "human": {
+      "k": 38,
+      "n": 4653,
+      "rate": 0.008166774124220932,
+      "ci95": [
+       0.005785591300826974,
+       0.011192465614092694
+      ]
+     },
+     "ai": {
+      "k": 3474,
+      "n": 4011,
+      "rate": 0.8661181750186986,
+      "ci95": [
+       0.8551882915358674,
+       0.8765116352892992
+      ]
+     }
+    },
+    "threshold_1pct_refit": 7.733975410461426,
+    "ai_above_refit": {
+     "k": 3514,
+     "n": 4011,
+     "rate": 0.8760907504363001,
+     "ci95": [
+      0.8654950225350788,
+      0.8861351621274395
+     ]
+    },
+    "auroc": 0.9883253569340236,
+    "median": {
+     "human": -8.7821626663208,
+     "ai": 12.994575500488281
+    },
+    "verdicts": {
+     "human": {
+      "Likely human written": 4301,
+      "No verdict (outside calibrated conditions)": 308,
+      "Can't tell reliably": 31,
+      "Likely AI written or AI edited": 13
+     },
+     "ai": {
+      "Likely AI written or AI edited": 3022,
+      "Likely human written": 421,
+      "Can't tell reliably": 247,
+      "No verdict (outside calibrated conditions)": 321
+     }
+    },
+    "likely_ai": {
+     "human": {
+      "k": 13,
+      "n": 4653,
+      "rate": 0.0027938964109176876,
+      "ci95": [
+       0.0014884448225968155,
+       0.004772909178942991
+      ]
+     },
+     "ai": {
+      "k": 3022,
+      "n": 4011,
+      "rate": 0.7534280727998005,
+      "ci95": [
+       0.7397829925562527,
+       0.766703029395162
+      ]
+     }
+    }
+   }
+  },
+  "student_essay": {
+   "calibration": "calibration_eval_v2/student_essay",
+   "moved": {
+    "human": {
+     "changed": 3120,
+     "median_shift_of_changed": -0.3442878723144531,
+     "fell_below_m1_v3": 1,
+     "rose_above_m1_v3": 0
+    },
+    "ai": {
+     "changed": 1905,
+     "median_shift_of_changed": -1.5325307846069336,
+     "fell_below_m1_v3": 88,
+     "rose_above_m1_v3": 4
+    }
+   },
+   "before": {
+    "above_m1_v3": {
+     "human": {
+      "k": 23,
+      "n": 4197,
+      "rate": 0.005480104836788182,
+      "ci95": [
+       0.0034769933991690774,
+       0.008211567115621274
+      ]
+     },
+     "ai": {
+      "k": 2019,
+      "n": 2187,
+      "rate": 0.9231824417009602,
+      "ci95": [
+       0.9112163758068554,
+       0.9339990918962723
+      ]
+     }
+    },
+    "threshold_1pct_refit": 7.09572696685791,
+    "ai_above_refit": {
+     "k": 2035,
+     "n": 2187,
+     "rate": 0.9304983996342021,
+     "ci95": [
+      0.919023493799095,
+      0.9408025966715197
+     ]
+    },
+    "auroc": 0.9892130148486099,
+    "median": {
+     "human": -8.68874454498291,
+     "ai": 16.090866088867188
+    },
+    "verdicts": {
+     "human": {
+      "Likely human written": 3925,
+      "No verdict (outside calibrated conditions)": 161,
+      "Can't tell reliably": 99,
+      "Likely AI written or AI edited": 12
+     },
+     "ai": {
+      "Likely AI written or AI edited": 1983,
+      "No verdict (outside calibrated conditions)": 35,
+      "Can't tell reliably": 72,
+      "Likely human written": 97
+     }
+    },
+    "likely_ai": {
+     "human": {
+      "k": 12,
+      "n": 4197,
+      "rate": 0.0028591851322373124,
+      "ci95": [
+       0.0014782283548676926,
+       0.00498908915798065
+      ]
+     },
+     "ai": {
+      "k": 1983,
+      "n": 2187,
+      "rate": 0.906721536351166,
+      "ci95": [
+       0.8937532138912708,
+       0.9185875588452408
+      ]
+     }
+    }
+   },
+   "after": {
+    "above_m1_v3": {
+     "human": {
+      "k": 22,
+      "n": 4197,
+      "rate": 0.005241839409101739,
+      "ci95": [
+       0.0032878610715138474,
+       0.007925512724990053
+      ]
+     },
+     "ai": {
+      "k": 1935,
+      "n": 2187,
+      "rate": 0.8847736625514403,
+      "ci95": [
+       0.8706448472224284,
+       0.8978618707234767
+      ]
+     }
+    },
+    "threshold_1pct_refit": 7.082245349884033,
+    "ai_above_refit": {
+     "k": 1985,
+     "n": 2187,
+     "rate": 0.9076360310928212,
+     "ci95": [
+      0.8947200984421013,
+      0.9194470691116641
+     ]
+    },
+    "auroc": 0.9877822238738472,
+    "median": {
+     "human": -9.009942054748535,
+     "ai": 14.79741382598877
+    },
+    "verdicts": {
+     "human": {
+      "Likely human written": 3932,
+      "No verdict (outside calibrated conditions)": 161,
+      "Can't tell reliably": 92,
+      "Likely AI written or AI edited": 12
+     },
+     "ai": {
+      "Likely AI written or AI edited": 1862,
+      "No verdict (outside calibrated conditions)": 35,
+      "Can't tell reliably": 174,
+      "Likely human written": 116
+     }
+    },
+    "likely_ai": {
+     "human": {
+      "k": 12,
+      "n": 4197,
+      "rate": 0.0028591851322373124,
+      "ci95": [
+       0.0014782283548676926,
+       0.00498908915798065
+      ]
+     },
+     "ai": {
+      "k": 1862,
+      "n": 2187,
+      "rate": 0.8513946044810242,
+      "ci95": [
+       0.8357885530443969,
+       0.8660524355990151
+      ]
+     }
+    }
+   }
+  }
+ }
+}

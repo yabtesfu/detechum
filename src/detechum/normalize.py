@@ -30,6 +30,8 @@ LOOKALIKES = {
     "\u03b1": "a",
 }
 _WORD = re.compile(r"[^\W\d_]+")
+# A blank line (possibly holding spaces or tabs) and any whitespace after it, up to the next text.
+_BLANK_LINES = re.compile(r"\n[ \t]*\n\s*")
 _LATIN = re.compile(r"[A-Za-z\u00c0-\u024f]")
 
 
@@ -112,6 +114,8 @@ def normalize(text: str) -> tuple[str, NormalizationReport]:
     cleaned = _strip_invisible(text, report)
     cleaned = _fix_lookalikes(cleaned, report)
     cleaned = _fix_spaces(cleaned, report)
-    # One space before a human essay raised its GPTTrace score by about 10 (exploration of version 4), so
-    # outer whitespace never reaches the scorer. It carries no wording and is not reported.
+    # Canonicalize line endings and paragraph separators because layout alone changes GPTTrace scores.
+    # Preserve single line breaks and indentation; ordinary layout cleanup is not reported as evasion.
+    cleaned = cleaned.replace("\r\n", "\n").replace("\r", "\n")
+    cleaned = _BLANK_LINES.sub("\n", cleaned)
     return cleaned.strip(), report

@@ -38,12 +38,13 @@ fetches the 4.1 GB that the command needs; the other models are used only by exp
 ## Scoring a text
 
 ```bash
-.venv/bin/detechum score essay.txt --calibration results/eval_v2/calibration.json
-.venv/bin/detechum score essay.txt --calibration results/eval_v2/calibration.json --kind student_essay
+.venv/bin/detechum score essay.txt --calibration results/eval_v4/calibration.json
+.venv/bin/detechum score essay.txt --calibration results/eval_v4/calibration.json --kind student_essay
 ```
 
 The command removes invisible characters, lookalike letters and the spaces and line breaks at the start
-and end of the text, scores the text with GPTTrace v8s 1B, maps the
+and end of the text, turns blank lines between paragraphs and Windows line endings into single line breaks,
+scores the text with GPTTrace v8s 1B, maps the
 score to P(AI) with a 90% interval and prints a verdict with its reasons. A label is given only when the
 whole interval lies on one side of the threshold and the calibration texts of similar length rule out the
 other class. Otherwise the verdict is "Can't tell reliably". It then removes each sentence in
@@ -65,7 +66,12 @@ Current limits:
 
 * The calibration was fitted on the calib split of eval_plan_v2: 4,653 human and 4,011 AI texts, and for
   `--kind student_essay` 4,197 human and 2,187 AI essays ([report](results/eval_v2/report.md)). P(AI)
-  assumes that mix of texts.
+  assumes that mix of texts. It was refitted on the same texts after the layout fix below
+  (`results/eval_v4/calibration.json`); `results/eval_v2/calibration.json` belongs to the detector before it.
+* The test results below were measured before the layout fix. On calib, the fix lowered the share of AI
+  student essays labelled as AI from 90.7% to 88.7% (with the refit), because blank lines had raised AI
+  scores too. The version 4 plan measures the fixed detector on new learner texts
+  ([plan §12](docs/evaluation/plan.md)).
 * On the test split, no essay of an English learner (0 of 3,245) or of a native writer (0 of 242) was
   flagged. 15 of 3,910 human student essays of 150 words or more were labelled as AI, all of them polished
   essays by unknown writers from one source (IvyPanda). Of the AI student essays, 90.6% were flagged at a 1%
@@ -81,9 +87,12 @@ Current limits:
   raised its GPTTrace score by about 10 (median; ICNALE and ELLIPSE), less for other human essays, and by
   about 1 for AI essays. 13 of the 16 essays labelled as AI on test started with a space; with the space
   removed, none of the 233 ICNALE essays that start with one scores above the 1% threshold of calib. The
-  command now strips the text before scoring. The calibration is unchanged: none of its human texts started
-  with whitespace. The fix is not yet measured on new texts; the version 4 plan will test it. Until then,
-  treat a "Likely AI" label on a learner essay with extra care.
+  command now strips the text before scoring.
+* Blank lines between paragraphs had the same kind of effect: on 3,568 new learner texts (PELIC, calib split
+  of eval_plan_v4), removing them took 42 of the 49 texts above the 1% threshold below it, and adding them
+  pushed 10 over. The command now scores a blank line as one line break. On those texts, the fixed detector
+  with the refitted calibration labels 11 as AI (0.3%), against 36 before; this is calib, not yet test.
+  Until the test split is scored, treat a "Likely AI" label on a learner essay with extra care.
 * Weak spots: AI essays of small Llama models (about 70% flagged), AI essays written in the voice of an
   English learner (about 77%) and Claude student essays (79%). A humanlike AI essay can get "Can't tell
   reliably": its score overlaps human essays, and a second detector tested on calib did not separate them
