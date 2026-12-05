@@ -5,13 +5,14 @@ PELIC texts of calib, from the raw scores saved by score_corpora.py. Each text g
 verdict is the one `detechum score --kind student_essay` gives. Rates are reported by first language, task,
 length and layout; the layout is read from the text as stored, before normalize strips its outer whitespace.
 
-Only calib is read: test is scored only after the tag eval_plan_v4. The output holds counts and scores, no text.
+Test is read only after the tag eval_plan_v4 (with --m1 7.734, the M1 threshold of plan §12). The output holds counts and scores, no text.
 
 Usage: .venv/bin/python eval/check_shipped_v4.py
 """
 
 import argparse
 import json
+import subprocess
 import re
 import statistics
 import unicodedata
@@ -61,9 +62,11 @@ def main():
     ap.add_argument("--scores", type=Path, default=Path("results/eval_v4/scores.jsonl"))
     ap.add_argument("--calibration", type=Path, default=Path("results/eval_v2/calibration.json"))
     ap.add_argument("--out", type=Path, default=Path("results/eval_v4/shipped_on_calib.json"))
+    ap.add_argument("--m1", type=float, default=M1_V3, help="score threshold counted as above_m1 (7.734 on test, plan §12)")
     args = ap.parse_args()
-    if "calib" not in args.manifest.name:
-        raise SystemExit("this script reads calib only; test waits for the tag eval_plan_v4")
+    if "calib" not in args.manifest.name and not subprocess.run(["git", "tag", "-l", "eval_plan_v4"],
+                                                                 capture_output=True, text=True).stdout.strip():
+        raise SystemExit("test is read only after the tag eval_plan_v4")
 
     rows = {json.loads(line)["sha256"]: json.loads(line) for line in args.manifest.read_text().splitlines()}
     saved = {json.loads(line)["sha256"]: json.loads(line) for line in args.scores.read_text().splitlines()}
@@ -97,10 +100,10 @@ def main():
         low, high = clopper_pearson(k, n)
         q = statistics.quantiles(s, n=100, method="inclusive") if len(s) > 1 else [s[0]] * 99
         return {"n": n, "likely_ai": k, "rate": k / n, "ci95": [low, high], "verdicts": dict(c),
-                "above_m1_v3": sum(x > M1_V3 for x in s), "raw_median": q[49], "raw_p90": q[89], "raw_p99": q[98]}
+                "above_m1": sum(x > args.m1 for x in s), "raw_median": q[49], "raw_p90": q[89], "raw_p99": q[98]}
 
-    report = {"calibration": calibration["name"], "manifest": str(args.manifest), "m1_v3": M1_V3,
-              "threshold_1pct_on_pelic_calib": threshold_for_fpr(scores["all"], 0.01),
+    report = {"calibration": calibration["name"], "manifest": str(args.manifest), "m1": args.m1,
+              "threshold_1pct_on_these_texts": threshold_for_fpr(scores["all"], 0.01),
               "groups": {key: summary(key) for key in sorted(counts)}}
 
     # Draft check (b): Chinese learners against all other non native learners of PELIC, one sided.
@@ -114,10 +117,10 @@ def main():
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1) + "\n")
-    print(f"1% threshold on PELIC calib: {report['threshold_1pct_on_pelic_calib']:.3f} (M1 of eval_v3: {M1_V3})")
+    print(f"1% threshold on these PELIC texts: {report['threshold_1pct_on_these_texts']:.3f} (M1 used: {args.m1})")
     for key, g in report["groups"].items():
         print(f"{key:48s} n={g['n']:5d}  Likely AI {g['likely_ai']:3d} ({g['rate']:5.1%}, upper {g['ci95'][1]:5.1%})"
-              f"  >7.945 {g['above_m1_v3']:3d}  median {g['raw_median']:6.2f}  p99 {g['raw_p99']:6.2f}")
+              f"  >m1 {g['above_m1']:3d}  median {g['raw_median']:6.2f}  p99 {g['raw_p99']:6.2f}")
     print("Chinese against other learners:", report["chinese_vs_other_learners"])
 
 
