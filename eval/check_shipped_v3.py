@@ -4,14 +4,16 @@ The shipped detector is GPTTrace with the student essay calibration of eval_v2 (
 as `detechum score --kind student_essay` uses it. No head was adopted (§11, item 2), so this is what a user gets.
 Each text goes through `cli.analyse` with its saved raw score, so the verdict is the one the command would give.
 
-Only calib is read: test is scored and looked at only after the tag eval_plan_v3 (§11, item 6). The output is
-counts per writer group, region and AI batch, with no text.
+Test is read only after the tag eval_plan_v3 (§11, item 6). Plan §12, item 5 reads it again with the scores of
+the layout fix (results/eval_v4/v3_fixed/scores.jsonl) and the calibration of eval_v4. The output is counts
+per writer group, region and AI batch, with no text.
 
 Usage: .venv/bin/python eval/check_shipped_v3.py
 """
 
 import argparse
 import json
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -45,8 +47,9 @@ def main():
     ap.add_argument("--calibration", type=Path, default=Path("results/eval_v2/calibration.json"))
     ap.add_argument("--out", type=Path, default=Path("results/eval_v3/shipped_on_calib.json"))
     args = ap.parse_args()
-    if "calib" not in args.manifest.name:
-        raise SystemExit("this script reads calib only; test waits for the tag eval_plan_v3")
+    if "calib" not in args.manifest.name and not subprocess.run(["git", "tag", "-l", "eval_plan_v3"],
+                                                                 capture_output=True, text=True).stdout.strip():
+        raise SystemExit("test is read only after the tag eval_plan_v3")
 
     rows = {json.loads(line)["sha256"]: json.loads(line) for line in args.manifest.read_text().splitlines()}
     saved = {json.loads(line)["sha256"]: json.loads(line) for line in args.scores.read_text().splitlines()}
