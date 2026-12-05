@@ -112,4 +112,6 @@ def normalize(text: str) -> tuple[str, NormalizationReport]:
     cleaned = _strip_invisible(text, report)
     cleaned = _fix_lookalikes(cleaned, report)
     cleaned = _fix_spaces(cleaned, report)
-    return cleaned, report
+    # One space before a human essay raised its GPTTrace score by about 10 (exploration of version 4), so
+    # outer whitespace never reaches the scorer. It carries no wording and is not reported.
+    return cleaned.strip(), report

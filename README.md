@@ -42,7 +42,8 @@ fetches the 4.1 GB that the command needs; the other models are used only by exp
 .venv/bin/detechum score essay.txt --calibration results/eval_v2/calibration.json --kind student_essay
 ```
 
-The command removes invisible characters and lookalike letters, scores the text with GPTTrace v8s 1B, maps the
+The command removes invisible characters, lookalike letters and the spaces and line breaks at the start
+and end of the text, scores the text with GPTTrace v8s 1B, maps the
 score to P(AI) with a 90% interval and prints a verdict with its reasons. A label is given only when the
 whole interval lies on one side of the threshold and the calibration texts of similar length rule out the
 other class. Otherwise the verdict is "Can't tell reliably". It then removes each sentence in
@@ -73,9 +74,16 @@ Current limits:
   [report](results/eval_v3/report.md)), the same calibration labelled 16 of 2,585 learner essays as AI
   (0.6%) and no essay of a native speaker (0 of 200); the learner gate passed. But essays of Chinese learners
   were labelled as AI more often: 9 of 397 (2.3%, up to 4.3%), against 2 of 1,492 for the other EFL regions.
-  This was found on calib and confirmed on test. Its cause is not known: the exam template explanation did
-  not hold. Singapore also showed 5 of 199, which was not tested. Treat a "Likely AI" label on a learner
-  essay with extra care.
+  This was found on calib and confirmed on test. The exam template explanation did not hold. Singapore also
+  showed 5 of 199, which was not tested.
+* The likely cause, found after that run on texts already seen: some ICNALE files start with a space (200
+  of the 794 Chinese essays, 20 Singaporean, 13 Pakistani). One space before an essay by an English learner
+  raised its GPTTrace score by about 10 (median; ICNALE and ELLIPSE), less for other human essays, and by
+  about 1 for AI essays. 13 of the 16 essays labelled as AI on test started with a space; with the space
+  removed, none of the 233 ICNALE essays that start with one scores above the 1% threshold of calib. The
+  command now strips the text before scoring. The calibration is unchanged: none of its human texts started
+  with whitespace. The fix is not yet measured on new texts; the version 4 plan will test it. Until then,
+  treat a "Likely AI" label on a learner essay with extra care.
 * Weak spots: AI essays of small Llama models (about 70% flagged), AI essays written in the voice of an
   English learner (about 77%) and Claude student essays (79%). A humanlike AI essay can get "Can't tell
   reliably": its score overlaps human essays, and a second detector tested on calib did not separate them
@@ -133,3 +141,5 @@ works without them.
 The `eval_plan_v1` tag is the freeze reference for the metrics, thresholds and verdict rules in
 [docs/evaluation/plan.md](docs/evaluation/plan.md) and `eval/config/thresholds.yaml`. The one run on its test split,
 `eval_v1`, is recorded in §9 of the plan. The tag `eval_plan_v2` does the same for its run, `eval_v2`.
+The saved scores of `eval_v1`, `eval_v2` and `eval_v3` were made before the command stripped the start and
+end of a text. To rebuild them exactly, use the code at the tag of that run.
