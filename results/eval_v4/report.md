@@ -108,9 +108,35 @@ use each detector's threshold fitted on all text types, shown above.
   cost falls on human essays. It matches calib, where the refit took human student essays labelled as AI from
   12 to 24.
 
+## Item 5: ICNALE essays of eval_v3 with the fix
+
+Run on 6 Dec 2026 at the maintainer's request. These essays were seen in eval_v3, so this is a measure on texts
+already seen and not a rerun of eval_v3; the refit never used them. Essays the fix leaves unchanged keep their
+eval_v3 score (`seed_v2_calib_fixed.py --v3`, against the normalization of `eval_plan_v3`); 2,011 of 6,971
+were scored again (`score_corpora.py --v3 --manifests eval/manifests_v3 --out results/eval_v4/v3_fixed`). Verdicts from
+`eval/check_shipped_v3.py` with the student essay calibration: [shipped_on_test.json](v3_fixed/shipped_on_test.json)
+and [shipped_on_calib.json](v3_fixed/shipped_on_calib.json). The "before" column reproduces the eval_v3 report
+and the committed calib file.
+
+| ICNALE | Test before | Test after | Calib before | Calib after |
+|---|---|---|---|---|
+| Learners labelled "Likely AI" | 16 of 2,585 (up to 1.0%) | 5 of 2,585 (up to 0.5%) | 19 of 2,586 | 5 of 2,586 |
+| China | 9 of 397 | **0 of 397** | 13 of 397 | 1 of 397 |
+| Other five EFL regions | 2 of 1,492 | 2 of 1,492 | 1 of 1,493 | 1 of 1,493 |
+| China against the others, one sided Fisher p | 0.00003 | 1.0 | 0.00000002 | 0.38 |
+| Native writers | 0 of 200 | **1 of 200** | 1 of 200 | **4 of 200** |
+| AI essays labelled "Likely AI" | 561 of 566 (99.1%) | 553 of 566 (97.7%) | 586 of 591 | 576 of 591 |
+
+* The Chinese gap of eval_v3 is gone on ICNALE. The fix changed 200 EFL essays, with a median score shift of
+  −11.25: these are the essays that start with a space, found after eval_v3.
+* No native essay changed score. The natives labelled as AI rose from 1 to 5 of 400 across both splits only
+  because of the refitted calibration, the same cost seen in (d).
+* So on ICNALE the Chinese gap was the leading space. On PELIC (check b) the texts were scored after the strip
+  and the gap is smaller but present, so it has another cause, not yet known.
+
 ## Open
 
-* Item 5 of the plan: whether to rescore the ICNALE essays of eval_v3 with the fix, reported as texts already
-  seen.
 * The Chinese gap of (b) and the effect of joining lines in (c) need new texts before any change to the
   detector is claimed to fix them.
+* The refit doubled human student essays labelled as AI in (d) and raised natives on ICNALE. A calibration that
+  keeps the human rate of eval_v2 at some cost in AI detection is a choice for the next plan.

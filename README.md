@@ -89,7 +89,9 @@ Current limits:
   raised its GPTTrace score by about 10 (median; ICNALE and ELLIPSE), less for other human essays, and by
   about 1 for AI essays. 13 of the 16 essays labelled as AI on test started with a space; with the space
   removed, none of the 233 ICNALE essays that start with one scores above the 1% threshold of calib. The
-  command now strips the text before scoring.
+  command now strips the text before scoring. Rescored with the current detector (texts already seen,
+  [report](results/eval_v4/report.md)), Chinese learners on ICNALE test go from 9 to 0 of 397 labelled as AI,
+  and all learners from 16 to 5 of 2,585; native writers go from 0 to 1 of 200, from the refit.
 * Blank lines between paragraphs had the same kind of effect: on 3,568 new learner texts (PELIC, calib split
   of eval_plan_v4), removing them took 42 of the 49 texts above the 1% threshold below it, and adding them
   pushed 10 over. The command now scores a blank line as one line break. On those texts, the fixed detector
