@@ -1,0 +1,114 @@
+{
+ "m1": 7.734,
+ "calibration": "calibration_eval_v4/student_essay",
+ "n_texts": 3447,
+ "changes": {
+  "S1": {
+   "applied": 3447,
+   "normalized_back": 3447,
+   "scored": 0,
+   "median_shift": null,
+   "verdict_changed": 0,
+   "verdict_moves": {},
+   "to_likely_ai": 0,
+   "rose_above_m1": 0,
+   "fell_below_m1": 0
+  },
+  "N1": {
+   "applied": 3447,
+   "normalized_back": 3447,
+   "scored": 0,
+   "median_shift": null,
+   "verdict_changed": 0,
+   "verdict_moves": {},
+   "to_likely_ai": 0,
+   "rose_above_m1": 0,
+   "fell_below_m1": 0
+  },
+  "V1": {
+   "applied": 1918,
+   "normalized_back": 1918,
+   "scored": 0,
+   "median_shift": null,
+   "verdict_changed": 0,
+   "verdict_moves": {},
+   "to_likely_ai": 0,
+   "rose_above_m1": 0,
+   "fell_below_m1": 0
+  },
+  "V2": {
+   "applied": 2790,
+   "normalized_back": 70,
+   "scored": 2720,
+   "median_shift": 1.1202044486999512,
+   "verdict_changed": 152,
+   "verdict_moves": {
+    "Likely AI written or AI edited -> Can't tell reliably": 2,
+    "Can't tell reliably -> Likely AI written or AI edited": 7,
+    "Can't tell reliably -> Likely human written": 48,
+    "Likely human written -> Can't tell reliably": 90,
+    "Likely human written -> Likely AI written or AI edited": 5
+   },
+   "to_likely_ai": 12,
+   "rose_above_m1": 8,
+   "fell_below_m1": 1
+  },
+  "V3": {
+   "applied": 1679,
+   "normalized_back": 688,
+   "scored": 991,
+   "median_shift": -0.860957145690918,
+   "verdict_changed": 49,
+   "verdict_moves": {
+    "Likely AI written or AI edited -> Can't tell reliably": 1,
+    "Likely AI written or AI edited -> Likely human written": 1,
+    "Can't tell reliably -> Likely human written": 44,
+    "Likely human written -> Can't tell reliably": 3
+   },
+   "to_likely_ai": 0,
+   "rose_above_m1": 0,
+   "fell_below_m1": 1
+  },
+  "V4": {
+   "applied": 872,
+   "normalized_back": 407,
+   "scored": 465,
+   "median_shift": -1.1780366897583008,
+   "verdict_changed": 33,
+   "verdict_moves": {
+    "Likely AI written or AI edited -> Can't tell reliably": 1,
+    "Can't tell reliably -> Likely human written": 32
+   },
+   "to_likely_ai": 0,
+   "rose_above_m1": 0,
+   "fell_below_m1": 1
+  },
+  "V5": {
+   "applied": 2790,
+   "normalized_back": 2790,
+   "scored": 0,
+   "median_shift": null,
+   "verdict_changed": 0,
+   "verdict_moves": {},
+   "to_likely_ai": 0,
+   "rose_above_m1": 0,
+   "fell_below_m1": 0
+  },
+  "I4": {
+   "applied": 2790,
+   "normalized_back": 885,
+   "scored": 1905,
+   "median_shift": 0.10338211059570312,
+   "verdict_changed": 82,
+   "verdict_moves": {
+    "Likely AI written or AI edited -> Can't tell reliably": 3,
+    "Can't tell reliably -> Likely AI written or AI edited": 3,
+    "Can't tell reliably -> Likely human written": 43,
+    "Likely human written -> Can't tell reliably": 33
+   },
+   "to_likely_ai": 3,
+   "rose_above_m1": 3,
+   "fell_below_m1": 2
+  }
+ }
+}

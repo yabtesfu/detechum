@@ -68,10 +68,12 @@ Current limits:
   `--kind student_essay` 4,197 human and 2,187 AI essays ([report](results/eval_v2/report.md)). P(AI)
   assumes that mix of texts. It was refitted on the same texts after the layout fix below
   (`results/eval_v4/calibration.json`); `results/eval_v2/calibration.json` belongs to the detector before it.
-* The test results below were measured before the layout fix. On calib, the fix lowered the share of AI
-  student essays labelled as AI from 90.7% to 88.7% (with the refit), because blank lines had raised AI
-  scores too. The version 4 plan measures the fixed detector on new learner texts
-  ([plan §12](docs/evaluation/plan.md)).
+* The test results below were measured before the layout fix. Rescored with the fix and the refit (texts
+  already seen, [report](results/eval_v4/report.md)), AI student essays labelled as AI go from 88.3% to
+  87.7%, and human student essays labelled as AI from 15 to 30 of 3,967 (0.8%, up to 1.1%). Over all kinds
+  of text, AI texts labelled as AI fall from 92.7% to 84.4%, because blank lines had raised AI scores too.
+  These verdict rates include texts under 150 words, which receive no verdict. The earlier 90.6% figure
+  below measures raw scores above M1.
 * On the test split, no essay of an English learner (0 of 3,245) or of a native writer (0 of 242) was
   flagged. 15 of 3,910 human student essays of 150 words or more were labelled as AI, all of them polished
   essays by unknown writers from one source (IvyPanda). Of the AI student essays, 90.6% were flagged at a 1%
@@ -91,8 +93,13 @@ Current limits:
 * Blank lines between paragraphs had the same kind of effect: on 3,568 new learner texts (PELIC, calib split
   of eval_plan_v4), removing them took 42 of the 49 texts above the 1% threshold below it, and adding them
   pushed 10 over. The command now scores a blank line as one line break. On those texts, the fixed detector
-  with the refitted calibration labels 11 as AI (0.3%), against 36 before; this is calib, not yet test.
-  Until the test split is scored, treat a "Likely AI" label on a learner essay with extra care.
+  with the refitted calibration labels 11 as AI (0.3%), against 36 before.
+* On 3,447 new learner texts (PELIC, test split of eval_plan_v4, scored once after the tag,
+  [report](results/eval_v4/report.md)), the fixed detector labels 9 as AI (0.3%, up to 0.5%); the learner
+  gate of at most 2% passed. Texts of Chinese learners are still labelled as AI more often: 5 of 691 (0.7%,
+  up to 1.7%) against 4 of 2,756 for the other learners (one sided Fisher p = 0.02). The gap is smaller than
+  on ICNALE but still there. Joining all lines of a learner text into one paragraph raised its score (median
+  +1.1) and moved 12 of 2,720 texts to "Likely AI": keep the paragraphs when pasting a text.
 * Weak spots: AI essays of small Llama models (about 70% flagged), AI essays written in the voice of an
   English learner (about 77%) and Claude student essays (79%). A humanlike AI essay can get "Can't tell
   reliably": its score overlaps human essays, and a second detector tested on calib did not separate them
