@@ -11,6 +11,14 @@ class NormalizeTest(unittest.TestCase):
         self.assertFalse(report.evasion_suspected)
         self.assertEqual(report.summary(), [])
 
+    def test_outer_whitespace_is_removed_and_inner_layout_kept(self):
+        text = "First line.\n\nSecond  line."
+        for padded in (" " + text, "\n" + text, text + " \n", " \t" + text):
+            cleaned, report = normalize(padded)
+            self.assertEqual(cleaned, text)
+            self.assertEqual(report.summary(), [])
+        self.assertEqual(normalize(" " + text)[0], text)  # a typographic space becomes a space first
+
     def test_zero_width_space_is_removed_and_reported(self):
         cleaned, report = normalize("exer\u200bcise")
         self.assertEqual(cleaned, "exercise")
