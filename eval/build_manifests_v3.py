@@ -26,6 +26,8 @@ def stratum(r: dict) -> str:
         return f"icnale/{r['region']}"
     if r["source"] == "olmo_icnale":
         return f"olmo_icnale/{r['topic']}"
+    if r["source"] == "pelic":  # eval_plan_v4; no source of eval_plan_v3 is affected
+        return f"pelic/{r['l1']}"
     return r["source"]
 
 

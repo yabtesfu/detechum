@@ -839,3 +839,52 @@ Open questions for the project owner before any data is fetched:
   not first language).
 * ~~Whether to write Claude essays for test again, at about 250,000 tokens per 100 essays.~~ Decided on 3 Dec
   2026: no; 600 OLMo essays on the ICNALE statements were written locally instead (item 5).
+
+## 12. Changes of eval_plan_v4 (draft, not frozen)
+
+Reason: after eval_v3, an exploration on texts already seen ([results/explore_v4](../../results/explore_v4/report.md))
+found that one space at the start of a learner's essay raised GPTTrace's score by about 10, and that 13 of the 16
+learner essays labelled as AI on the test split of eval_v3 started with a space. `detechum score` now strips
+outer whitespace before scoring (PR #19). eval_plan_v4 measures that detector on learners it has never seen, and
+how much its verdict depends on the layout of a text. No metric, threshold or verdict rule of §2 changes, except
+where this section says so.
+
+1. **The detector under test** is the one users get after PR #19: GPTTrace v8s 1B with the student essay
+   calibration of eval_v2, as `detechum score --kind student_essay` applies it. Nothing is refitted except the
+   M1 threshold, which comes from calib. The sentence stability rule of the exploration is withdrawn and is not
+   tested.
+2. **New data.** *Fetched on 5 Dec 2026, before any of its texts was scored:* the written part of **PELIC**
+   (github.com/ELI-Data-Mining-Group/PELIC-dataset, branch master, from Git LFS; download approved by the owner):
+   `corpus_files/answer.csv` (181,598,254 bytes, SHA 256 `aed51c29…75500416`), `question.csv` (651,736 bytes,
+   `32ceeb6c…25abb54e`) and `student_information.csv` (309,018 bytes, `0b789694…5873e5cf`). License CC BY-NC-ND
+   4.0: the texts never enter git; only scores and counts are published. Loader: `corpora.pelic`.
+   * Texts written from 2006 to 2012 by students of an intensive English program in the United States, with
+     the first language each student entered. Only the first version of a paragraph or essay task is kept
+     (question types 1 and 4); later versions are revisions after feedback.
+   * Manifests (`eval/build_manifests_v4.py`): texts of 150 words or more, none of them in an earlier manifest,
+     24 repeated texts left out. Students are dealt to the smaller split within their first language, with
+     the seed of eval_v1, so all texts of a student are in one split. **calib: 3,568 texts of 486 students;
+     test: 3,447 texts of 537 students.** Largest groups in test: Arabic 1,106, Korean 706, Chinese 691,
+     Japanese 257, Spanish 177, Thai 146. Students who entered Taiwanese are their own group, as entered.
+   * Only 7 texts are by native speakers of English, so PELIC has no native comparison of its own.
+   * Layout, counted before any score: in test, 909 texts start with whitespace, 2,181 end with it, 2,720 have
+     line breaks and 1,543 have lines that start with spaces (indented paragraphs). calib is alike (899, 2,171,
+     2,862 and 1,559).
+3. **calib is scored and looked at first**
+   (`python eval/score_corpora.py --v4 --manifests eval/manifests_v4 --splits calib --out results/eval_v4`): rates
+   by first language, task and layout, and the M1 threshold. The checks of test are written into item 4 after
+   that look and before the tag; the owner then tags `eval_plan_v4`, and test is scored once.
+4. **Checks of test, draft to be fixed after the calib look:**
+   * **(a) Learner gate:** the 95% upper bound of the share of PELIC texts labelled "Likely AI written or AI
+     edited" is at most 2%. The native part of the rule of upper bounds does not apply (item 2).
+   * **(b) Chinese learners:** labelled as AI no more often than the other learners of PELIC (one sided Fisher
+     exact test; a p value under 0.05 means the gap of eval_v3 is still there).
+   * **(c) Layout:** each human text of test is also scored with layout changes that keep its words (the list
+     is fixed after calib, among: a space or line break added at the start, line breaks joined, indentation
+     removed or added, Windows line endings). Reported: the texts whose verdict changes, per change.
+5. **Open questions for the owner:**
+   * The AI side of test: (i) none, since eval_plan_v4 is about false labels, and the AI detection rates of
+     eval_v2 and eval_v3 stand (the fix changes only texts with outer whitespace); or (ii) new AI texts on
+     PELIC's tasks by a local model, its download size stated first.
+   * Whether to rescore the ICNALE essays of eval_v3 with the fix, reported as texts already seen and not as a
+     rerun of eval_v3.
