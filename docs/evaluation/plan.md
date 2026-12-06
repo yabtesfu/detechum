@@ -944,12 +944,12 @@ threshold or verdict rule of §2 changes, except where this section says so.
 5. **Open question for the owner:** whether to rescore the ICNALE essays of eval_v3 with the fix, reported as
    texts already seen and not as a rerun of eval_v3.
 
-## 13. Changes of eval_plan_v5 (draft, not frozen)
+## 13. Changes of eval_plan_v5 (frozen at the tag)
 
 Reason: the refit of eval_v4 doubled the human student essays labelled as AI (15 to 30 of 3,967 on the test split
 of eval_plan_v2, texts already seen), joining the lines of a learner text raises its score (check c of eval_v4),
 and the PELIC Chinese gap of check (b) has no known cause. eval_plan_v5 lowers human false positives, studies
-layout sensitivity and looks at the Chinese gap. Draft dated 6 Dec 2026. No new detector,
+layout sensitivity and looks at the Chinese gap. Final plan dated 6 Dec 2026. No new detector,
 trained head or redesign. Each step needs the maintainer's approval before the next one starts. Existing tags are
 never moved and frozen tests are never rerun.
 
@@ -1080,7 +1080,7 @@ never moved and frozen tests are never rerun.
    frozen candidate and eval_v4 are compared on the same fresh texts. Fresh data depends on internet access and
    the maintainer's approval. Without it, eval_v5 stops after calib and the explorations, earlier test splits
    are not reused as independent evidence, and eval_v5 is not said to pass.
-   * *Proposed TECCL checks, pending approval before the tag:* on the 2,539 test texts, the candidate's 95%
+   * *TECCL checks, approved for the freeze on 6 Dec 2026:* on the 2,539 test texts, the candidate's 95%
      Clopper Pearson upper bound for "Likely AI" labels is at most 2%, and its label count is no greater than
      eval_v4's on the same texts. Report the paired verdict counts and intervals for both detectors.
      Pin both normalizers and calibration files before the tag; the eval_v4 baseline is the detector at
@@ -1090,11 +1090,65 @@ never moved and frozen tests are never rerun.
    * TECCL measures fresh Chinese texts only. Its missing author IDs prevent verification of the author
      separation required above, and its regions cannot substitute for other first language groups. Report
      those limits explicitly; TECCL alone cannot establish the full independent validation described here.
-   * *Fresh AI side, pending design:* generate essays on TECCL test prompts with several generators and
+   * *Fresh AI design requirements, settled below:* generate essays on TECCL test prompts with several generators and
      compare the frozen candidate and eval_v4 on the same essays. Fix generators, sample counts, generation
      settings and the AI detection threshold or allowed loss relative to eval_v4 before the tag. Confirm
-     model downloads and sizes before fetching anything. Until these choices are settled, the test criteria
-     remain a draft. A human-only test measures false positives and cannot establish AI detection.
+     model downloads and sizes before fetching anything. A human-only test measures false positives and cannot
+     establish AI detection.
+   * *Fresh AI side, approved by the maintainer on 6 Dec 2026* (script `eval/generate_teccl_ai_v5.py`; per
+     generator 375 university, 70 secondary and 5 other school levels):
+     * *What calib says about the cost.* On the AI student essays of calib of eval_plan_v2 (150 words or more,
+       fixed scores), eval_v2 unchanged labels 1,862 of 2,152 as AI and eval_v4 labels 1,940. All 78 differences
+       go one way: the candidate gives up about 3.6 points of AI detection. Step 1 accepted that cost for
+       fewer human essays labelled AI, so the gate below bounds the cost instead of forbidding it.
+     * *Generators.* Two local models never used in any manifest, both Apache 2.0, both already on the
+       machine (no download), run through Ollama 0.40.18 and pinned by digest: Qwen 3.5 4B (`qwen3.5:4b`,
+       `7f3251fa…f2d13`, thinking off) and Gemma 4 E4B (`gemma4:e4b-it-qat`, `ee665637…7e15f`). The Llama 3.2
+       3B folder in `data/external/models` has no weights, so it is not used.
+     * *Sample.* 450 essays per generator, 900 in all. Each essay is paired with one TECCL test text drawn
+       with a fixed seed, in proportion to school level: it gets that text's prompt, its word count as the
+       target, and its school level. Half the essays use a plain instruction; half ask for the voice of a
+       Chinese student of that school level learning English (the weak spot of eval_v4). The instructions:
+       plain, "Write an English essay of about {n} words on this topic: {prompt}"; learner voice, "You are a
+       Chinese {school} student learning English. Write an English essay of about {n} words on this topic:
+       {prompt}. Write it the way such a student would." Neither asks for mistakes on purpose. Settings: temperature
+       0.8, top p 0.95, one seed per essay, a token budget of 2.5 times the target. An essay under 150 words is
+       dropped and counted, never regenerated. The prompts and essays stay in `data/external/`, never in git.
+     * *Gate (paired, same essays and same scores).* Loss = essays eval_v4 labels "Likely AI" and the candidate
+       does not, divided by all essays. The candidate passes if the one sided 95% Clopper Pearson upper bound of
+       the loss is at most 6 points, that is at most 42 of 900 essays. With a true loss of 3.6 points the bound
+       is expected near 4.7 and the gate passes with probability 0.96; with a true loss of 6 points it passes
+       with probability 0.05.
+     * *Reported, not gated:* "Likely AI" rates of both detectors with intervals, overall and by generator,
+       voice, school level and length. No floor on absolute AI detection: it depends on the generators more
+       than on the calibration, which is the choice under test. A low rate is reported as a limit.
+     * *Gemma essays rewritten on 6 Dec 2026, before the tag and before any essay was scored* (approved by the
+       maintainer). The first run left Gemma's thinking on: Gemma 4 thinks by default, which the script did not
+       check. The hidden thinking used up the token budget, so 243 of 450 Gemma essays were cut off and 193
+       fell under 150 words; Qwen, with thinking off, had 0 cut off and 2 under 150 words. On a topic outside
+       the test, Gemma used all 625 tokens and wrote 62 words with thinking on, and stopped at 250 words with
+       it off. All 450 Gemma essays are written again with thinking off, with the same tasks and seeds; the
+       Qwen essays stay. This redoes every essay of one generator for a setting error, so it selects none.
+       The first run is kept, unscored, in `data/external/generated/teccl_v5_discarded/`.
+     * *Essays written, 6 Dec 2026, none scored.* All 900 finished on their own (no essay hit the token budget).
+       Under 150 words: Qwen 2 of 450, Gemma 65 of 450 (52 plain, 13 learner voice). Gemma writes about 0.94
+       of its target, so a target near 150 words falls short: 64 of the 67 short essays had a target under 175.
+       They are left out by the rule, so the AI essays run a little longer than the human texts they pair with.
+     * *Test manifest* (`eval/build_manifests_v5.py`, AI essays by `corpora.teccl_ai`): the 833 AI essays of 150
+       words or more join test only (Qwen 448: 223 plain, 225 learner; Gemma 385: 173 plain, 212 learner).
+       Rebuilding leaves calib and the TECCL rows of test byte for byte as before. **test: 2,539 TECCL texts
+       and 833 AI essays.** With 833 essays the gate of 6 points allows at most 38 essays lost; it passes with
+       probability 0.94 at a true loss of 3.6 points and 0.04 at 6 points.
+   * *Frozen for the tag, 6 Dec 2026.*
+     * Candidate: GPTTrace v8s 1B, normalize with C1, `results/eval_v5/calibration.json` (a byte copy of
+       `results/eval_v2/calibration.json`, SHA 256 `3d75c7ea…8cec1c`), `--kind student_essay`.
+     * Baseline: the same scorer, the normalize of `eval_plan_v4`, `results/eval_v4/calibration.json`. The two
+       normalizers give the same scoring text for all 3,372 test texts (checked without scoring), so both
+       detectors share one score per text and test is scored once.
+     * Scoring: `score_corpora.py --v5 --splits test --manifests eval/manifests_v5 --out results/eval_v5/test`.
+     * Checks: `eval/check_v5.py`, gates H1 and H2 (TECCL) and A1 (AI essays) as above, written to
+       `results/eval_v5/test_checks.json`. Run on calib (`--split calib`) it reproduces the table of the calib
+       look: 0 and 4 of 2,474, Henan 0 and 4 of 159. eval_v5 passes only if H1, H2 and A1 all pass.
 5. **Release criteria.** The learner gate of eval_v4 stays. The candidate must meet the budget of item 1. Test
    acceptance criteria are written before the tag, sized to the fresh data. Reported: AI detection, human false
    positives, learner group gaps, abstention, layout sensitivity, with confidence intervals. Candidate,

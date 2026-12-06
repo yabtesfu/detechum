@@ -323,9 +323,24 @@ def load_all_v4(root: Path) -> list[dict]:
     return pelic(root / "pelic")
 
 
-def load_all_v5(root: Path) -> list[dict]:
-    """Every record of the new source of eval_plan_v5 (plan §13)."""
-    return teccl(root / "teccl")
+def teccl_ai(root: Path) -> list[dict]:
+    """AI essays on the prompts of TECCL test texts, written for eval_plan_v5 (plan §13, item 4) by
+    eval/generate_teccl_ai_v5.py. Every essay is kept, dropped ones included; the manifest applies the word floor.
+    A group is a generator and a prompt."""
+    out = []
+    for folder in sorted(p for p in root.iterdir() if p.is_dir()):
+        for r in _jsonl(folder / "records.jsonl"):
+            text = (folder / f"{r['id']}.txt").read_text(encoding="utf-8")
+            out.append(_record(text, "teccl_ai", r["id"], "ai", None, "student_essay", r["generator"],
+                               f"{r['generator']}/{r['prompt_key']}", "written for this project",
+                               r["written_at"][:10], voice=r["voice"], school=r["school"],
+                               target_words=r["target_words"], prompt_key=r["prompt_key"]))
+    return out
+
+
+def load_all_v5(root: Path, ai: bool = True) -> list[dict]:
+    """Every record of the new sources of eval_plan_v5 (plan §13): TECCL, and the AI essays for its test."""
+    return teccl(root / "teccl") + (teccl_ai(root / "generated/teccl_v5") if ai else [])
 
 
 def load_all(root: Path) -> list[dict]:
