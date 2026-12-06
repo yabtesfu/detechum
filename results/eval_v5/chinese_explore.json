@@ -1,0 +1,413 @@
+{
+ "texts": 7015,
+ "top_1pct_threshold": 6.158,
+ "calibration": "calibration_eval_v4/student_essay",
+ "splits": {
+  "calib": {
+   "chinese": {
+    "texts": 692,
+    "likely_ai": 0,
+    "top_1pct": 5,
+    "median_score": -7.1
+   },
+   "other": {
+    "texts": 2876,
+    "likely_ai": 11,
+    "top_1pct": 33,
+    "median_score": -7.38
+   }
+  },
+  "test": {
+   "chinese": {
+    "texts": 691,
+    "likely_ai": 5,
+    "top_1pct": 11,
+    "median_score": -7.3
+   },
+   "other": {
+    "texts": 2756,
+    "likely_ai": 4,
+    "top_1pct": 21,
+    "median_score": -7.58
+   }
+  }
+ },
+ "both_splits": {
+  "chinese": {
+   "texts": 1383,
+   "likely_ai": 5,
+   "top_1pct": 16,
+   "median_score": -7.21
+  },
+  "other": {
+   "texts": 5632,
+   "likely_ai": 15,
+   "top_1pct": 54,
+   "median_score": -7.49
+  }
+ },
+ "fisher_likely_ai_both_splits": 0.3578550972996486,
+ "mann_whitney_scores_chinese_higher": 0.000286864876028488,
+ "students": {
+  "chinese": {
+   "likely_ai_texts": 5,
+   "students": 3,
+   "texts_per_student": [
+    3,
+    1,
+    1
+   ],
+   "test_students": 104,
+   "test_students_with_likely_ai": 3
+  },
+  "other": {
+   "likely_ai_texts": 15,
+   "students": 13,
+   "texts_per_student": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "test_students": 433,
+   "test_students_with_likely_ai": 4
+  }
+ },
+ "fisher_test_by_student": 0.13600264225633937,
+ "near_duplicates": {
+  "overlap_at_least": 0.8,
+  "pairs": 610,
+  "texts_in_a_pair": 1084,
+  "pairs_both_likely_ai": 3,
+  "likely_ai_texts_in_a_pair": 9
+ },
+ "strata": {
+  "task": {
+   "essay": {
+    "chinese": {
+     "texts": 496,
+     "likely_ai": 1,
+     "top_1pct": 1,
+     "median_score": -7.95
+    },
+    "other": {
+     "texts": 2070,
+     "likely_ai": 3,
+     "top_1pct": 8,
+     "median_score": -8.07
+    }
+   },
+   "paragraph": {
+    "chinese": {
+     "texts": 887,
+     "likely_ai": 4,
+     "top_1pct": 15,
+     "median_score": -6.73
+    },
+    "other": {
+     "texts": 3562,
+     "likely_ai": 12,
+     "top_1pct": 46,
+     "median_score": -7.11
+    }
+   }
+  },
+  "layout": {
+   "blank lines": {
+    "chinese": {
+     "texts": 647,
+     "likely_ai": 1,
+     "top_1pct": 4,
+     "median_score": -7.98
+    },
+    "other": {
+     "texts": 2960,
+     "likely_ai": 3,
+     "top_1pct": 14,
+     "median_score": -8.01
+    }
+   },
+   "indentation": {
+    "chinese": {
+     "texts": 251,
+     "likely_ai": 0,
+     "top_1pct": 4,
+     "median_score": -6.47
+    },
+    "other": {
+     "texts": 843,
+     "likely_ai": 5,
+     "top_1pct": 14,
+     "median_score": -6.73
+    }
+   },
+   "no line break": {
+    "chinese": {
+     "texts": 283,
+     "likely_ai": 4,
+     "top_1pct": 7,
+     "median_score": -6.49
+    },
+    "other": {
+     "texts": 1150,
+     "likely_ai": 7,
+     "top_1pct": 21,
+     "median_score": -6.75
+    }
+   },
+   "single line breaks": {
+    "chinese": {
+     "texts": 202,
+     "likely_ai": 0,
+     "top_1pct": 1,
+     "median_score": -6.95
+    },
+    "other": {
+     "texts": 679,
+     "likely_ai": 0,
+     "top_1pct": 5,
+     "median_score": -7.39
+    }
+   }
+  },
+  "yrs_english": {
+   "1-2 years": {
+    "chinese": {
+     "texts": 51,
+     "likely_ai": 0,
+     "top_1pct": 1,
+     "median_score": -7.27
+    },
+    "other": {
+     "texts": 837,
+     "likely_ai": 2,
+     "top_1pct": 4,
+     "median_score": -7.58
+    }
+   },
+   "3-5 years": {
+    "chinese": {
+     "texts": 213,
+     "likely_ai": 0,
+     "top_1pct": 4,
+     "median_score": -7.3
+    },
+    "other": {
+     "texts": 698,
+     "likely_ai": 4,
+     "top_1pct": 12,
+     "median_score": -7.42
+    }
+   },
+   "less than 1 year": {
+    "chinese": {
+     "texts": 27,
+     "likely_ai": 0,
+     "top_1pct": 1,
+     "median_score": -6.39
+    },
+    "other": {
+     "texts": 721,
+     "likely_ai": 1,
+     "top_1pct": 3,
+     "median_score": -7.94
+    }
+   },
+   "more than 5 years": {
+    "chinese": {
+     "texts": 875,
+     "likely_ai": 5,
+     "top_1pct": 10,
+     "median_score": -7.1
+    },
+    "other": {
+     "texts": 2431,
+     "likely_ai": 5,
+     "top_1pct": 25,
+     "median_score": -7.18
+    }
+   },
+   "none": {
+    "chinese": {
+     "texts": 0,
+     "likely_ai": 0,
+     "top_1pct": 0,
+     "median_score": null
+    },
+    "other": {
+     "texts": 48,
+     "likely_ai": 0,
+     "top_1pct": 0,
+     "median_score": -7.92
+    }
+   },
+   "unknown": {
+    "chinese": {
+     "texts": 217,
+     "likely_ai": 0,
+     "top_1pct": 0,
+     "median_score": -7.41
+    },
+    "other": {
+     "texts": 897,
+     "likely_ai": 3,
+     "top_1pct": 10,
+     "median_score": -7.78
+    }
+   }
+  },
+  "yrs_english_env": {
+   "1-2 years": {
+    "chinese": {
+     "texts": 237,
+     "likely_ai": 0,
+     "top_1pct": 2,
+     "median_score": -7.51
+    },
+    "other": {
+     "texts": 691,
+     "likely_ai": 0,
+     "top_1pct": 2,
+     "median_score": -7.64
+    }
+   },
+   "3-5 years": {
+    "chinese": {
+     "texts": 149,
+     "likely_ai": 0,
+     "top_1pct": 1,
+     "median_score": -7.51
+    },
+    "other": {
+     "texts": 369,
+     "likely_ai": 2,
+     "top_1pct": 3,
+     "median_score": -8.02
+    }
+   },
+   "less than 1 year": {
+    "chinese": {
+     "texts": 507,
+     "likely_ai": 2,
+     "top_1pct": 7,
+     "median_score": -6.68
+    },
+    "other": {
+     "texts": 2135,
+     "likely_ai": 4,
+     "top_1pct": 17,
+     "median_score": -7.38
+    }
+   },
+   "more than 5 years": {
+    "chinese": {
+     "texts": 64,
+     "likely_ai": 0,
+     "top_1pct": 0,
+     "median_score": -7.0
+    },
+    "other": {
+     "texts": 461,
+     "likely_ai": 1,
+     "top_1pct": 6,
+     "median_score": -7.71
+    }
+   },
+   "none": {
+    "chinese": {
+     "texts": 209,
+     "likely_ai": 3,
+     "top_1pct": 6,
+     "median_score": -7.28
+    },
+    "other": {
+     "texts": 1079,
+     "likely_ai": 5,
+     "top_1pct": 16,
+     "median_score": -7.05
+    }
+   },
+   "unknown": {
+    "chinese": {
+     "texts": 217,
+     "likely_ai": 0,
+     "top_1pct": 0,
+     "median_score": -7.41
+    },
+    "other": {
+     "texts": 897,
+     "likely_ai": 3,
+     "top_1pct": 10,
+     "median_score": -7.78
+    }
+   }
+  },
+  "length": {
+   "under 200": {
+    "chinese": {
+     "texts": 397,
+     "likely_ai": 2,
+     "top_1pct": 7,
+     "median_score": -6.51
+    },
+    "other": {
+     "texts": 1663,
+     "likely_ai": 5,
+     "top_1pct": 24,
+     "median_score": -6.98
+    }
+   },
+   "200 to 399": {
+    "chinese": {
+     "texts": 564,
+     "likely_ai": 3,
+     "top_1pct": 8,
+     "median_score": -7.19
+    },
+    "other": {
+     "texts": 2509,
+     "likely_ai": 10,
+     "top_1pct": 26,
+     "median_score": -7.62
+    }
+   },
+   "400 or more": {
+    "chinese": {
+     "texts": 422,
+     "likely_ai": 0,
+     "top_1pct": 1,
+     "median_score": -7.93
+    },
+    "other": {
+     "texts": 1460,
+     "likely_ai": 0,
+     "top_1pct": 4,
+     "median_score": -7.9
+    }
+   }
+  },
+  "prompts_answered_by_both": {
+   "chinese": {
+    "texts": 1329,
+    "likely_ai": 5,
+    "top_1pct": 14,
+    "median_score": -7.26
+   },
+   "other": {
+    "texts": 4187,
+    "likely_ai": 9,
+    "top_1pct": 41,
+    "median_score": -7.55
+   }
+  }
+ }
+}

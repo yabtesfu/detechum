@@ -1010,11 +1010,91 @@ never moved and frozen tests are never rerun.
    repeated submissions by one student. All findings are explorations and need new texts to be confirmed.
    TECCL is the candidate fresh corpus: its license, size, first language data, author ids and eligible text
    counts are checked before asking to download. EFCAMDAT stays excluded.
+   * *Exploration, 6 Dec 2026, texts already seen* ([chinese_explore.json](../../results/eval_v5/chinese_explore.json),
+     `eval/explore_v5_chinese.py`): both PELIC splits of eval_plan_v4, 7,015 texts, with the detector and
+     calibration of eval_v4 that check (b) measured. PELIC as fetched has no proficiency level, so the years
+     of English a student reported stand in for it.
+     * *The pooled comparison is inconclusive.* On calib, Chinese learners had 0 of 692 texts
+       labelled AI against 11 of 2,876. Both splits together: 5 of 1,383 against 15 of 5,632, one sided Fisher
+       p = 0.36. The non-Chinese cohort includes 7 native English texts in calib.
+     * *The 5 Chinese texts of test come from 3 students*, one of whom has 3, and two of those 3 are almost
+       the same text sent for two prompts (96% of words shared). Counted by student, test gives 3 of 104
+       Chinese students against 4 of 433 others, p = 0.14. Check (b) counted texts as independent.
+     * *Near duplicates are common.* Within a student, 610 pairs of texts share at least 80% of their words;
+       1,084 texts (15%) are in such a pair, and 9 of the 20 texts labelled AI. The manifests removed exact
+       repeats only.
+     * *A small shift remains in the middle of the scores.* Chinese learners' median score is about 0.3 higher
+       (−7.21 against −7.49, Mann Whitney p = 0.0003), in both task groups and every layout group, but not
+       among texts of 400 words or more. It does not show
+       in the top 1% of scores on prompts both groups answered (14 of 1,329 against 41 of 4,187). Of the 5
+       Chinese texts labelled AI, 4 have no line break (no break texts are 20% of both groups).
+     * *Proposed for the fresh test of item 4* (not yet agreed): texts of one author sharing at least 80% of
+       their words count once, and a group gap is tested on authors as well as on texts.
+   * *TECCL checked on 6 Dec 2026* (corpus.bfsu.edu.cn/info/1070/1449.htm). Version 1.1, one zip of
+     17,306,214 bytes (`corpus.bfsu.edu.cn/TECCL_Corpus_V1.1.zip`, size from a header request), raw and POS
+     tagged texts. Terms: personal academic research, no commercial use; redistribution is not addressed,
+     so texts would never enter git, as with PELIC. 9,865 texts (1.8 million words) by Chinese learners written
+     2010 to 2015, before ChatGPT, supporting the human label; mostly undergraduates, from an online writing
+     and scoring system; over 1,000 prompts.
+     * *Limits for item 4.* No per text metadata and **no author id** is documented, so texts of one writer
+       cannot be grouped: an author disjoint split and the author count proposed above are not possible, and
+       near copies can only be found by text overlap. Duplicates and texts "clearly above learner level" were
+       removed by hand, which may leave out the strongest writers, the ones most at risk of a false label.
+       TECCL holds Chinese learners only: it can measure the learner gate on fresh Chinese texts, but a gap
+       test also needs fresh texts of other learners, and natives and AI essays still need another source.
+     * *aiTECCL* (GPT 3.5 essays on the TECCL prompts, 2023) is offered only through an online search
+       interface, with no download and no stated terms, so it cannot be scored.
+   * *TECCL fetched on 6 Dec 2026, before any of its texts was scored* (download approved by the maintainer):
+     from the Google Drive mirror the BFSU page lists for users outside China, since the BFSU server sent 32 KB
+     in 5 minutes. 17,306,214 bytes, the size the BFSU server gives, SHA 256 `05127fde…ee25c1621`; 9,864 texts
+     and 1,817,335 words, as the documentation states. Stored in `data/external/teccl/`, never in git. Loader:
+     `corpora.teccl`.
+     * The list of texts (`TECCL_V1.1_list_of_texts.xls`, read by `eval/xls.py`) gives per text: prompt,
+       region (33), university tier (985, 211 or none), school level and submission date. Still no author id.
+       A proxy group is a region, school level, tier and year. It does not establish author identity; one
+       writer may still appear in both splits, including across years.
+     * Within each group, no two texts of 150 words or more share 80% of their words: the near copies were
+       removed by BFSU.
+     * Manifests (`eval/build_manifests_v5.py`): texts of 150 words or more, none in an earlier manifest,
+       groups dealt within school level with the seed of eval_v1. **calib: 2,474 texts in 150 groups; test:
+       2,539 texts in 154 groups** (test: university 2,118, secondary 393, other 28). The prompt enters the
+       manifest only as a hash, since a title can be the student's own words.
+   * *TECCL calib scored on 6 Dec 2026*
+     (`python eval/score_corpora.py --v5 --manifests eval/manifests_v5 --splits calib --out results/eval_v5/teccl`,
+     normalize with C1; counts in
+     [teccl_calib.json](../../results/eval_v5/teccl_calib.json), from `eval/teccl_calib_v5.py`). Median score
+     −8.27; 1 of 2,474 texts above M1 (7.734).
+
+     | Calibration | Texts labelled "Likely AI" | Upper bound (95%) | "Can't tell reliably" |
+     |---|---|---|---|
+     | eval_v2 unchanged (the candidate) | 0 of 2,474 | 0.15% | 22 |
+     | eval_v4 shipped | 4 of 2,474 | 0.41% | 40 |
+     | eval_v4 refit, tau 0.8 | 1 of 2,474 | 0.22% | 43 |
+
+     * All three pass the learner gate of eval_v4 (upper bound at most 2%) on these texts.
+     * The 4 texts of eval_v4 come from one region, Henan (4 of its 159 texts, 0 of the other 2,315), in 3
+       groups and on 4 prompts; 2 secondary, 2 university. Found after looking, so it is an exploration: the
+       test split checks it. No stratum of school level, tier, year, length or layout holds more than 3.
 4. **Independent test.** A valid test of eval_v5 needs texts never seen: Chinese learners, other learners,
    native writers and AI essays from several generators, with no author or text in both calib and test. The
    frozen candidate and eval_v4 are compared on the same fresh texts. Fresh data depends on internet access and
    the maintainer's approval. Without it, eval_v5 stops after calib and the explorations, earlier test splits
    are not reused as independent evidence, and eval_v5 is not said to pass.
+   * *Proposed TECCL checks, pending approval before the tag:* on the 2,539 test texts, the candidate's 95%
+     Clopper Pearson upper bound for "Likely AI" labels is at most 2%, and its label count is no greater than
+     eval_v4's on the same texts. Report the paired verdict counts and intervals for both detectors.
+     Pin both normalizers and calibration files before the tag; the eval_v4 baseline is the detector at
+     `eval_plan_v4`. The calib table above compares calibrations on shared C1 scores.
+     Report Henan separately, with counts and intervals for both detectors, as a region selected on calib;
+     it is a reported subgroup, not a separate acceptance gate. Report the other regions as well.
+   * TECCL measures fresh Chinese texts only. Its missing author IDs prevent verification of the author
+     separation required above, and its regions cannot substitute for other first language groups. Report
+     those limits explicitly; TECCL alone cannot establish the full independent validation described here.
+   * *Fresh AI side, pending design:* generate essays on TECCL test prompts with several generators and
+     compare the frozen candidate and eval_v4 on the same essays. Fix generators, sample counts, generation
+     settings and the AI detection threshold or allowed loss relative to eval_v4 before the tag. Confirm
+     model downloads and sizes before fetching anything. Until these choices are settled, the test criteria
+     remain a draft. A human-only test measures false positives and cannot establish AI detection.
 5. **Release criteria.** The learner gate of eval_v4 stays. The candidate must meet the budget of item 1. Test
    acceptance criteria are written before the tag, sized to the fresh data. Reported: AI detection, human false
    positives, learner group gaps, abstention, layout sensitivity, with confidence intervals. Candidate,
