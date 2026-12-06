@@ -3,7 +3,8 @@
 `--scorer desklib` scores with the candidate second signal of plan §10 instead, into
 scores_desklib.jsonl. `--splits calib` scores the calib split only. `--v3` reads the corpora of eval_plan_v3
 (plan §11), whose test split is scored only after the tag eval_plan_v3; `--v4` those of eval_plan_v4
-(plan §12), whose test split is scored only after the tag eval_plan_v4.
+(plan §12), whose test split is scored only after the tag eval_plan_v4; `--v5` TECCL of eval_plan_v5
+(plan §13), whose test split is refused until the tag eval_plan_v5 exists.
 
 Texts are normalized first, as `detechum score` does, so the scores are those the command would
 give. The output holds one row per text with its SHA 256 and no label, so that writing it reads no
@@ -15,11 +16,12 @@ Usage: python eval/score_corpora.py [--data data/external] [--manifests eval/man
 import argparse
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import torch
 
-from corpora import load_all, load_all_v2, load_all_v3, load_all_v4
+from corpora import load_all, load_all_v2, load_all_v3, load_all_v4, load_all_v5
 from detechum.models import DESKLIB, GPTTRACE, ModelVerificationError, verify_model
 from detechum.normalize import normalize
 from detechum.scorers.gpttrace import GPTTraceScorer
@@ -40,15 +42,19 @@ def main():
     ap.add_argument("--v2", action="store_true", help="read the corpora of eval_plan_v2 (plan §10)")
     ap.add_argument("--v3", action="store_true", help="read the calib and test corpora of eval_plan_v3 (plan §11)")
     ap.add_argument("--v4", action="store_true", help="read the calib and test corpus of eval_plan_v4 (plan §12)")
+    ap.add_argument("--v5", action="store_true", help="read the calib and test corpus of eval_plan_v5 (plan §13)")
     ap.add_argument("--scorer", choices=SCORERS, default="gpttrace")
     ap.add_argument("--splits", nargs="+", choices=("calib", "test"), default=["calib", "test"])
     args = ap.parse_args()
+    if args.v5 and "test" in args.splits and not subprocess.run(
+            ["git", "tag", "-l", "eval_plan_v5"], capture_output=True, text=True).stdout.strip():
+        raise SystemExit("the test split of eval_plan_v5 is scored only after the tag eval_plan_v5; use --splits calib")
     args.out.mkdir(parents=True, exist_ok=True)
 
     wanted = {json.loads(line)["sha256"] for split in args.splits
               for line in (args.manifests / f"{split}.jsonl").read_text().splitlines()}
     texts = {}
-    for r in (load_all_v4 if args.v4 else load_all_v3 if args.v3 else load_all_v2 if args.v2 else load_all)(args.data):
+    for r in (load_all_v5 if args.v5 else load_all_v4 if args.v4 else load_all_v3 if args.v3 else load_all_v2 if args.v2 else load_all)(args.data):
         texts.setdefault(hashlib.sha256(r["text"].encode("utf-8")).hexdigest(), r["text"])
     missing = wanted - texts.keys()
     if missing:

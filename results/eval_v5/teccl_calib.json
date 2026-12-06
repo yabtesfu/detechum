@@ -1,0 +1,407 @@
+{
+ "texts": 2474,
+ "groups": 150,
+ "median_score": -8.27,
+ "above_m1": {
+  "k": 1,
+  "n": 2474,
+  "rate": 0.0004042037186742118,
+  "ci95": [
+   1.0233499773313578e-05,
+   0.0022499992988776344
+  ]
+ },
+ "m1": 7.734,
+ "likely_ai": {
+  "eval_v2 unchanged": {
+   "k": 0,
+   "n": 2474,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0014899477172266085
+   ]
+  },
+  "eval_v4 shipped": {
+   "k": 4,
+   "n": 2474,
+   "rate": 0.0016168148746968471,
+   "ci95": [
+    0.0004406978123448097,
+    0.004134468778015861
+   ]
+  },
+  "eval_v4 refit, tau 0.8": {
+   "k": 1,
+   "n": 2474,
+   "rate": 0.0004042037186742118,
+   "ci95": [
+    1.0233499773313578e-05,
+    0.0022499992988776344
+   ]
+  }
+ },
+ "verdicts": {
+  "eval_v2 unchanged": {
+   "Likely human written": 2452,
+   "Can't tell reliably": 22
+  },
+  "eval_v4 shipped": {
+   "Likely human written": 2430,
+   "Can't tell reliably": 40,
+   "Likely AI written or AI edited": 4
+  },
+  "eval_v4 refit, tau 0.8": {
+   "Likely human written": 2430,
+   "Can't tell reliably": 43,
+   "Likely AI written or AI edited": 1
+  }
+ },
+ "strata": {
+  "school": {
+   "other": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 29
+   },
+   "primary": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 3
+   },
+   "secondary": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 2,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 374
+   },
+   "university": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 2,
+    "eval_v4 refit, tau 0.8": 1,
+    "texts": 2068
+   }
+  },
+  "tier": {
+   "211": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 1,
+    "eval_v4 refit, tau 0.8": 1,
+    "texts": 139
+   },
+   "985": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 61
+   },
+   "none": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 3,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 2274
+   }
+  },
+  "year": {
+   "2010": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 1
+   },
+   "2011": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 1,
+    "eval_v4 refit, tau 0.8": 1,
+    "texts": 401
+   },
+   "2012": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 1,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 683
+   },
+   "2013": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 269
+   },
+   "2014": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 570
+   },
+   "2015": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 2,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 550
+   }
+  },
+  "length": {
+   "200 to 399": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 2,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 1161
+   },
+   "400 or more": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 1,
+    "eval_v4 refit, tau 0.8": 1,
+    "texts": 179
+   },
+   "under 200": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 1,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 1134
+   }
+  },
+  "layout": {
+   "line breaks": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 3,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 2379
+   },
+   "no line break": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 1,
+    "eval_v4 refit, tau 0.8": 1,
+    "texts": 95
+   }
+  },
+  "region": {
+   "null": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 1
+   },
+   "上海": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 123
+   },
+   "云南": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 125
+   },
+   "内蒙古": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 10
+   },
+   "北京": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 529
+   },
+   "台湾": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 12
+   },
+   "吉林": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 34
+   },
+   "四川": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 197
+   },
+   "天津": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 67
+   },
+   "宁夏": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 4
+   },
+   "安徽": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 76
+   },
+   "山东": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 158
+   },
+   "山西": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 84
+   },
+   "广东": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 22
+   },
+   "广西": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 34
+   },
+   "新疆": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 27
+   },
+   "江苏": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 185
+   },
+   "江西": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 35
+   },
+   "河北": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 82
+   },
+   "河南": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 4,
+    "eval_v4 refit, tau 0.8": 1,
+    "texts": 159
+   },
+   "浙江": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 89
+   },
+   "海南": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 5
+   },
+   "湖北": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 58
+   },
+   "湖南": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 55
+   },
+   "甘肃": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 31
+   },
+   "福建": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 89
+   },
+   "贵州": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 14
+   },
+   "辽宁": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 57
+   },
+   "重庆": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 49
+   },
+   "陕西": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 55
+   },
+   "青海": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 1
+   },
+   "香港": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 2
+   },
+   "黑龙江": {
+    "eval_v2 unchanged": 0,
+    "eval_v4 shipped": 0,
+    "eval_v4 refit, tau 0.8": 0,
+    "texts": 5
+   }
+  }
+ },
+ "clusters": {
+  "eval_v2 unchanged": {
+   "groups": [],
+   "prompts": []
+  },
+  "eval_v4 shipped": {
+   "groups": [
+    2,
+    1,
+    1
+   ],
+   "prompts": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "eval_v4 refit, tau 0.8": {
+   "groups": [
+    1
+   ],
+   "prompts": [
+    1
+   ]
+  }
+ }
+}

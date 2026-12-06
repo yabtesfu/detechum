@@ -254,6 +254,34 @@ def pelic(root: Path) -> list[dict]:
     return out
 
 
+TECCL_SCHOOL = {"大学": "university", "中学": "secondary", "小学": "primary", "其他": "other"}
+
+
+def teccl(root: Path) -> list[dict]:
+    """Ten-thousand English Compositions of Chinese Learners, version 1.1 (Xue Xizhe 2015, BFSU; plan §13):
+    texts written 2010 to 2015 by Chinese learners of English in an online writing and scoring system.
+    Personal academic research only, no commercial use.
+
+    TECCL has no author id. The list of texts gives region, school level, university tier and submission year,
+    and the group key joins them as a proxy; it cannot guarantee separation by author. The text is kept as
+    stored; only the byte order mark of a few files is dropped, since it belongs to the file, not the text.
+    """
+    import xls
+
+    head, *body = xls.rows(root / "TECCL_V1.1_list_of_texts.xls")
+    assert head[:6] == ["Filename", "Prompt", "Region", "Uni type", "School/uni", "Submission year"], head
+    out = []
+    for name, prompt, region, tier, school, year, date, _ in body:
+        text = (root / "01TECCL_V1.1_RAW" / f"{name}.txt").read_text(encoding="utf-8-sig")
+        tier = f"{int(tier)}" if tier else "none"
+        school = TECCL_SCHOOL[school]
+        out.append(_record(text, "teccl", name, "human", "nonnative", "student_essay", None,
+                           f"{region}/{school}/{tier}/{int(year)}", "TECCL: personal academic research, no commercial use",
+                           f"{int(year)}-{date}", l1="Chinese", prompt=str(prompt).strip(), region=region,
+                           school=school, tier=tier))
+    return out
+
+
 def generated(root: Path, name: str, flags=()) -> list[dict]:
     """Essays written for this project from `essay_tasks` (plan §10), with their records.jsonl."""
     out = []
@@ -293,6 +321,11 @@ def load_all_v3(root: Path) -> list[dict]:
 def load_all_v4(root: Path) -> list[dict]:
     """Every record of the calib and test sources of eval_plan_v4 (plan §12)."""
     return pelic(root / "pelic")
+
+
+def load_all_v5(root: Path) -> list[dict]:
+    """Every record of the new source of eval_plan_v5 (plan §13)."""
+    return teccl(root / "teccl")
 
 
 def load_all(root: Path) -> list[dict]:
