@@ -44,7 +44,7 @@ fetches the 4.1 GB that the command needs; the other models are used only by exp
 
 The command removes invisible characters, lookalike letters and the spaces and line breaks at the start
 and end of the text, turns blank lines between paragraphs and Windows line endings into single line breaks,
-scores the text with GPTTrace v8s 1B, maps the
+removes the indentation at the start of each line, scores the text with GPTTrace v8s 1B, maps the
 score to P(AI) with a 90% interval and prints a verdict with its reasons. A label is given only when the
 whole interval lies on one side of the threshold and the calibration texts of similar length rule out the
 other class. Otherwise the verdict is "Can't tell reliably". It then removes each sentence in
@@ -96,6 +96,11 @@ Current limits:
   of eval_plan_v4), removing them took 42 of the 49 texts above the 1% threshold below it, and adding them
   pushed 10 over. The command now scores a blank line as one line break. On those texts, the fixed detector
   with the refitted calibration labels 11 as AI (0.3%), against 36 before.
+* Indentation had a smaller effect of the same kind: the command kept it after a single line break, and
+  removing it lowered learner scores. It is now removed after every line break (step 2 of the draft
+  eval_plan_v5, measured on calib only). On the same 3,568 PELIC calib texts, with the calibration of eval_v2,
+  texts labelled as AI go from 6 to 3; the calib essays the calibration is fitted on keep the same
+  verdicts. Not yet confirmed on new texts.
 * On 3,447 new learner texts (PELIC, test split of eval_plan_v4, scored once after the tag,
   [report](results/eval_v4/report.md)), the fixed detector labels 9 as AI (0.3%, up to 0.5%); the learner
   gate of at most 2% passed. Texts of Chinese learners are still labelled as AI more often: 5 of 691 (0.7%,
