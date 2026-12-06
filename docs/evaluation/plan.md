@@ -1162,3 +1162,56 @@ never moved and frozen tests are never rerun.
    positives, learner group gaps, abstention, layout sensitivity, with confidence intervals. Candidate,
    calibration file, manifests and criteria are frozen before the maintainer tags eval_plan_v5. Test is scored
    once. If the candidate fails or no test is possible, eval_v4 stays shipped and the limits are reported.
+
+## 14. Changes of eval_plan_v6 (draft, not frozen)
+
+Open after eval_v5 (results/eval_v5/report.md): AI essays in a learner's voice are the main miss; the general
+calibration (without `--kind`) was not checked with C1; TECCL measured Chinese learners only.
+
+1. **General calibration with C1, calib look on 6 Dec 2026** (no new scoring: the C1 scores of
+   `results/eval_v5/layout_c1_calib.jsonl` replace the fixed scores of `results/eval_v4/v2_calib_fixed` where C1
+   changes the text). On the 8,664 human and AI texts of calib of eval_plan_v2, C1 changes 46 texts (45 student
+   essays, 1 academic) and 1 verdict of the eval_v4 general calibration; "Likely AI" stays at 20 of 4,653 human
+   and 3,123 of 4,011 AI texts. The general command keeps `results/eval_v4/calibration.json`. No fresh texts of
+   other kinds are planned, so this stays a calib result.
+2. **Other first languages, data pending.** Candidates checked on 6 Dec 2026, none fetched:
+   * *Write & Improve Corpus 2024* and *CLC FCE v1.1* (Cambridge University Press & Assessment): free for
+     non-commercial research after registration, use with local models allowed. Both licences ask for prior
+     written consent before publishing aggregated statistics, so counts could be published only after
+     Cambridge agrees. FCE: 1,244 exam scripts of 2000 and 2001 with first language. Write & Improve: about
+     23,000 essays (final versions about 150 words on average), first language for some writers.
+   * CLC FCE v1.1 registered and received on 6 Dec 2026, kept out of git under data/external/. Consent to
+     publish aggregated statistics was asked of Cambridge the same day. Nothing is scored, and no count from
+     it enters this repository, until a plan for it is written here and Cambridge has replied.
+   * *EFCAMDAT*: access by application with an academic affiliation, approved by its administrators;
+     nationality, not first language; the terms of its user agreement were not read.
+3. **AI essays in a learner's voice, calib look agreed on 6 Dec 2026.** All 30 AI essays the candidate missed in
+   eval_v5 were in the learner voice. Before any fix, measure whether the score separates real learner essays
+   from AI essays in a learner's voice at all: if it does, the cut is the problem and a calibration change may
+   help; if it does not, no cut can fix it without accusing learners, and a second signal is needed.
+   * `eval/generate_learner_ai_v6.py`: the two models and settings of the eval_v5 AI side (thinking off), the
+     learner voice only, 300 essays per model, each paired with one TECCL calib text (prompt, word count,
+     school level), drawn with the seed 20261207 in proportion to school level (251 university, 45 secondary,
+     4 other per model). Essays under 150 words are kept, marked dropped and left out.
+   * Measured on calib only, against the 2,474 TECCL calib texts already scored: AUROC, the scores of each
+     group, and the verdicts of the shipped detector.
+   * **Result on calib, 6 Dec 2026** (`eval/learner_calib_v6.py`, results/eval_v6/learner_calib.json). All 600
+     essays ended on their own (none cut off); 18 under 150 words were left out (Gemma 15, Qwen 3), so 582 were
+     scored. 49 long essays were truncated by the scorer.
+
+     | | Texts | AUROC | Median score | eval_v5 "Likely AI" | eval_v4 "Likely AI" |
+     |---|---|---|---|---|---|
+     | TECCL calib (human) | 2,474 | | -8.27 | 0 | 4 |
+     | Qwen 3.5 4B, learner voice | 297 | 1.000 | 15.07 | 296 | 296 |
+     | Gemma 4 E4B, learner voice | 285 | 0.9996 | 10.79 | 256 | 272 |
+     | All AI | 582 | 0.9998 | 12.61 | 552 (94.8%) | 568 (97.6%) |
+
+     * The score separates the two groups almost fully: 581 of 582 AI essays score above the TECCL text they
+       are paired with, and 580 score above the 99th percentile of TECCL (3.67).
+     * The 30 essays eval_v5 misses (29 Gemma, 1 Qwen; 28 "Can't tell reliably", 2 "Likely human written")
+       score from -2.52 to 10.04, 25 of them between 6.3 and 8.1. The 7 highest TECCL texts score from 7.11 to
+       9.42, in the same range. So the misses sit in the top tail of real learner essays, not in the middle.
+     * Reading: the signal is not the problem on average; the overlap is a thin tail. A cut low enough to catch
+       most of these misses would also cross the highest learner essays, which is the trade eval_v4 makes
+       (16 more AI essays caught, 4 learners labelled AI on calib). A calibration change alone cannot remove
+       this trade; it can only move it. Any fix must be judged on how many learners it labels AI, first.

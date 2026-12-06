@@ -1,0 +1,361 @@
+{
+ "essays_written": 600,
+ "under_150_words": {
+  "gemma4-e4b-it-qat": 15,
+  "qwen3.5-4b": 3
+ },
+ "essays_scored": 582,
+ "truncated": 49,
+ "teccl_calib": {
+  "texts": 2474,
+  "quantiles": {
+   "p5": -10.096938133239746,
+   "p25": -9.118837118148804,
+   "p50": -8.266855716705322,
+   "p75": -7.1404783725738525,
+   "p95": -3.5805725693702697
+  },
+  "verdicts": {
+   "eval_v5": {
+    "Likely human written": 2452,
+    "Can't tell reliably": 22
+   },
+   "eval_v4": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 40,
+    "Likely AI written or AI edited": 4
+   }
+  },
+  "likely_ai": {
+   "eval_v5": {
+    "k": 0,
+    "n": 2474,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0014899477172266085
+    ]
+   },
+   "eval_v4": {
+    "k": 4,
+    "n": 2474,
+    "rate": 0.0016168148746968471,
+    "ci95": [
+     0.0004406978123448097,
+     0.004134468778015861
+    ]
+   }
+  }
+ },
+ "all": {
+  "auroc": 0.9998041487136321,
+  "ai": {
+   "texts": 582,
+   "quantiles": {
+    "p5": 8.200314569473267,
+    "p25": 10.671581506729126,
+    "p50": 12.60754680633545,
+    "p75": 15.254765272140503,
+    "p95": 17.459756088256835
+   },
+   "verdicts": {
+    "eval_v5": {
+     "Likely AI written or AI edited": 552,
+     "Can't tell reliably": 28,
+     "Likely human written": 2
+    },
+    "eval_v4": {
+     "Likely AI written or AI edited": 568,
+     "Can't tell reliably": 13,
+     "Likely human written": 1
+    }
+   },
+   "likely_ai": {
+    "eval_v5": {
+     "k": 552,
+     "n": 582,
+     "rate": 0.9484536082474226,
+     "ci95": [
+      0.9272293094660012,
+      0.9649552055298726
+     ]
+    },
+    "eval_v4": {
+     "k": 568,
+     "n": 582,
+     "rate": 0.9759450171821306,
+     "ci95": [
+      0.9599689281353492,
+      0.9867879446743072
+     ]
+    }
+   }
+  }
+ },
+ "by_generator": {
+  "gemma4-e4b-it-qat": {
+   "auroc": 0.9996184884199181,
+   "ai": {
+    "texts": 285,
+    "quantiles": {
+     "p5": 7.543240928649903,
+     "p25": 9.29938793182373,
+     "p50": 10.793203353881836,
+     "p75": 12.109029769897461,
+     "p95": 13.687726974487305
+    },
+    "verdicts": {
+     "eval_v5": {
+      "Likely AI written or AI edited": 256,
+      "Can't tell reliably": 27,
+      "Likely human written": 2
+     },
+     "eval_v4": {
+      "Likely AI written or AI edited": 272,
+      "Can't tell reliably": 12,
+      "Likely human written": 1
+     }
+    },
+    "likely_ai": {
+     "eval_v5": {
+      "k": 256,
+      "n": 285,
+      "rate": 0.8982456140350877,
+      "ci95": [
+       0.8571392177350685,
+       0.9307883697876025
+      ]
+     },
+     "eval_v4": {
+      "k": 272,
+      "n": 285,
+      "rate": 0.9543859649122807,
+      "ci95": [
+       0.9232616089377462,
+       0.9754921163549362
+      ]
+     }
+    }
+   }
+  },
+  "qwen3.5-4b": {
+   "auroc": 0.9999823075813374,
+   "ai": {
+    "texts": 297,
+    "quantiles": {
+     "p5": 11.159965705871581,
+     "p25": 13.20628547668457,
+     "p50": 15.070555686950684,
+     "p75": 16.51929473876953,
+     "p95": 18.07911262512207
+    },
+    "verdicts": {
+     "eval_v5": {
+      "Likely AI written or AI edited": 296,
+      "Can't tell reliably": 1
+     },
+     "eval_v4": {
+      "Likely AI written or AI edited": 296,
+      "Can't tell reliably": 1
+     }
+    },
+    "likely_ai": {
+     "eval_v5": {
+      "k": 296,
+      "n": 297,
+      "rate": 0.9966329966329966,
+      "ci95": [
+       0.9813840048922636,
+       0.9999147584885358
+      ]
+     },
+     "eval_v4": {
+      "k": 296,
+      "n": 297,
+      "rate": 0.9966329966329966,
+      "ci95": [
+       0.9813840048922636,
+       0.9999147584885358
+      ]
+     }
+    }
+   }
+  }
+ },
+ "by_school": {
+  "other": {
+   "teccl_texts": 29,
+   "auroc": 1.0,
+   "ai": {
+    "texts": 8,
+    "quantiles": {
+     "p5": 10.210344505310058,
+     "p25": 11.45333480834961,
+     "p50": 12.160337448120117,
+     "p75": 13.010532140731812,
+     "p95": 13.966616773605347
+    },
+    "verdicts": {
+     "eval_v5": {
+      "Likely AI written or AI edited": 8
+     },
+     "eval_v4": {
+      "Likely AI written or AI edited": 8
+     }
+    },
+    "likely_ai": {
+     "eval_v5": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+       0.6305833524471807,
+       1.0
+      ]
+     },
+     "eval_v4": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+       0.6305833524471807,
+       1.0
+      ]
+     }
+    }
+   }
+  },
+  "secondary": {
+   "teccl_texts": 374,
+   "auroc": 0.9984084542908073,
+   "ai": {
+    "texts": 84,
+    "quantiles": {
+     "p5": 7.991525292396545,
+     "p25": 10.274609565734863,
+     "p50": 11.659495830535889,
+     "p75": 13.056042671203613,
+     "p95": 14.451175308227539
+    },
+    "verdicts": {
+     "eval_v5": {
+      "Likely AI written or AI edited": 78,
+      "Can't tell reliably": 5,
+      "Likely human written": 1
+     },
+     "eval_v4": {
+      "Likely AI written or AI edited": 81,
+      "Can't tell reliably": 2,
+      "Likely human written": 1
+     }
+    },
+    "likely_ai": {
+     "eval_v5": {
+      "k": 78,
+      "n": 84,
+      "rate": 0.9285714285714286,
+      "ci95": [
+       0.850987691359596,
+       0.9733369959681631
+      ]
+     },
+     "eval_v4": {
+      "k": 81,
+      "n": 84,
+      "rate": 0.9642857142857143,
+      "ci95": [
+       0.89915768842582,
+       0.9925734168774473
+      ]
+     }
+    }
+   }
+  },
+  "university": {
+   "teccl_texts": 2068,
+   "auroc": 0.9999082224766115,
+   "ai": {
+    "texts": 490,
+    "quantiles": {
+     "p5": 8.211904096603394,
+     "p25": 10.775633811950684,
+     "p50": 12.922699928283691,
+     "p75": 15.567521572113037,
+     "p95": 17.67407121658325
+    },
+    "verdicts": {
+     "eval_v5": {
+      "Likely AI written or AI edited": 466,
+      "Can't tell reliably": 23,
+      "Likely human written": 1
+     },
+     "eval_v4": {
+      "Likely AI written or AI edited": 479,
+      "Can't tell reliably": 11
+     }
+    },
+    "likely_ai": {
+     "eval_v5": {
+      "k": 466,
+      "n": 490,
+      "rate": 0.9510204081632653,
+      "ci95": [
+       0.9279963273943884,
+       0.9683692552365806
+      ]
+     },
+     "eval_v4": {
+      "k": 479,
+      "n": 490,
+      "rate": 0.9775510204081632,
+      "ci95": [
+       0.9601881779410719,
+       0.9887415254119262
+      ]
+     }
+    }
+   }
+  }
+ },
+ "ai_above_its_pair": {
+  "gemma4-e4b-it-qat": {
+   "k": 284,
+   "n": 285,
+   "rate": 0.9964912280701754,
+   "ci95": [
+    0.9806064519282088,
+    0.9999111695316798
+   ]
+  },
+  "qwen3.5-4b": {
+   "k": 297,
+   "n": 297,
+   "rate": 1.0,
+   "ci95": [
+    0.9876563461315438,
+    1.0
+   ]
+  }
+ },
+ "teccl_p99": 3.6671218276023865,
+ "ai_above_teccl_p99": {
+  "gemma4-e4b-it-qat": {
+   "k": 283,
+   "n": 285,
+   "rate": 0.9929824561403509,
+   "ci95": [
+    0.9748815172755739,
+    0.999149010161027
+   ]
+  },
+  "qwen3.5-4b": {
+   "k": 297,
+   "n": 297,
+   "rate": 1.0,
+   "ci95": [
+    0.9876563461315438,
+    1.0
+   ]
+  }
+ }
+}
