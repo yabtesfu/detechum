@@ -12,7 +12,7 @@ class NormalizeTest(unittest.TestCase):
         self.assertEqual(report.summary(), [])
 
     def test_outer_whitespace_is_removed_and_inner_layout_kept(self):
-        text = "First line.\n    Second  line."
+        text = "First line.\nSecond  line."
         for padded in (" " + text, "\n" + text, text + " \n", " \t" + text):
             cleaned, report = normalize(padded)
             self.assertEqual(cleaned, text)
@@ -27,7 +27,19 @@ class NormalizeTest(unittest.TestCase):
             cleaned, report = normalize(text)
             self.assertEqual(cleaned, expected)
             self.assertEqual(report.summary(), [])
-        self.assertEqual(normalize("one\n  indented\ntwo")[0], "one\n  indented\ntwo")  # no blank line: kept
+
+    def test_indentation_is_removed_after_every_line_break(self):
+        # eval_plan_v5 step 2 (rule C1): indentation alone must not change the scoring text
+        expected = "First paragraph.\nSecond paragraph.\nThird."
+        for text in ("First paragraph.\n  Second paragraph.\n\tThird.",
+                     "    First paragraph.\n    Second paragraph.\n    Third.",
+                     "First paragraph.\n \t Second paragraph.\n\t\tThird.",
+                     "First paragraph.\n\n    Second paragraph.\n    Third."):
+            cleaned, report = normalize(text)
+            self.assertEqual(cleaned, expected)
+            self.assertEqual(report.summary(), [])
+        self.assertEqual(normalize("one\n\u3000two")[0], "one\ntwo")  # reported as a typographic space, then removed
+        self.assertEqual(normalize("one  two\nthree")[0], "one  two\nthree")  # spaces inside a line: kept
 
     def test_zero_width_space_is_removed_and_reported(self):
         cleaned, report = normalize("exer\u200bcise")

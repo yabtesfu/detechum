@@ -943,3 +943,80 @@ threshold or verdict rule of §2 changes, except where this section says so.
      already covered on the ICNALE topics.
 5. **Open question for the owner:** whether to rescore the ICNALE essays of eval_v3 with the fix, reported as
    texts already seen and not as a rerun of eval_v3.
+
+## 13. Changes of eval_plan_v5 (draft, not frozen)
+
+Reason: the refit of eval_v4 doubled the human student essays labelled as AI (15 to 30 of 3,967 on the test split
+of eval_plan_v2, texts already seen), joining the lines of a learner text raises its score (check c of eval_v4),
+and the PELIC Chinese gap of check (b) has no known cause. eval_plan_v5 lowers human false positives, studies
+layout sensitivity and looks at the Chinese gap. Draft dated 6 Dec 2026. No new detector,
+trained head or redesign. Each step needs the maintainer's approval before the next one starts. Existing tags are
+never moved and frozen tests are never rerun.
+
+1. **Calibration.** The budget of human student essays labelled "Likely AI" on the calib texts of eval_plan_v2
+   (fixed scores) is set at **12 of 4,197**, the count of eval_v2. This denominator includes texts under
+   150 words, which receive no verdict. Two candidates only:
+   the calibration of eval_v2 unchanged, and the refit of eval_v4 with student essay tau 0.8. Calib data only.
+   The candidate that meets the budget and labels the most AI essays as AI is chosen. If none meets it, stop
+   and report. The choice is frozen before any fresh test text is scored.
+   * *Result, 6 Dec 2026, in sample* (calib student essays of eval_plan_v2 with the scores of the fixed
+     detector, the texts the refit was fitted on; not evidence of generalization):
+
+     | Calibration | Human labelled "Likely AI" | AI labelled "Likely AI" | AI "Can't tell" |
+     |---|---|---|---|
+     | eval_v2, scores before the fix (reference) | 12 of 4,197 | 90.7% | 3.3% |
+     | **eval_v2 unchanged, fixed scores** | **12 of 4,197** | **85.1%** | 8.0% |
+     | eval_v4 refit, tau 0.5 (shipped in eval_v4) | 24 of 4,197 | 88.7% | 5.2% |
+     | **eval_v4 refit, tau 0.8** | **8 of 4,197** | **84.1%** | 9.6% |
+     | eval_v4 refit, tau 0.85 or 0.9 | 6 of 4,197 | 82.9% | 10.8% |
+     | eval_v4 refit, tau 0.95 | 0 of 4,197 | 76.5% | 17.2% |
+
+     Both candidates meet the budget, so the rule above selects **eval_v2 unchanged** (85.1% against 84.1%).
+     eval_v2 meets it with no margin. On the other calib sets, tau 0.8 labels fewer humans as AI: PELIC calib
+     learners 3 against 6 (11 with the shipped refit), ICNALE calib learners 1 against 6, ICNALE calib natives
+     0 against 1; it catches fewer ICNALE AI essays, 91.7% against 94.1%. If the maintainer prefers tau 0.8,
+     the rule is changed here before the tag, with the date, as a choice made on calib after seeing both
+     candidates.
+2. **Paragraph layout.** Calib layout data only (`results/eval_v4/layout_calib.jsonl` and new calib scorings).
+   Test whether making paragraph breaks and indentation canonical lowers layout sensitivity without weakening
+   detection. Joining paragraphs is not assumed to help. Compared: human labelled as AI, AI labelled as AI, and
+   verdicts changed by layout. A normalize change with no clear gain at the same human budget is rejected. If
+   normalize changes, step 1 is repeated on calib.
+   * *First look, 6 Dec 2026, existing calib scores.* Two rules were weighed. **C1** removes the indentation at
+     the start of every line (today it is removed only after a blank line). It changes 1,025 of 3,568 PELIC
+     calib texts but only 46 calib texts of eval_plan_v2 (28 human, 18 AI), so it barely moves the
+     calibration. On the 3,089 PELIC calib texts with a score for it, texts labelled as AI go from 6 to 3
+     with eval_v2 and from 3 to 2 with tau 0.8. **C2** joins all lines into one paragraph. It would need about
+     7,300 calib texts of eval_plan_v2 scored again, and with eval_v2 it labels more learners as AI (6 to 8 of
+     3,568), so it is not pursued. C1 is scored on all 1,071 calib texts it changes by
+     `eval/layout_calib_v5.py` (output `results/eval_v5/layout_c1_calib.jsonl`).
+   * *Result of C1 on calib, 6 Dec 2026* ([layout_c1_summary.json](../../results/eval_v5/layout_c1_summary.json),
+     `eval/layout_calib_v5.py --summary`). The calib student essays of eval_plan_v2 keep the same verdict
+     counts with C1: 12 of 4,197 humans and 85.1% of AI essays labelled AI with eval_v2, 8 and 84.1% with tau
+     0.8. So step 1 gives the same choice with C1. PELIC calib texts labelled AI (including 7 native texts):
+
+     | Calibration | Without C1 | With C1 | Verdicts changed |
+     |---|---|---|---|
+     | eval_v2 unchanged | 6 of 3,568 | 3 of 3,568 | 36 |
+     | eval_v4 refit, tau 0.8 | 3 of 3,568 | 2 of 3,568 | 51 |
+
+     Chinese learners: 0 of 692 in every case. C1 also makes indentation unable to change a verdict. The counts
+     are small and in calib; any gain is confirmed only on fresh texts (item 4).
+   * *Adopted by the maintainer on 6 Dec 2026.* `normalize` now removes indentation after every line break. On
+     all calib texts of eval_plan_v2 and eval_plan_v4, its output equals C1 applied to the former output, so
+     the scores above are the scores of the changed detector and nothing is scored again. Since the calib
+     verdicts of step 1 do not move, step 1 is not repeated.
+3. **Chinese learners.** Explore the PELIC gap on texts already seen: length, proficiency, prompts, layout,
+   repeated submissions by one student. All findings are explorations and need new texts to be confirmed.
+   TECCL is the candidate fresh corpus: its license, size, first language data, author ids and eligible text
+   counts are checked before asking to download. EFCAMDAT stays excluded.
+4. **Independent test.** A valid test of eval_v5 needs texts never seen: Chinese learners, other learners,
+   native writers and AI essays from several generators, with no author or text in both calib and test. The
+   frozen candidate and eval_v4 are compared on the same fresh texts. Fresh data depends on internet access and
+   the maintainer's approval. Without it, eval_v5 stops after calib and the explorations, earlier test splits
+   are not reused as independent evidence, and eval_v5 is not said to pass.
+5. **Release criteria.** The learner gate of eval_v4 stays. The candidate must meet the budget of item 1. Test
+   acceptance criteria are written before the tag, sized to the fresh data. Reported: AI detection, human false
+   positives, learner group gaps, abstention, layout sensitivity, with confidence intervals. Candidate,
+   calibration file, manifests and criteria are frozen before the maintainer tags eval_plan_v5. Test is scored
+   once. If the candidate fails or no test is possible, eval_v4 stays shipped and the limits are reported.

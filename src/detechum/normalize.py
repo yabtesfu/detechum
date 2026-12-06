@@ -32,6 +32,8 @@ LOOKALIKES = {
 _WORD = re.compile(r"[^\W\d_]+")
 # A blank line (possibly holding spaces or tabs) and any whitespace after it, up to the next text.
 _BLANK_LINES = re.compile(r"\n[ \t]*\n\s*")
+# Indentation at the start of a line (rule C1 of eval_plan_v5, docs/evaluation/plan.md §13).
+_INDENT = re.compile(r"\n[ \t\u3000\u00a0]+")
 _LATIN = re.compile(r"[A-Za-z\u00c0-\u024f]")
 
 
@@ -115,7 +117,9 @@ def normalize(text: str) -> tuple[str, NormalizationReport]:
     cleaned = _fix_lookalikes(cleaned, report)
     cleaned = _fix_spaces(cleaned, report)
     # Canonicalize line endings and paragraph separators because layout alone changes GPTTrace scores.
-    # Preserve single line breaks and indentation; ordinary layout cleanup is not reported as evasion.
+    # Single line breaks are kept; indentation is removed after every line break, so it cannot change a verdict.
+    # Ordinary layout cleanup is not reported as evasion.
     cleaned = cleaned.replace("\r\n", "\n").replace("\r", "\n")
     cleaned = _BLANK_LINES.sub("\n", cleaned)
+    cleaned = _INDENT.sub("\n", cleaned)
     return cleaned.strip(), report
