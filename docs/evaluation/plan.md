@@ -530,6 +530,14 @@ speakers 0 of 200. M3 passed under the rule of upper bounds (learners 16 of 2,58
 Check (b) was not: essays with at least 2 template phrases 1 of 265 against 15 of 2,320, p = 0.82. Singapore
 had 5 of 199, seen after the tag and not tested. The deviations are listed in the report.
 
+### eval_v5 (6 Dec 2026)
+
+Run once on test at the tag eval_plan_v5 (`eval/check_v5.py`, [report](../../results/eval_v5/report.md)). The
+candidate (normalize with C1, the eval_v2 calibration) passed all three checks: TECCL texts labelled as AI 0
+of 2,539 (upper bound 0.15%) against 1 for eval_v4; AI essays lost against eval_v4 12 of 833 (1.4%, upper
+bound 2.3%, limit 6%). AI essays labelled as AI: 96.4% against 97.8%; all misses are in the learner voice.
+Henan, flagged on calib, has 29 test texts and none labelled by either detector.
+
 ## 10. Changes of eval_plan_v2 (frozen at the tag eval_plan_v2 on 23 Nov 2026)
 
 Reason: after eval_v1, an AI written personal essay of 182 words was scored with the eval_v1 calibration. Its
