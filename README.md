@@ -39,7 +39,7 @@ fetches the 4.1 GB that the command needs; the other models are used only by exp
 
 ```bash
 .venv/bin/detechum score essay.txt --calibration results/eval_v4/calibration.json
-.venv/bin/detechum score essay.txt --calibration results/eval_v4/calibration.json --kind student_essay
+.venv/bin/detechum score essay.txt --calibration results/eval_v5/calibration.json --kind student_essay
 ```
 
 The command removes invisible characters, lookalike letters and the spaces and line breaks at the start
@@ -68,6 +68,12 @@ Current limits:
   `--kind student_essay` 4,197 human and 2,187 AI essays ([report](results/eval_v2/report.md)). P(AI)
   assumes that mix of texts. It was refitted on the same texts after the layout fix below
   (`results/eval_v4/calibration.json`); `results/eval_v2/calibration.json` belongs to the detector before it.
+* For student essays, use `results/eval_v5/calibration.json` with `--kind student_essay`. It is the student
+  essay calibration of eval_v2, kept because the refit of eval_v4 doubled the human essays labelled as AI.
+  On fresh texts never seen ([report](results/eval_v5/report.md)) it labelled 0 of 2,539 essays by Chinese
+  learners as AI, against 1 for eval_v4, and caught 803 of 833 AI essays (96.4%) against 815 (97.8%). All
+  30 essays it missed were written by AI in the voice of a Chinese learner of English. Without `--kind`,
+  keep `results/eval_v4/calibration.json`: the general calibration of the eval_v5 file was not tested.
 * The test results below were measured before the layout fix. Rescored with the fix and the refit (texts
   already seen, [report](results/eval_v4/report.md)), AI student essays labelled as AI go from 88.3% to
   87.7%, and human student essays labelled as AI from 15 to 30 of 3,967 (0.8%, up to 1.1%). Over all kinds
