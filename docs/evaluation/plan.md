@@ -1163,7 +1163,11 @@ never moved and frozen tests are never rerun.
    calibration file, manifests and criteria are frozen before the maintainer tags eval_plan_v5. Test is scored
    once. If the candidate fails or no test is possible, eval_v4 stays shipped and the limits are reported.
 
-## 14. Changes of eval_plan_v6 (draft, not frozen)
+## 14. Changes of eval_plan_v6 (frozen at the tag)
+
+The tag `eval_plan_v6` (`fad27b9`) freezes this section; in that commit its heading still read "draft, not
+frozen", a label left over from the draft. Apart from that label and the dated note on the test run, the
+text under the tag is as below.
 
 Open after eval_v5 (results/eval_v5/report.md): AI essays in a learner's voice are the main miss; the general
 calibration (without `--kind`) was not checked with C1; TECCL measured Chinese learners only.
@@ -1230,6 +1234,8 @@ calibration (without `--kind`) was not checked with C1; TECCL measured Chinese l
          (`results/eval_v4/calibration.json`, SHA 256 `a759d2f5…39ba68`) reported only.
        * Scoring and checks: `eval/fce_v6.py score --split test`, then `check --split test`, after the tag
          `eval_plan_v6`, once. eval_v6 passes on FCE only if F1 and F2 both pass.
+     * *Test scored and checked once, 8 Dec 2026,* after the tag. Its results stay under
+       data/external/fce_v6/ until Cambridge replies, and are published here only as Cambridge agrees.
    * *EFCAMDAT*: access by application with an academic affiliation, approved by its administrators;
      nationality, not first language; the terms of its user agreement were not read.
 3. **AI essays in a learner's voice, calib look agreed on 6 Dec 2026.** All 30 AI essays the candidate missed in
