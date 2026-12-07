@@ -282,6 +282,33 @@ def teccl(root: Path) -> list[dict]:
     return out
 
 
+FCE_LICENSE = "CLC FCE v1.1: non-commercial research; Cambridge's written consent before publishing statistics"
+
+
+def clc_fce(root: Path) -> list[dict]:
+    """Cambridge Learner Corpus FCE v1.1 (Yannakoudakis et al. 2011; plan §14, item 2): answers to the First
+    Certificate in English writing paper of 2000 and 2001, with the candidate's first language. Non-commercial
+    research only; aggregated statistics are published only with Cambridge's prior written consent.
+
+    One record is one answer, in the candidate's own words (`text`; the corrections are stand-off and unused).
+    The group is the script, so both answers of a candidate stay together. The train, dev and test files are
+    read; the outlier scripts, modified for validity tests, are not. `fce_split` keeps Cambridge's file.
+    """
+    folders = list(root.glob("*fce-released-dataset-1.1"))
+    assert len(folders) == 1, f"expected one CLC FCE v1.1 folder in {root}, found {folders}"
+    out = []
+    for split in ("train", "dev", "test"):
+        files = list(folders[0].glob(f"{split}*.json"))
+        assert len(files) == 1, files
+        for r in _jsonl(files[0]):
+            year = r["session"].split("*")[1]
+            out.append(_record(r["text"], "clc_fce", f"{r['id']}/{r['q']}", "human", "nonnative", "student_essay",
+                               None, r["id"], FCE_LICENSE, year, l1=r["l1"], age=r.get("age"), score=r.get("score"),
+                               combined_score=r.get("combined-score"), session=r["session"], q=r["q"],
+                               fce_split=split))
+    return out
+
+
 def generated(root: Path, name: str, flags=()) -> list[dict]:
     """Essays written for this project from `essay_tasks` (plan §10), with their records.jsonl."""
     out = []
