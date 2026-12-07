@@ -1236,6 +1236,11 @@ calibration (without `--kind`) was not checked with C1; TECCL measured Chinese l
          `eval_plan_v6`, once. eval_v6 passes on FCE only if F1 and F2 both pass.
      * *Test scored and checked once, 8 Dec 2026,* after the tag. Its results stay under
        data/external/fce_v6/ until Cambridge replies, and are published here only as Cambridge agrees.
+   * *SCoCESLE* (Velasco 2023, Mendeley Data, doi:10.17632/wfcbfy29wm.1), checked on 8 Dec 2026, not fetched:
+     CC BY 4.0, 272 argumentative essays by adult Colombian Spanish speakers, about 270 words each. It was
+     compiled in 2022 and 2023, after ChatGPT was released, and the pages do not say how the essays were
+     written or whether AI tools were excluded. A "Likely AI" verdict on it could not be counted as a false
+     accusation, so it is not used as a human set unless its manual settles this.
    * *EFCAMDAT*: access by application with an academic affiliation, approved by its administrators;
      nationality, not first language; the terms of its user agreement were not read.
 3. **AI essays in a learner's voice, calib look agreed on 6 Dec 2026.** All 30 AI essays the candidate missed in
@@ -1268,3 +1273,14 @@ calibration (without `--kind`) was not checked with C1; TECCL measured Chinese l
        most of these misses would also cross the highest learner essays, which is the trade eval_v4 makes
        (16 more AI essays caught, 4 learners labelled AI on calib). A calibration change alone cannot remove
        this trade; it can only move it. Any fix must be judged on how many learners it labels AI, first.
+4. **PELIC by first language under the shipped detector, agreed on 8 Dec 2026, before any result.** Texts already
+   seen: PELIC test was scored and read for eval_v4. eval_v4 named only Chinese, Korean, Japanese and Arabic and
+   pooled 687 texts as "other first languages"; the shipped eval_v5 detector was never run on PELIC.
+   `eval/pelic_l1_v6.py` scores again with C1 the PELIC test texts whose scoring text C1 changes (indented
+   paragraphs) and keeps the saved score of the others. It first checks that eval_v4 reproduces its published
+   9 of 3,447. Reported, not gated, for eval_v5 and eval_v4: "Likely AI" with 95% intervals and every verdict,
+   by first language (30 texts or more; the rest pooled, as in eval_v4), task, length and whether C1 changed
+   the text. No calibration is changed or chosen from it. PELIC is CC BY-NC-ND 4.0, so only scores and counts
+   are published.
+   * *Commit timing, 8 Dec 2026.* `results/eval_v6/pelic_c1/scores.jsonl` was already present when this plan
+     and script were committed. The commit therefore does not establish that it preceded scoring.
