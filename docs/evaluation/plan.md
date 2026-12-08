@@ -538,6 +538,20 @@ of 2,539 (upper bound 0.15%) against 1 for eval_v4; AI essays lost against eval_
 bound 2.3%, limit 6%). AI essays labelled as AI: 96.4% against 97.8%; all misses are in the learner voice.
 Henan, flagged on calib, has 29 test texts and none labelled by either detector.
 
+*Correction, 8 Dec 2026* (an audit of the saved scores; nothing was scored again and no gate outcome changes).
+For a student essay, "Likely AI" is a score cutoff for each length band. Found by bisection over
+`eval/compare_v2_calib_fixed.verdict`: with the eval_v5 calibration, 8.185 for 150 to 499 words and 10.277 for
+500 words or more; with the eval_v4 calibration, 7.403 in every band. Counting `score >= cutoff` over
+`results/eval_v5/test/scores.jsonl` alone reproduces all three gates of `results/eval_v5/test_checks.json`.
+On this test both detectors read the same score for every text and the eval_v5 cutoff is higher in every band,
+so every text eval_v5 labels as AI is also labelled AI by eval_v4. Three consequences:
+* H2 could not fail, and "0 gained" in A1 holds by construction. A1 measures the AI essays lost to the higher
+  cutoff. H1 stands as a real check.
+* C1 changed none of the 3,372 test texts, so this test checked the calibration only; C1 is still not
+  confirmed on new texts.
+* The gain in learner protection comes from a stricter operating point, not from a better separation of
+  learners and AI.
+
 ## 10. Changes of eval_plan_v2 (frozen at the tag eval_plan_v2 on 23 Nov 2026)
 
 Reason: after eval_v1, an AI written personal essay of 182 words was scored with the eval_v1 calibration. Its
@@ -1273,6 +1287,22 @@ calibration (without `--kind`) was not checked with C1; TECCL measured Chinese l
        most of these misses would also cross the highest learner essays, which is the trade eval_v4 makes
        (16 more AI essays caught, 4 learners labelled AI on calib). A calibration change alone cannot remove
        this trade; it can only move it. Any fix must be judged on how many learners it labels AI, first.
+   * *Correction, 8 Dec 2026* (same scores, read by the length bands the verdict uses; nothing scored again).
+     The comparison above mixed lengths: the TECCL text at 9.42 has 500 words or more, where the eval_v5 cutoff
+     is 10.28, while most misses are shorter, where it is 8.19. By band, of the 30 essays eval_v5 misses:
+
+     | Band | TECCL calib texts | Highest TECCL score | AI essays | Missed | Missed at or below the highest TECCL score |
+     |---|---|---|---|---|---|
+     | 150 to 249 words | 1,689 | 7.47 | 348 | 25 | 13 |
+     | 250 to 499 words | 697 | 7.68 | 208 | 3 | 1 |
+     | 500 words or more | 88 | 9.42 | 26 | 2 | 1 |
+
+     So 15 misses overlap the observed learner scores, and 15 score above every learner essay of their band:
+     those are missed because the cutoff is conservative, not because they look like learner essays. The
+     reading above, that a calibration change can only move the trade, holds for the 15 that overlap and not
+     for the others. These counts are in sample. A cutoff placed just above the highest observed learner score
+     would be chosen on these texts, and would need fresh learner essays to be checked; the 500 word band has
+     only 88 learner texts.
 4. **PELIC by first language under the shipped detector, agreed on 8 Dec 2026, before any result.** Texts already
    seen: PELIC test was scored and read for eval_v4. eval_v4 named only Chinese, Korean, Japanese and Arabic and
    pooled 687 texts as "other first languages"; the shipped eval_v5 detector was never run on PELIC.
@@ -1288,3 +1318,8 @@ calibration (without `--kind`) was not checked with C1; TECCL measured Chinese l
      text labelled as AI. "Can't tell reliably" falls from 161 to 65.
    * *Commit timing, 8 Dec 2026.* `results/eval_v6/pelic_c1/scores.jsonl` was already present when this plan
      and script were committed. The commit therefore does not establish that it preceded scoring.
+5. **Rule for later plans, added 8 Dec 2026 after the tag.** Before a plan is tagged, each comparative gate is
+   shown to be able to fail with the frozen detectors. For example, when two detectors share one score per text
+   and one cutoff is higher than the other in every length band, the stricter detector can never label more
+   texts as AI, so a gate asking for that cannot fail. A gate that cannot fail is reported as a description,
+   not as a check.

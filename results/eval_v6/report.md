@@ -35,6 +35,9 @@ others keep their eval_v4 score. eval_v4 reproduces its published 9 of 3,447.
   more. No text is labelled AI by the shipped detector alone.
 * "Can't tell reliably" falls from 161 texts under eval_v4 to 65, and from 30 to 11 for Chinese learners.
 * Of the 991 texts that C1 changes, none is labelled AI by the shipped detector (3 by eval_v4).
+* Most of the drop from 9 to 3 comes from the calibration, not from C1. Changing only the calibration (old
+  normalize, saved eval_v4 scores) gives 4 texts labelled AI; changing only the normalize (C1 scores, eval_v4
+  calibration) gives 7. Audit calculation of 8 Dec 2026 from the same score files.
 * Chinese learners still have 2 of the 3 texts labelled as AI. With counts this small, no gap between first
   languages can be confirmed or ruled out; no test of a gap was planned here.
 * With 182 texts or fewer, a group with no text labelled AI still has an upper bound above 2%; for
@@ -43,9 +46,11 @@ others keep their eval_v4 score. eval_v4 reproduces its published 9 of 3,447.
 ## AI essays in a learner's voice (calib)
 
 Plan §14, item 3, on calib only. 582 essays by Qwen 3.5 4B and Gemma 4 E4B in the voice of a Chinese student,
-against 2,474 TECCL calib texts: AUROC 0.9998. The shipped detector labels 552 as AI, eval_v4 568; the essays it
-misses score in the same range as the highest real learner essays. Details: [learner_calib.json](learner_calib.json)
-and plan §14, item 3.
+against 2,474 TECCL calib texts: AUROC 0.9998. The shipped detector labels 552 as AI, eval_v4 568. Corrected on
+8 Dec 2026: read by the length bands the verdict uses, only 15 of the 30 essays it misses score at or below the
+highest learner essay of their band; the other 15 score above every learner essay of their band and are missed
+because the cutoff is conservative. In sample. Details: [learner_calib.json](learner_calib.json) and plan §14,
+item 3.
 
 ## CLC FCE (results held)
 

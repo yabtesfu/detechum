@@ -70,6 +70,8 @@ Current limits:
   (`results/eval_v4/calibration.json`); `results/eval_v2/calibration.json` belongs to the detector before it.
 * For student essays, use `results/eval_v5/calibration.json` with `--kind student_essay`. It is the student
   essay calibration of eval_v2, kept because the refit of eval_v4 doubled the human essays labelled as AI.
+  Its cutoff is stricter: an essay of 150 to 499 words is labelled AI from a score of 8.19, against 7.40 with
+  eval_v4, so it labels fewer texts as AI on the same scores; it does not separate learners from AI better.
   On fresh texts never seen ([report](results/eval_v5/report.md)) it labelled 0 of 2,539 essays by Chinese
   learners as AI, against 1 for eval_v4, and caught 803 of 833 AI essays (96.4%) against 815 (97.8%). All
   30 essays it missed were written by AI in the voice of a Chinese learner of English. Without `--kind`,
