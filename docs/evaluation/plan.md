@@ -1282,5 +1282,9 @@ calibration (without `--kind`) was not checked with C1; TECCL measured Chinese l
    by first language (30 texts or more; the rest pooled, as in eval_v4), task, length and whether C1 changed
    the text. No calibration is changed or chosen from it. PELIC is CC BY-NC-ND 4.0, so only scores and counts
    are published.
+   * *Result, 8 Dec 2026* (results/eval_v6/report.md): C1 changes 991 texts, scored again; eval_v4 reproduces
+     9 of 3,447. The shipped detector labels 3 of 3,447 as AI (up to 0.25%), all 3 also labelled AI by eval_v4;
+     2 are by Chinese learners (of 691) and 1 by a Japanese learner (of 257). No other first language has a
+     text labelled as AI. "Can't tell reliably" falls from 161 to 65.
    * *Commit timing, 8 Dec 2026.* `results/eval_v6/pelic_c1/scores.jsonl` was already present when this plan
      and script were committed. The commit therefore does not establish that it preceded scoring.

@@ -113,6 +113,10 @@ Current limits:
   up to 1.7%) against 4 of 2,756 for the other learners (one sided Fisher p = 0.02). The gap is smaller than
   on ICNALE but still there. Joining all lines of a learner text into one paragraph raised its score (median
   +1.1) and moved 12 of 2,720 texts to "Likely AI": keep the paragraphs when pasting a text.
+* The same 3,447 PELIC texts with the student essay detector shipped since eval_v5 (texts already seen,
+  [report](results/eval_v6/report.md)): 3 labelled as AI (up to 0.25%) against 9, and 0 of 177 Spanish, 146
+  Thai, 92 Turkish, 55 Taiwanese, 52 Portuguese and 50 French learners. Chinese learners have 2 of the 3 (2 of
+  691); with counts this small, a gap between first languages can be neither confirmed nor ruled out.
 * Weak spots: AI essays of small Llama models (about 70% flagged), AI essays written in the voice of an
   English learner (about 77%) and Claude student essays (79%). A humanlike AI essay can get "Can't tell
   reliably": its score overlaps human essays, and a second detector tested on calib did not separate them
