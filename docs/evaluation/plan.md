@@ -538,6 +538,20 @@ of 2,539 (upper bound 0.15%) against 1 for eval_v4; AI essays lost against eval_
 bound 2.3%, limit 6%). AI essays labelled as AI: 96.4% against 97.8%; all misses are in the learner voice.
 Henan, flagged on calib, has 29 test texts and none labelled by either detector.
 
+*Correction, 8 Dec 2026* (an audit of the saved scores; nothing was scored again and no gate outcome changes).
+For a student essay, "Likely AI" is a score cutoff for each length band. Found by bisection over
+`eval/compare_v2_calib_fixed.verdict`: with the eval_v5 calibration, 8.185 for 150 to 499 words and 10.277 for
+500 words or more; with the eval_v4 calibration, 7.403 in every band. Counting `score >= cutoff` over
+`results/eval_v5/test/scores.jsonl` alone reproduces all three gates of `results/eval_v5/test_checks.json`.
+On this test both detectors read the same score for every text and the eval_v5 cutoff is higher in every band,
+so every text eval_v5 labels as AI is also labelled AI by eval_v4. Three consequences:
+* H2 could not fail, and "0 gained" in A1 holds by construction. A1 measures the AI essays lost to the higher
+  cutoff. H1 stands as a real check.
+* C1 changed none of the 3,372 test texts, so this test checked the calibration only; C1 is still not
+  confirmed on new texts.
+* The gain in learner protection comes from a stricter operating point, not from a better separation of
+  learners and AI.
+
 ## 10. Changes of eval_plan_v2 (frozen at the tag eval_plan_v2 on 23 Nov 2026)
 
 Reason: after eval_v1, an AI written personal essay of 182 words was scored with the eval_v1 calibration. Its
@@ -1163,7 +1177,11 @@ never moved and frozen tests are never rerun.
    calibration file, manifests and criteria are frozen before the maintainer tags eval_plan_v5. Test is scored
    once. If the candidate fails or no test is possible, eval_v4 stays shipped and the limits are reported.
 
-## 14. Changes of eval_plan_v6 (draft, not frozen)
+## 14. Changes of eval_plan_v6 (frozen at the tag)
+
+The tag `eval_plan_v6` (`fad27b9`) freezes this section; in that commit its heading still read "draft, not
+frozen", a label left over from the draft. Apart from that label and the dated note on the test run, the
+text under the tag is as below.
 
 Open after eval_v5 (results/eval_v5/report.md): AI essays in a learner's voice are the main miss; the general
 calibration (without `--kind`) was not checked with C1; TECCL measured Chinese learners only.
@@ -1230,6 +1248,13 @@ calibration (without `--kind`) was not checked with C1; TECCL measured Chinese l
          (`results/eval_v4/calibration.json`, SHA 256 `a759d2f5…39ba68`) reported only.
        * Scoring and checks: `eval/fce_v6.py score --split test`, then `check --split test`, after the tag
          `eval_plan_v6`, once. eval_v6 passes on FCE only if F1 and F2 both pass.
+     * *Test scored and checked once, 8 Dec 2026,* after the tag. Its results stay under
+       data/external/fce_v6/ until Cambridge replies, and are published here only as Cambridge agrees.
+   * *SCoCESLE* (Velasco 2023, Mendeley Data, doi:10.17632/wfcbfy29wm.1), checked on 8 Dec 2026, not fetched:
+     CC BY 4.0, 272 argumentative essays by adult Colombian Spanish speakers, about 270 words each. It was
+     compiled in 2022 and 2023, after ChatGPT was released, and the pages do not say how the essays were
+     written or whether AI tools were excluded. A "Likely AI" verdict on it could not be counted as a false
+     accusation, so it is not used as a human set unless its manual settles this.
    * *EFCAMDAT*: access by application with an academic affiliation, approved by its administrators;
      nationality, not first language; the terms of its user agreement were not read.
 3. **AI essays in a learner's voice, calib look agreed on 6 Dec 2026.** All 30 AI essays the candidate missed in
@@ -1262,3 +1287,39 @@ calibration (without `--kind`) was not checked with C1; TECCL measured Chinese l
        most of these misses would also cross the highest learner essays, which is the trade eval_v4 makes
        (16 more AI essays caught, 4 learners labelled AI on calib). A calibration change alone cannot remove
        this trade; it can only move it. Any fix must be judged on how many learners it labels AI, first.
+   * *Correction, 8 Dec 2026* (same scores, read by the length bands the verdict uses; nothing scored again).
+     The comparison above mixed lengths: the TECCL text at 9.42 has 500 words or more, where the eval_v5 cutoff
+     is 10.28, while most misses are shorter, where it is 8.19. By band, of the 30 essays eval_v5 misses:
+
+     | Band | TECCL calib texts | Highest TECCL score | AI essays | Missed | Missed at or below the highest TECCL score |
+     |---|---|---|---|---|---|
+     | 150 to 249 words | 1,689 | 7.47 | 348 | 25 | 13 |
+     | 250 to 499 words | 697 | 7.68 | 208 | 3 | 1 |
+     | 500 words or more | 88 | 9.42 | 26 | 2 | 1 |
+
+     So 15 misses overlap the observed learner scores, and 15 score above every learner essay of their band:
+     those are missed because the cutoff is conservative, not because they look like learner essays. The
+     reading above, that a calibration change can only move the trade, holds for the 15 that overlap and not
+     for the others. These counts are in sample. A cutoff placed just above the highest observed learner score
+     would be chosen on these texts, and would need fresh learner essays to be checked; the 500 word band has
+     only 88 learner texts.
+4. **PELIC by first language under the shipped detector, agreed on 8 Dec 2026, before any result.** Texts already
+   seen: PELIC test was scored and read for eval_v4. eval_v4 named only Chinese, Korean, Japanese and Arabic and
+   pooled 687 texts as "other first languages"; the shipped eval_v5 detector was never run on PELIC.
+   `eval/pelic_l1_v6.py` scores again with C1 the PELIC test texts whose scoring text C1 changes (indented
+   paragraphs) and keeps the saved score of the others. It first checks that eval_v4 reproduces its published
+   9 of 3,447. Reported, not gated, for eval_v5 and eval_v4: "Likely AI" with 95% intervals and every verdict,
+   by first language (30 texts or more; the rest pooled, as in eval_v4), task, length and whether C1 changed
+   the text. No calibration is changed or chosen from it. PELIC is CC BY-NC-ND 4.0, so only scores and counts
+   are published.
+   * *Result, 8 Dec 2026* (results/eval_v6/report.md): C1 changes 991 texts, scored again; eval_v4 reproduces
+     9 of 3,447. The shipped detector labels 3 of 3,447 as AI (up to 0.25%), all 3 also labelled AI by eval_v4;
+     2 are by Chinese learners (of 691) and 1 by a Japanese learner (of 257). No other first language has a
+     text labelled as AI. "Can't tell reliably" falls from 161 to 65.
+   * *Commit timing, 8 Dec 2026.* `results/eval_v6/pelic_c1/scores.jsonl` was already present when this plan
+     and script were committed. The commit therefore does not establish that it preceded scoring.
+5. **Rule for later plans, added 8 Dec 2026 after the tag.** Before a plan is tagged, each comparative gate is
+   shown to be able to fail with the frozen detectors. For example, when two detectors share one score per text
+   and one cutoff is higher than the other in every length band, the stricter detector can never label more
+   texts as AI, so a gate asking for that cannot fail. A gate that cannot fail is reported as a description,
+   not as a check.

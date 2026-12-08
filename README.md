@@ -70,6 +70,8 @@ Current limits:
   (`results/eval_v4/calibration.json`); `results/eval_v2/calibration.json` belongs to the detector before it.
 * For student essays, use `results/eval_v5/calibration.json` with `--kind student_essay`. It is the student
   essay calibration of eval_v2, kept because the refit of eval_v4 doubled the human essays labelled as AI.
+  Its cutoff is stricter: an essay of 150 to 499 words is labelled AI from a score of 8.19, against 7.40 with
+  eval_v4, so it labels fewer texts as AI on the same scores; it does not separate learners from AI better.
   On fresh texts never seen ([report](results/eval_v5/report.md)) it labelled 0 of 2,539 essays by Chinese
   learners as AI, against 1 for eval_v4, and caught 803 of 833 AI essays (96.4%) against 815 (97.8%). All
   30 essays it missed were written by AI in the voice of a Chinese learner of English. Without `--kind`,
@@ -113,6 +115,10 @@ Current limits:
   up to 1.7%) against 4 of 2,756 for the other learners (one sided Fisher p = 0.02). The gap is smaller than
   on ICNALE but still there. Joining all lines of a learner text into one paragraph raised its score (median
   +1.1) and moved 12 of 2,720 texts to "Likely AI": keep the paragraphs when pasting a text.
+* The same 3,447 PELIC texts with the student essay detector shipped since eval_v5 (texts already seen,
+  [report](results/eval_v6/report.md)): 3 labelled as AI (up to 0.25%) against 9, and 0 of 177 Spanish, 146
+  Thai, 92 Turkish, 55 Taiwanese, 52 Portuguese and 50 French learners. Chinese learners have 2 of the 3 (2 of
+  691); with counts this small, a gap between first languages can be neither confirmed nor ruled out.
 * Weak spots: AI essays of small Llama models (about 70% flagged), AI essays written in the voice of an
   English learner (about 77%) and Claude student essays (79%). A humanlike AI essay can get "Can't tell
   reliably": its score overlaps human essays, and a second detector tested on calib did not separate them

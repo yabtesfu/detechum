@@ -24,6 +24,21 @@ their calibration.
 
 eval_v5 passes: all three checks pass.
 
+## Correction, 8 Dec 2026
+
+An audit of the saved scores (nothing scored again; no outcome above changes) found that two of the three checks
+compare nested decisions. For a student essay, "Likely AI" is a score cutoff for each length band: 8.185 for 150
+to 499 words and 10.277 for 500 words or more with the candidate's calibration, 7.403 in every band with
+eval_v4's. Both detectors read the same score for every test text, and the candidate's cutoff is higher in every
+band, so every text it labels as AI is also labelled AI by eval_v4.
+
+* **H2 could not fail.** It is a description, not a check. "0 gained" in A1 holds by construction, and A1
+  measures the AI essays lost to the higher cutoff.
+* **H1 stands** as a real check: 0 of 2,539 TECCL texts at or above the cutoff.
+* **C1 changed none of the 3,372 test texts**, so this test checked the calibration only.
+* The gain in learner protection comes from a stricter operating point, not from a better separation of
+  learners and AI. See [plan §9](../../docs/evaluation/plan.md), eval_v5.
+
 ## TECCL: 2,539 texts by Chinese learners
 
 | | Candidate | eval_v4 |
