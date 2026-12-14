@@ -13,18 +13,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from detechum.calibration import INTERVAL_LEVEL
-from detechum.cli import AI_EDITED_NOTE, CAVEAT, SENTENCE_CAVEAT, analyse, select_kind
+from detechum.cli import AI_EDITED_NOTE, CAVEAT, NORMALIZER_WARNING, SENTENCE_CAVEAT, analyse, select_kind
 from detechum.verdict import MIN_WORDS_FOR_VERDICT, Verdict
 
 # A pasted text longer than this is refused before it reaches the scorer. GPTTrace reads only the
 # first 512 tokens, and sentence analysis stops after 60 sentences, so nothing useful is lost.
 MAX_CHARS = 200_000
-
-# Stopgap, to be removed once this branch has the normalizer check of detechum.cli.analyse. The
-# wording is the tool's own, from that change, so the warning reads the same in both places.
-NORMALIZER_WARNING = ("This calibration file does not record the text normalizer its scores were taken with, so "
-                      "they may predate the current one. P(AI), its interval and the counts of calibration texts "
-                      "below may then not match this score.")
 
 
 class ServiceError(Exception):
@@ -69,13 +63,9 @@ def describe_calibration(path: Path, data: dict) -> dict:
             "normalizer": data.get("normalizer")}
 
 
-def normalizer_warnings(calibration_file: dict, result: dict) -> list[str]:
-    """The warning for a calibration file that does not record its normalizer, if `analyse` did not give it."""
-    if result.get("calibration") is None or "normalizer" in calibration_file:
-        return []
-    if any(NORMALIZER_WARNING in reason for reason in result["reasons"]):
-        return []
-    return [NORMALIZER_WARNING]
+def calibration_warnings(result: dict) -> list[str]:
+    """The reasons of `result` that the page shows as a calibration notice instead of in its list of reasons."""
+    return [r for r in result["reasons"] if r == NORMALIZER_WARNING]
 
 
 def _demo_presets() -> dict:
@@ -180,4 +170,4 @@ class Service:
             self._lock.release()
         return {"result": result,
                 "meta": {"calibration_path": str(path), "kind": kind, "explain": explain, "demo": self.settings.demo,
-                         "elapsed_seconds": round(elapsed, 2), "warnings": normalizer_warnings(calibration_file, result)}}
+                         "elapsed_seconds": round(elapsed, 2), "warnings": calibration_warnings(result)}}

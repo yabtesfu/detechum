@@ -5,10 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from detechum.cli import analyse, select_kind
+from detechum.cli import NORMALIZER_WARNING, analyse, select_kind
 from detechum.verdict import Verdict
 from detechum_ui.demo import PRESETS, StandInScorer
-from detechum_ui.service import NORMALIZER_WARNING, MAX_CHARS, Service, ServiceError, Settings, normalizer_warnings
+from detechum_ui.service import MAX_CHARS, Service, ServiceError, Settings, calibration_warnings
 
 ROOT = Path(__file__).resolve().parents[1]
 CALIBRATION = ROOT / "results" / "eval_v5" / "calibration.json"
@@ -144,19 +144,11 @@ class CalibrationTest(unittest.TestCase):
 
 
 class NormalizerWarningTest(unittest.TestCase):
-    RESULT = {"calibration": {"name": "c"}, "reasons": []}
+    def test_picks_the_warning_from_the_reasons(self):
+        self.assertEqual(calibration_warnings({"reasons": ["first", NORMALIZER_WARNING, "last"]}), [NORMALIZER_WARNING])
 
-    def test_warns_when_the_file_does_not_record_its_normalizer(self):
-        self.assertEqual(normalizer_warnings({}, self.RESULT), [NORMALIZER_WARNING])
-
-    def test_silent_when_the_file_records_it(self):
-        self.assertEqual(normalizer_warnings({"normalizer": "c1"}, self.RESULT), [])
-
-    def test_silent_once_analyse_gives_the_warning_itself(self):
-        self.assertEqual(normalizer_warnings({}, {"calibration": {}, "reasons": [NORMALIZER_WARNING]}), [])
-
-    def test_silent_without_a_calibration(self):
-        self.assertEqual(normalizer_warnings({}, {"calibration": None, "reasons": []}), [])
+    def test_silent_without_the_warning(self):
+        self.assertEqual(calibration_warnings({"reasons": ["first"]}), [])
 
     def test_result_carries_the_warning_only_for_a_file_without_a_normalizer(self):
         data = json.loads(CALIBRATION.read_text())
@@ -167,8 +159,8 @@ class NormalizerWarningTest(unittest.TestCase):
                 settings = Settings(models=Path("unused"), calibration=path, kind="student_essay",
                                     results=Path(tmp) / "none", demo=True)
                 svc = Service(settings, lambda: (StandInScorer(SCORER_NAME), None))
-                warnings = svc.score(ESSAY)["meta"]["warnings"]
-                self.assertEqual(warnings, [NORMALIZER_WARNING] if name == "without" else [])
+                out = svc.score(ESSAY)
+                self.assertEqual(out["meta"]["warnings"], [NORMALIZER_WARNING] if name == "without" else [])
 
 
 if __name__ == "__main__":
