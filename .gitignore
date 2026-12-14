@@ -224,3 +224,8 @@ data/external/
 
 # macOS
 .DS_Store
+
+# Local design tool state (the design system itself is .impeccable/design.json, which stays tracked)
+.hallmark/
+.superpowers/
+.impeccable/surfaces/

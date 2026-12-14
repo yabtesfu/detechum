@@ -120,6 +120,17 @@ The tests need no model and no network:
 .venv/bin/python -m unittest discover -s tests
 ```
 
+There is also a local web interface that shows the same result laid out for reading. It runs on
+127.0.0.1 only, so a pasted text never leaves the computer:
+
+```bash
+uv pip install --python .venv/bin/python -e ".[ui,models]"
+.venv/bin/detechum-ui --open
+```
+
+How it works, and how to run it without the model, is in
+[the local web interface](docs/usage.md#the-local-web-interface) section of the usage guide.
+
 The full command reference, and the steps to rebuild every published result, are in
 [docs/usage.md](docs/usage.md).
 

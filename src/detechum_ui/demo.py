@@ -7,9 +7,10 @@ every demo result as such, and the stand in never records a model, so no result 
 
 from detechum.explain import split_sentences
 
-# Raw scores that, for a student essay of about 230 words under results/eval_v5/calibration.json,
-# lead to each verdict. Checked by tests/test_ui_service.py.
-PRESETS = {"low": 1.0, "middle": 6.5, "high": 11.0}
+# Raw scores that, for a student essay of about 230 words under results/eval_v7/calibration.json,
+# lead to each verdict: Likely human written up to about 0.75, Can't tell reliably from 1.0 to 9.25,
+# Likely AI from 9.5. Each preset sits well inside its band. Checked by tests/test_ui_service.py.
+PRESETS = {"low": -2.0, "middle": 5.0, "high": 11.0}
 
 
 class StandInScorer:
