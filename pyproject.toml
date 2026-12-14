@@ -14,10 +14,16 @@ dependencies = ["numpy", "scipy>=1.12"]
 
 [project.scripts]
 detechum = "detechum.cli:main"
+detechum-ui = "detechum_ui.server:main"
 
 [project.optional-dependencies]
 models = ["torch", "transformers", "safetensors", "tokenizers"]
 eval = ["pyarrow"]
+# The local web interface (src/detechum_ui). The command line detector does not need it.
+ui = ["fastapi", "uvicorn"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+detechum_ui = ["static/*"]
