@@ -12,6 +12,12 @@ the conditions written in its files. Assessed assignments written at Warwick, Re
 to 2007, with every text of the 242 students that GEDE holds left out. This repository holds hashes, counts and
 scores of these texts, never the texts or their titles.
 
+> The data in this study come from the British Academic Written English (BAWE) corpus, which was developed at the
+> Universities of Warwick, Reading and Oxford Brookes under the directorship of Hilary Nesi and Sheena Gardner
+> (formerly of the Centre for Applied Linguistics [previously called CELTE], Warwick), Paul Thompson (Department of
+> Applied Linguistics, Reading) and Paul Wickens (Westminster Institute of Education, Oxford Brookes), with funding
+> from the ESRC (RES-000-23-0800).
+
 ## Gates: passed
 
 | Gate | Rule | Result |

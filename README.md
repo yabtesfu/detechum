@@ -277,7 +277,14 @@ example `eval_plan_v5`.
 Detechum scores with [GPTTrace v8s 1B](https://huggingface.co/nakas/gpttrace-v8s-1b) by nakas (CC BY-SA 4.0).
 The evaluations draw on ICNALE, PELIC, TECCL, ELLIPSE, GEDE, Ghostbuster, DACTYL, MELD-eval, TextSight and the
 essays released by Liang et al., each under its own terms, which [the plan](docs/evaluation/plan.md) records.
-AI essays for the tests were generated locally with open models, among them Qwen, Gemma and OLMo.
+AI essays for the tests were generated locally with open models, among them Qwen, Gemma, OLMo, Phi and Granite.
+
+The BAWE texts of eval_v7 are used under the corpus conditions, which ask for these words: "The data in this study
+come from the British Academic Written English (BAWE) corpus, which was developed at the Universities of Warwick,
+Reading and Oxford Brookes under the directorship of Hilary Nesi and Sheena Gardner (formerly of the Centre for
+Applied Linguistics [previously called CELTE], Warwick), Paul Thompson (Department of Applied Linguistics, Reading)
+and Paul Wickens (Westminster Institute of Education, Oxford Brookes), with funding from the ESRC
+(RES-000-23-0800)."
 
 ## License
 
