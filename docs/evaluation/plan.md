@@ -552,6 +552,18 @@ so every text eval_v5 labels as AI is also labelled AI by eval_v4. Three consequ
 * The gain in learner protection comes from a stricter operating point, not from a better separation of
   learners and AI.
 
+### eval_v7 (14 Dec 2026)
+
+Run once on test at the tag eval_plan_v7 (`eval/bawe_v7.py score` and `check`, from `f285ce4`;
+[report](../../results/eval_v7/report.md)). The refit of §15 item 12 passed both gates: BAWE non-native texts
+labelled as AI 0 of 454 (upper bound 0.81%, B1), Chinese 0 of 181 (B2). Native texts: 1 of 917. AI essays labelled
+as AI: 887 of 900 (98.6%), against 873 for the shipped file and 897 for eval_v4; for Phi and Granite no difference
+from the reference Qwen is shown. Under §15 item 8 the detector is kept.
+
+*Note, 14 Dec 2026.* `eval/refit_v7.py` at the tag imports `NORMALIZER_VERSION`, which reached `main` in #32
+(`16e82d7`), merged after the tag by mistake. The refit was run on 9 Dec with that code present in the working
+tree, and the scoring and checks do not import it, so no result depends on it. The tag was not moved.
+
 ## 10. Changes of eval_plan_v2 (frozen at the tag eval_plan_v2 on 23 Nov 2026)
 
 Reason: after eval_v1, an AI written personal essay of 182 words was scored with the eval_v1 calibration. Its
