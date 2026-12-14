@@ -309,6 +309,67 @@ def clc_fce(root: Path) -> list[dict]:
     return out
 
 
+BAWE_LICENSE = ("BAWE (LLDS 20.500.14106/2539, CC BY-NC-SA 3.0) and the conditions in each file: research only, "
+                "no redistribution, quotes of at most 200 words, BAWE@warwick.ac.uk told of every publication")
+BAWE_BLOCK = {"div1", "div2", "div3", "div4", "div5", "head", "p", "list", "item"}
+BAWE_DROP = {"note", "figure", "table", "formula", "quote"}  # footnotes, captions, cells, placeholders, quotations
+
+
+def _bawe_text(body) -> str:
+    """The student's running prose: every block of the body is a paragraph. Footnotes (inline in BAWE), figures,
+    tables, formula placeholders and block quotes are left out; the words that follow them are kept."""
+    out = []
+
+    def walk(el):
+        if el.tag in BAWE_DROP:
+            out.append(el.tail or "")
+            return
+        block = el.tag in BAWE_BLOCK
+        out.append(("\0" if block else "") + (el.text or ""))
+        for child in el:
+            walk(child)
+        out.append(("\0" if block else "") + (el.tail or ""))
+
+    for part in body:
+        if part.get("type") != "front-back-matter":
+            walk(part)
+    paragraphs = (re.sub(r"\s+", " ", p).strip() for p in "".join(out).split("\0"))
+    return "\n\n".join(p for p in paragraphs if p)
+
+
+def bawe(root: Path) -> list[dict]:
+    """British Academic Written English corpus (Nesi and Gardner; plan §15): 2,761 assessed assignments of
+    students at Warwick, Reading and Oxford Brookes, 2000 to 2007, with each writer's first language.
+
+    Read from the LLDS zip without extracting it. One record is one assignment; the group is the student, so all
+    texts of one writer stay together. The writer is native when the first language is English. The header's
+    metadata is kept; `bawe_words` is the corpus's own word count of the whole assignment, and `title` and
+    `module` are the assignment and module titles, which prompt the AI essays of plan §15 and never go to git.
+    """
+    import xml.etree.ElementTree as ET
+
+    with zipfile.ZipFile(root / "2539.zip") as z:
+        names = sorted(n for n in z.namelist()
+                       if n.startswith("download/CORPUS_ByDiscipline/") and n.endswith(".xml"))
+        out = []
+        for name in names:
+            tei = ET.fromstring(z.read(name))
+            head = {p.get("n"): (p.text or "").strip() for p in tei.iter("p") if p.get("n")}
+            l1 = head.get("first language", "")
+            title = tei.find("teiHeader/fileDesc/titleStmt/title")
+            out.append(_record(_bawe_text(tei.find("text/body")), "bawe", tei.get("id").lstrip("_"), "human",
+                               "native" if l1 == "English" else "nonnative" if l1 else "unknown", "student_essay",
+                               None, head.get("student ID"), BAWE_LICENSE, head.get("date"), l1=l1,
+                               student=head.get("student ID"), level=head.get("level"),
+                               genre_family=head.get("genre family"), discipline=head.get("discipline"),
+                               disciplinary_group=head.get("disciplinary group"), education=head.get("education"),
+                               authors=head.get("number of authors"), bawe_words=head.get("number of words"),
+                               title=(title.text or "").strip() if title is not None else "",
+                               module=head.get("module title", "")))
+    assert len(out) == 2761, f"expected the 2,761 BAWE assignments, found {len(out)}"
+    return out
+
+
 def generated(root: Path, name: str, flags=()) -> list[dict]:
     """Essays written for this project from `essay_tasks` (plan §10), with their records.jsonl."""
     out = []
