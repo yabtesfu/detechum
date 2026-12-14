@@ -1,0 +1,369 @@
+{
+ "in_sample": true,
+ "texts": {
+  "v2_human": 4197,
+  "v2_ai": 2187,
+  "pelic_calib": 3568,
+  "teccl_calib": 2474
+ },
+ "budget_v2_human": 12,
+ "shipped": {
+  "v2_human": {
+   "Likely human written": 3932,
+   "No verdict (outside calibrated conditions)": 161,
+   "Can't tell reliably": 92,
+   "Likely AI written or AI edited": 12
+  },
+  "v2_ai": {
+   "Likely AI written or AI edited": 1862,
+   "No verdict (outside calibrated conditions)": 35,
+   "Can't tell reliably": 174,
+   "Likely human written": 116
+  },
+  "pelic_calib": {
+   "Likely human written": 3475,
+   "Can't tell reliably": 90,
+   "Likely AI written or AI edited": 3
+  },
+  "teccl_calib": {
+   "Likely human written": 2452,
+   "Can't tell reliably": 22
+  },
+  "likely_ai": {
+   "v2_human": 12,
+   "v2_ai": 1862,
+   "pelic_calib": 3,
+   "teccl_calib": 0
+  },
+  "ai_likely_human": 116
+ },
+ "candidates": {
+  "0.50": {
+   "v2_human": {
+    "Likely human written": 3888,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 124,
+    "Likely AI written or AI edited": 24
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1940,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 113,
+    "Likely human written": 99
+   },
+   "pelic_calib": {
+    "Likely human written": 3411,
+    "Can't tell reliably": 147,
+    "Likely AI written or AI edited": 10
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 40,
+    "Likely AI written or AI edited": 4
+   },
+   "likely_ai": {
+    "v2_human": 24,
+    "v2_ai": 1940,
+    "pelic_calib": 10,
+    "teccl_calib": 4
+   },
+   "ai_likely_human": 99,
+   "allowed": false
+  },
+  "0.55": {
+   "v2_human": {
+    "Likely human written": 3888,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 126,
+    "Likely AI written or AI edited": 22
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1931,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 122,
+    "Likely human written": 99
+   },
+   "pelic_calib": {
+    "Likely human written": 3411,
+    "Can't tell reliably": 149,
+    "Likely AI written or AI edited": 8
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 42,
+    "Likely AI written or AI edited": 2
+   },
+   "likely_ai": {
+    "v2_human": 22,
+    "v2_ai": 1931,
+    "pelic_calib": 8,
+    "teccl_calib": 2
+   },
+   "ai_likely_human": 99,
+   "allowed": false
+  },
+  "0.60": {
+   "v2_human": {
+    "Likely human written": 3895,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 119,
+    "Likely AI written or AI edited": 22
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1931,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 120,
+    "Likely human written": 101
+   },
+   "pelic_calib": {
+    "Likely human written": 3414,
+    "Can't tell reliably": 146,
+    "Likely AI written or AI edited": 8
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 42,
+    "Likely AI written or AI edited": 2
+   },
+   "likely_ai": {
+    "v2_human": 22,
+    "v2_ai": 1931,
+    "pelic_calib": 8,
+    "teccl_calib": 2
+   },
+   "ai_likely_human": 101,
+   "allowed": false
+  },
+  "0.65": {
+   "v2_human": {
+    "Likely human written": 3895,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 119,
+    "Likely AI written or AI edited": 22
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1931,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 120,
+    "Likely human written": 101
+   },
+   "pelic_calib": {
+    "Likely human written": 3414,
+    "Can't tell reliably": 146,
+    "Likely AI written or AI edited": 8
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 42,
+    "Likely AI written or AI edited": 2
+   },
+   "likely_ai": {
+    "v2_human": 22,
+    "v2_ai": 1931,
+    "pelic_calib": 8,
+    "teccl_calib": 2
+   },
+   "ai_likely_human": 101,
+   "allowed": false
+  },
+  "0.70": {
+   "v2_human": {
+    "Likely human written": 3903,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 116,
+    "Likely AI written or AI edited": 17
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1901,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 148,
+    "Likely human written": 103
+   },
+   "pelic_calib": {
+    "Likely human written": 3415,
+    "Can't tell reliably": 149,
+    "Likely AI written or AI edited": 4
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 43,
+    "Likely AI written or AI edited": 1
+   },
+   "likely_ai": {
+    "v2_human": 17,
+    "v2_ai": 1901,
+    "pelic_calib": 4,
+    "teccl_calib": 1
+   },
+   "ai_likely_human": 103,
+   "allowed": false
+  },
+  "0.75": {
+   "v2_human": {
+    "Likely human written": 3903,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 116,
+    "Likely AI written or AI edited": 17
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1901,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 148,
+    "Likely human written": 103
+   },
+   "pelic_calib": {
+    "Likely human written": 3415,
+    "Can't tell reliably": 149,
+    "Likely AI written or AI edited": 4
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 43,
+    "Likely AI written or AI edited": 1
+   },
+   "likely_ai": {
+    "v2_human": 17,
+    "v2_ai": 1901,
+    "pelic_calib": 4,
+    "teccl_calib": 1
+   },
+   "ai_likely_human": 103,
+   "allowed": false
+  },
+  "0.80": {
+   "v2_human": {
+    "Likely human written": 3903,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 125,
+    "Likely AI written or AI edited": 8
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1839,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 210,
+    "Likely human written": 103
+   },
+   "pelic_calib": {
+    "Likely human written": 3415,
+    "Can't tell reliably": 151,
+    "Likely AI written or AI edited": 2
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 43,
+    "Likely AI written or AI edited": 1
+   },
+   "likely_ai": {
+    "v2_human": 8,
+    "v2_ai": 1839,
+    "pelic_calib": 2,
+    "teccl_calib": 1
+   },
+   "ai_likely_human": 103,
+   "allowed": false
+  },
+  "0.85": {
+   "v2_human": {
+    "Likely human written": 3903,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 127,
+    "Likely AI written or AI edited": 6
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1812,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 237,
+    "Likely human written": 103
+   },
+   "pelic_calib": {
+    "Likely human written": 3415,
+    "Can't tell reliably": 152,
+    "Likely AI written or AI edited": 1
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 44
+   },
+   "likely_ai": {
+    "v2_human": 6,
+    "v2_ai": 1812,
+    "pelic_calib": 1,
+    "teccl_calib": 0
+   },
+   "ai_likely_human": 103,
+   "allowed": true
+  },
+  "0.90": {
+   "v2_human": {
+    "Likely human written": 3903,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 127,
+    "Likely AI written or AI edited": 6
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1812,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 237,
+    "Likely human written": 103
+   },
+   "pelic_calib": {
+    "Likely human written": 3415,
+    "Can't tell reliably": 152,
+    "Likely AI written or AI edited": 1
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 44
+   },
+   "likely_ai": {
+    "v2_human": 6,
+    "v2_ai": 1812,
+    "pelic_calib": 1,
+    "teccl_calib": 0
+   },
+   "ai_likely_human": 103,
+   "allowed": true
+  },
+  "0.95": {
+   "v2_human": {
+    "Likely human written": 3903,
+    "No verdict (outside calibrated conditions)": 161,
+    "Can't tell reliably": 133
+   },
+   "v2_ai": {
+    "Likely AI written or AI edited": 1673,
+    "No verdict (outside calibrated conditions)": 35,
+    "Can't tell reliably": 376,
+    "Likely human written": 103
+   },
+   "pelic_calib": {
+    "Likely human written": 3415,
+    "Can't tell reliably": 153
+   },
+   "teccl_calib": {
+    "Likely human written": 2430,
+    "Can't tell reliably": 44
+   },
+   "likely_ai": {
+    "v2_human": 0,
+    "v2_ai": 1673,
+    "pelic_calib": 0,
+    "teccl_calib": 0
+   },
+   "ai_likely_human": 103,
+   "allowed": true
+  }
+ },
+ "chosen_tau": 0.85,
+ "general_tau": 0.677757204241573,
+ "p_ai_on_current_calib_student_essays": {
+  "shipped": {
+   "ece": 0.021283808775092537,
+   "brier": 0.03125521040806653
+  },
+  "refit": {
+   "ece": 0.00986259848266409,
+   "brier": 0.028955086519857294
+  }
+ }
+}

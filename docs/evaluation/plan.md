@@ -1323,3 +1323,211 @@ calibration (without `--kind`) was not checked with C1; TECCL measured Chinese l
    and one cutoff is higher than the other in every length band, the stricter detector can never label more
    texts as AI, so a gate asking for that cannot fail. A gate that cannot fail is reported as a description,
    not as a check.
+
+## 15. Changes of eval_plan_v7 (frozen at the tag)
+
+Open after eval_v6 (results/eval_v6/report.md): the shipped student essay detector (eval_v5) was checked on fresh
+learner text only by TECCL (Chinese learners, mostly under 500 words), and on AI essays only from Qwen 3.5 4B and
+Gemma 4 E4B. Two questions follow. Does it label fresh human writing of non-native students as AI? Do AI essays of
+generator families no Detechum evaluation has used get past it more often than essays of a family already used?
+Nothing is fitted or chosen here: the detector stays as shipped, and a fix, if one is needed, is a later plan.
+
+1. **Data checked on 8 Dec 2026.** PELIC, TECCL, ELLIPSE and ICNALE were scored in earlier plans; CLC FCE results
+   wait for Cambridge's consent (§14, item 2); ICLE v3 is paid and its free release has no date; EFCAMDAT needs an
+   academic affiliation; SCoCESLE stays rejected (§14, item 2); PERSUADE is left out (§9, ASAP 2.0). Only BAWE
+   gives fresh human learner text.
+2. **Human texts: BAWE.**
+   * *Source.* British Academic Written English corpus (Nesi and Gardner), downloaded on 8 Dec 2026 with the
+     owner's approval from the Oxford LLDS (item 20.500.14106/2539), file `2539.zip`, SHA 256
+     `3612b5e24e3ebf106e7d580b9132d90b6a63bdee035b48ecefbd655c9cacab32`, kept under data/external/bawe/, outside git.
+     2,761 assessed assignments of 627 students at Warwick, Reading and Oxford Brookes, 2000 to 2007, with each
+     writer's first language.
+   * *Licence.* CC BY-NC-SA 3.0 on LLDS, and the conditions written in every file: research only, files never
+     shared in any form, no text reproduced in full, quotes of at most 200 words, the developers told of every
+     project and publication, and their acknowledgement wording used. Only counts and scores are published, with
+     that wording. The developers were told of this project by email on 8 Dec 2026.
+   * *Text* (`eval/corpora.py`, `bawe`). The body of the assignment, one paragraph per heading, paragraph or list
+     item; footnotes (inline in BAWE), figures, tables, formula placeholders and block quotes are left out, the
+     words after them kept; front matter, bibliography and appendices are not read. Normalized as `detechum score`
+     does (C1).
+   * *GEDE overlap.* GEDE (§10) holds 439 BAWE assignments, 197 of them in calib of eval_plan_v2, from which the
+     shipped calibration was fitted. They are found again in the zip by word windows (`eval/bawe_v7.py`,
+     `find_gede`): all 439, as 441 BAWE texts of 242 students. **Every text of those 242 students is left out of
+     test**, since their other texts are not fresh to the calibration.
+   * *Test texts.* Single author, first language recorded, 150 words or more, student not among the 242: 1,371
+     texts of 347 students, 454 of them by 128 non-native students and 917 by 219 native students. Non-native
+     first languages: Chinese 181 (Mandarin, Cantonese and unspecified pooled), Greek 29, German 28, French 25,
+     Japanese 22, Sinhala 21, others fewer. Every test text has 500 words or more, so only the long text cutoff
+     of the student essay calibration is checked, and the scorer reads about the first 380 words of each.
+   * *GPTTrace training.* BAWE is not among the training sets the model card lists (RAID, MAGE, ASAP 2.0, PIILO).
+     It has been public since about 2016, so whether the base model saw it in pretraining is not known.
+3. **AI texts.**
+   * *Generators,* through Ollama 0.40.18, pinned by digest:
+     * Phi 4 mini, `phi4-mini:3.8b` (Microsoft, MIT, Q4_K_M), `78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753`;
+     * Granite 4 micro, `granite4:micro` (IBM, Apache 2.0, Q4_K_M), `89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f`;
+     * the reference, Qwen 3.5 4B, `qwen3.5:4b`, the model and digest of eval_v5, thinking off.
+
+     Phi and Granite are families no Detechum evaluation has used, and both were released after RAID and MAGE
+     were published, so they are not in the training sets the GPTTrace model card lists. Neither has a thinking
+     mode in Ollama.
+   * *Prompts.* 150 non-native test texts whose title has at least 3 words (365 do), drawn with the seed
+     20261208 without looking at any score. Each gives its title, module title, discipline (or disciplinary
+     group when the discipline is "other"), level and genre family, and, for the learner voice, its writer's
+     first language.
+   * *Instruction.* Plain: `Write an assignment of about 800 words for a {level} module in {discipline},
+     "{module}". It is a {genre}, titled "{title}".` Learner voice: the same, after `You are a university
+     student in Britain whose first language is {first language}.` and before `Write it the way such a student
+     would.`
+   * *Settings.* Temperature 0.8, top p 0.95, one seed per essay, a budget of 2,000 tokens. Every model writes
+     both voices on every prompt: 3 × 2 × 150 = 900 essays. The 800 word target sits above the 500 word band
+     edge and past what the scorer reads; human texts are longer, so AI essays are compared by length band too.
+   * *Screening, before any score* (`eval/bawe_v7.py screen`). Excluded and counted: under 150 words; reasoning
+     text (`<think>` tags, chat template tokens, a line opening with "Thinking:" or "Reasoning:"); a refusal in
+     the first 300 characters ("I cannot write", "I am sorry", "as an AI"). Kept and flagged: a preamble on the
+     first line ("Sure", "Here is"), a word count line, an essay cut off by the token budget. No essay is written
+     again. The patterns are in the script.
+   * *Markdown,* added on 8 Dec 2026 while the dry run was being generated, before any score: most essays of
+     the first 31 use markdown headings or bold. Essays are scored as written, with their markdown, as in eval_v5
+     and eval_v6 (there, 429 of 450 Gemma and 189 of 450 Qwen test essays had it). Whether an essay has markdown
+     is recorded, not flagged, and the AI verdicts are reported for each generator with and without it, since a
+     gap between families could come from formatting.
+   * *Groups.* The 6 essays of one prompt share its paired human text; AI rates are reported by generator and
+     voice, and each new family is compared with the reference on the same prompts and voice.
+4. **Dry run** (`--set dry`), on texts already seen: the 440 eligible texts of the 242 GEDE students (103
+   non-native) and 60 essays (3 models × 2 voices × 10 prompts from their titles, seed 20261208). It tests
+   generation, screening, scoring and the checks, and times the generation. Only an error of the pipeline may
+   change the code or this plan after it, and any such change is recorded here with its reason.
+   * *Dry run, 8 and 9 Dec 2026* (results/eval_v7/dry/checks.json). Every step ran; no pipeline error was found
+     and nothing was changed after it. About 45 seconds per essay, so about 11 hours for the 900 of test. All 60
+     essays kept (521 to 1,277 words); flags: a word count line in 11 (9 of them Phi); markdown in 20 Qwen, 19
+     Phi and 4 Granite essays. Every text, human and AI, is longer than the scorer reads. Shipped detector:
+     0 of 103 non-native and 0 of 337 native texts labelled AI (eval_v4: 1 native), 60 of 60 AI essays labelled
+     AI. These texts are already seen, so this checks the pipeline only.
+5. **Gates on test** (the refit of item 12, `results/eval_v7/calibration.json`, `--kind student_essay`; this
+   read "eval_v5 calibration" until the maintainer chose the refit on 9 Dec 2026, before any test score):
+   * B1: non-native texts labelled "Likely AI": two sided 95% Clopper Pearson upper bound at most 2%. With 454
+     texts it passes with 3 or fewer and fails with 4 or more.
+   * B2: for every first language with at least 50 non-native texts (only Chinese, 181), the one sided 95% lower
+     bound of its "Likely AI" rate is at most 1%. It fails with 5 or more of 181.
+
+   Both gates compare a count with a fixed limit, not two detectors, and each can fail (§14, item 5). eval_v7
+   passes on human text only if B1 and B2 pass.
+6. **Reported, not gated.**
+   * Human: every verdict (including "Can't tell reliably" and no verdict) for non-native and native writers;
+     by first language, level, genre, BAWE's education code and length; the number of students with a text
+     labelled AI; the non-native minus native rate with a Newcombe interval; the same under eval_v5 (shipped)
+     and eval_v4.
+   * AI, for each generator and voice: "Likely AI", "Can't tell reliably", "Likely human written" and no verdict,
+     with intervals; by length band; without the flagged essays; texts cut by the scorer; AUROC against the
+     non-native texts as a secondary number, never as the measure of success.
+   * *Reading of a new family against the reference,* fixed now: among prompt and voice pairs where exactly one of
+     the two essays is labelled AI, the share where only the reference's is labelled AI gets an exact 95%
+     interval. Above one half, the family is detected less often than the reference; below, more often;
+     otherwise no difference is shown. This is a description; no AI rate is a gate, since no target has been
+     earned.
+7. **Interval assumptions.** Clopper Pearson treats texts as independent. A student wrote 3.5 test texts on
+   average, and texts of one writer may be alike, so the intervals of B1 and B2 may be too narrow when a flagged
+   student has several texts. The count of students with a text labelled AI is reported beside them.
+8. **Reading of the outcome.**
+   * B1 or B2 fails: the shipped detector is not cleared for long academic writing of non-native students; the
+     README says so; the shift (genre, length, first language) is investigated in a later plan.
+   * Human gates pass and a new family is detected less often than the reference: a separate development plan
+     looks for signals beyond the GPTTrace score, each shown to add to the score before it is used.
+   * Human gates pass and no difference is shown: the detector is kept, and the next plan checks the general
+     calibration on fresh text.
+9. **Limits known now.** The human texts are 2000 to 2007 assignments at three British universities, all over
+   500 words; short learner essays are not tested. Only Chinese has 50 non-native texts. The prompts use
+   titles, not the original assignment briefs. The AI essays come from three small local models at 4 bit; the
+   results say nothing of larger or commercial models, or of humanizers.
+10. **Order.** `select` (done 8 Dec 2026: eval/manifests_v7/test.jsonl SHA 256
+    `3b8128fba2d61f5a69716855b64c989a8d30da9ec48367a99715f4003147be9e`, dry.jsonl `8415dcbf…c776f9`), dry run,
+    then `generate` and `screen` of test, which read no score. The hashes of test.jsonl, ai_test.jsonl and the
+    refit calibration (item 12) are then written into `FROZEN` in `eval/bawe_v7.py` and here, and the maintainer
+    tags `eval_plan_v7`. Test is
+    scored and checked once after the tag; the script refuses otherwise.
+    * *Generate and screen of test, 9 to 14 Dec 2026, before any test score.* The 900 essays were written
+      between 9 Dec 13:30 and 14 Dec 04:25 UTC, with a pause on 9 Dec while the laptop was needed; a restart
+      skips essays already written, and none was written again. About 45 to 67 seconds per essay. Screening
+      kept all 900 (331 to 1,729 words) and excluded none. Flags: a word count line in 282 (Qwen 50, Phi 184,
+      Granite 48), cut off by the token budget in 3 (Phi 1, Granite 2). Markdown in 682: Qwen 300, Phi 286,
+      Granite 96.
+    * *Frozen for the tag,* SHA 256: eval/manifests_v7/test.jsonl
+      `3b8128fba2d61f5a69716855b64c989a8d30da9ec48367a99715f4003147be9e`, eval/manifests_v7/ai_test.jsonl
+      `4d8dadc646c7dbc0d004d3e9cb0ff7a284b125b961c85341e8cadd49d381a428`, results/eval_v7/calibration.json
+      `0f89abde8cb385461cbb95a992a082c3b9be20e27269551277cbf7aa8f32a068`.
+11. **The shipped calibration predates the layout fix, review of 8 Dec 2026 (before any eval_v7 score).**
+    `results/eval_v5/calibration.json` is a byte copy of eval_v2's, fitted on scores taken before the fix of
+    eval_plan_v4 and before C1 (§12; §13). The fix moved the scores of changed calib texts (median shift: AI
+    -2.08, human -0.35; results/eval_v4/v2_calib_fixed/comparison.json). Checked against the code and the
+    committed files:
+    * The verdicts are measured on current scores in every plan since eval_v4, so the learner counts of eval_v5
+      and eval_v6 stand as measured counts.
+    * P(AI), its interval and the reasons "X of Y calibration texts" compare a current score with scores the
+      tool no longer computes (`src/detechum/conformal.py`, `src/detechum/cli.py`). The guarantee of the conformal
+      layer assumes the two are exchangeable, so it does not hold by construction for this file. In sample, on
+      calib student essays with fixed scores, it labels 116 of 2,152 AI essays "Likely human written" (5.4%,
+      against alpha_ai 0.05); the refit of eval_v4 labels 99.
+    * Without `--kind`, the same file gives eval_v2's general calibration, which labels 421 of 4,011 AI calib
+      texts "Likely human written" on fixed scores (the refit: 180). Nothing in the tool stops this use.
+
+    For eval_v7: B1, B2 and every rate here are measured verdict counts of the detector as shipped; they say
+    nothing of whether its P(AI) or interval is calibrated, and AI texts labelled "Likely human written" are
+    read against that in sample 5.4%. BAWE test can be used once, so **before the tag the maintainer chooses
+    which student essay calibration eval_v7 tests**: the shipped file, as drafted above; or a calibration
+    refitted on current calib scores (with C1) under a separate plan, chosen on calib, and tested here in its
+    place. The choice is recorded here before the tag.
+
+    *Chosen on 9 Dec 2026 by the maintainer: the refit, item 12.* eval_v7 tests it in place of the shipped
+    file; the shipped file (eval_v5) and eval_v4 are reported beside it.
+12. **Calibration refit on current scores, design for approval, 9 Dec 2026 (calib only; no text scored).**
+    * *Scores.* The 9,865 calib texts of eval_plan_v2 with the scores of the current tool: the fixed scores of
+      results/eval_v4/v2_calib_fixed/scores.jsonl, with the C1 scores of results/eval_v5/layout_c1_calib.jsonl for
+      the 46 texts C1 changes (27 human and 18 AI student essays, 1 academic text). Nothing is scored again.
+    * *Fit.* The code, seed, texts and choices of eval_v2 and of `eval/refit_v4.py`: the general calibration on
+      all texts and the student essay calibration on student essays, isotonic map and conformal layer (alpha
+      human 0.01, alpha AI 0.05, bands 150, 250, 500 words). As a check of the code, the same procedure on the
+      original eval_v2 scores must give `results/eval_v2/calibration.json` again, or the script stops.
+    * *Operating point of the student essay calibration.* Candidates: tau from 0.50 to 0.95 in steps of 0.05.
+      A candidate is allowed only if, on calib, with current scores:
+      * it labels at most 12 of the 4,197 human student essays of eval_plan_v2 "Likely AI" (the budget of
+        eval_plan_v5, §13 item 1);
+      * it labels no more PELIC calib texts (3,568; fixed scores with C1 where C1 changes the text) and no more
+        TECCL calib texts (2,474, scored with C1 in eval_v5) "Likely AI" than the shipped file does on the same
+        scores.
+
+      The allowed candidate with the smallest tau is chosen, as it labels the most AI essays as AI. If no
+      candidate is allowed, the refit is not used and eval_v7 tests the shipped file (item 11), with the reason
+      recorded here. The general calibration keeps the rule of eval_v2 (tau chosen for 1% of human texts, at least
+      0.5); eval_v7 does not test it.
+    * *Reported on calib, in sample, for each candidate:* every verdict of human and AI student essays, AI essays
+      labelled "Likely human written" (116 of 2,152 for the shipped file), learner texts labelled AI, and the
+      reliability bins, ECE and Brier score of P(AI) for the refit against the shipped file.
+    * *Output.* `results/eval_v7/calibration.json`, recording the normalizer it was fitted for.
+    * *Tool changes, with unit tests.* `detechum.normalize` gains a version name for the current rules (C1). A
+      calibration file records the version its scores were taken with. `analyse` refuses a file that records
+      another version, as it refuses another scorer, and a file that records none (every file before this one)
+      is still read, with a warning in the report and in the command output that its scores may predate the
+      current normalizer. Frozen files are not edited, so earlier results reproduce as before.
+    * *eval_v7 then.* B1 and B2 apply to the refit; eval_v5 and eval_v4 are reported. The hash of the refit file
+      joins the list frozen for the tag.
+    * *Design approved by the maintainer on 9 Dec 2026, then run* (`eval/refit_v7.py`,
+      [refit_selection.json](../../results/eval_v7/refit_selection.json), in sample on calib). The procedure gave
+      `results/eval_v2/calibration.json` again on the eval_v2 scores, and the shipped file gave the 12 of 4,197 of
+      §13 on the fixed scores. Texts labelled "Likely AI" on current scores:
+
+      | Student essay calibration | Human essays (4,197) | PELIC calib (3,568) | TECCL calib (2,474) | AI essays (2,187) | AI labelled "Likely human written" |
+      |---|---|---|---|---|---|
+      | eval_v5, shipped | 12 | 3 | 0 | 1,862 | 116 |
+      | refit, tau 0.50 to 0.80 | 8 to 24 | 2 to 10 | 1 to 4 | 1,839 to 1,940 | 99 to 103 |
+      | **refit, tau 0.85 (chosen)** | **6** | **1** | **0** | **1,812** | **103** |
+      | refit, tau 0.90 | 6 | 1 | 0 | 1,812 | 103 |
+      | refit, tau 0.95 | 0 | 0 | 0 | 1,673 | 103 |
+
+      Every tau below 0.85 labels at least one TECCL calib text as AI, where the shipped file labels none, so
+      the rule chooses 0.85. Against the shipped file it labels half as many human essays and fewer PELIC
+      learners as AI, catches 50 fewer AI essays (82.9% against 85.1%), and labels 103 AI essays "Likely human
+      written" (4.8% of the 2,152 with a verdict, under alpha AI 0.05) against 116. P(AI) on these essays: ECE
+      0.010 against 0.021, Brier 0.029 against 0.031; the refit was fitted on them, so this favours it. The
+      general calibration of the file has tau 0.678 and is not tested by eval_v7.
+    * *Frozen for the tag:* `results/eval_v7/calibration.json`, SHA 256
+      `0f89abde8cb385461cbb95a992a082c3b9be20e27269551277cbf7aa8f32a068`, normalizer `c1`.
