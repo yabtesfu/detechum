@@ -458,8 +458,11 @@ function detailsSection(result, meta) {
 
 function renderResult() {
   const { result, meta } = state.payload;
+  // replaceChildren prints null as text, so the demo tag is added only when there is one.
+  const demoTag = meta.demo
+    ? [h("p", { class: "demo-tag", text: "Demo result from a stand in score. It says nothing about this text." })] : [];
   $("#result").replaceChildren(
-    meta.demo ? h("p", { class: "demo-tag", text: "Demo result from a stand in score. It says nothing about this text." }) : null,
+    ...demoTag,
     h("div", { class: "layout layout--result" },
       h("div", { class: "side" }, scoreCard(result)),
       h("div", { class: "main-col" },
