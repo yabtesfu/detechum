@@ -32,9 +32,9 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="#/check">
-        <img class="brand__mark" src="mark.png" alt="" width="32" height="32">
+        <svg class="pixel-mark" viewBox="0 0 14 14" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect class="px-k" x="0" y="0" width="14" height="1"/><rect class="px-k" x="0" y="1" width="5" height="1"/><rect class="px-g" x="5" y="1" width="4" height="1"/><rect class="px-k" x="9" y="1" width="5" height="1"/><rect class="px-k" x="0" y="2" width="4" height="1"/><rect class="px-g" x="4" y="2" width="6" height="1"/><rect class="px-k" x="10" y="2" width="4" height="1"/><rect class="px-k" x="0" y="3" width="4" height="1"/><rect class="px-g" x="4" y="3" width="6" height="1"/><rect class="px-k" x="10" y="3" width="4" height="1"/><rect class="px-k" x="0" y="4" width="4" height="1"/><rect class="px-c" x="4" y="4" width="6" height="1"/><rect class="px-k" x="10" y="4" width="4" height="1"/><rect class="px-k" x="0" y="5" width="1" height="1"/><rect class="px-g" x="1" y="5" width="12" height="1"/><rect class="px-k" x="13" y="5" width="1" height="1"/><rect class="px-k" x="0" y="6" width="4" height="1"/><rect class="px-w" x="4" y="6" width="6" height="1"/><rect class="px-k" x="10" y="6" width="4" height="1"/><rect class="px-k" x="0" y="7" width="4" height="1"/><rect class="px-w" x="4" y="7" width="1" height="1"/><rect class="px-k" x="5" y="7" width="1" height="1"/><rect class="px-w" x="6" y="7" width="2" height="1"/><rect class="px-k" x="8" y="7" width="1" height="1"/><rect class="px-w" x="9" y="7" width="1" height="1"/><rect class="px-k" x="10" y="7" width="4" height="1"/><rect class="px-k" x="0" y="8" width="4" height="1"/><rect class="px-w" x="4" y="8" width="6" height="1"/><rect class="px-k" x="10" y="8" width="4" height="1"/><rect class="px-k" x="0" y="9" width="5" height="1"/><rect class="px-w" x="5" y="9" width="4" height="1"/><rect class="px-k" x="9" y="9" width="5" height="1"/><rect class="px-k" x="0" y="10" width="3" height="1"/><rect class="px-c" x="3" y="10" width="2" height="1"/><rect class="px-k" x="5" y="10" width="1" height="1"/><rect class="px-w" x="6" y="10" width="2" height="1"/><rect class="px-k" x="8" y="10" width="1" height="1"/><rect class="px-c" x="9" y="10" width="2" height="1"/><rect class="px-k" x="11" y="10" width="3" height="1"/><rect class="px-k" x="0" y="11" width="2" height="1"/><rect class="px-c" x="2" y="11" width="4" height="1"/><rect class="px-w" x="6" y="11" width="2" height="1"/><rect class="px-c" x="8" y="11" width="4" height="1"/><rect class="px-k" x="12" y="11" width="2" height="1"/><rect class="px-k" x="0" y="12" width="1" height="1"/><rect class="px-c" x="1" y="12" width="12" height="1"/><rect class="px-k" x="13" y="12" width="1" height="1"/><rect class="px-k" x="0" y="13" width="14" height="1"/></svg>
         <span class="brand__name">Detechum</span>
-        <span class="brand__tag">Evidence before certainty</span>
+        <span class="visually-hidden">Evidence before certainty</span>
       </a>
       <nav aria-label="Main">
         <ul class="nav">
@@ -44,6 +44,9 @@
           <li><a href="#/about" data-route="about">About</a></li>
         </ul>
       </nav>
+      <p class="tray">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" class="icon icon--small"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+        Local only</p>
     </div>
   </header>
 
@@ -58,7 +61,7 @@
       </div>
 
       <div class="layout">
-        <form id="check-form" class="card editor" novalidate>
+        <form id="check-form" class="card editor" data-file="Your text" data-fixed data-active novalidate>
           <div class="editor__head">
             <label for="text" class="card__title">Text</label>
             <span class="file-picker">
@@ -96,7 +99,7 @@
         </form>
 
         <aside class="side" aria-label="About this check">
-          <section class="card score score--idle" aria-labelledby="idle-title">
+          <section class="card score score--idle" data-file="Result" data-fixed aria-labelledby="idle-title">
             <div class="gauge" aria-hidden="true">
               <svg viewBox="0 0 200 160" focusable="false" class="gauge__svg">
                 <path class="gauge__track" d="M30.72 140 A80 80 0 1 1 169.28 140"/>
@@ -113,7 +116,7 @@
             <p class="hint">Declining to label is a result, not an error. <a href="#/about">How to read them</a></p>
           </section>
 
-          <div class="card comparison" role="group" aria-labelledby="comparison-title">
+          <div class="card comparison" data-file="Compared with" role="group" aria-labelledby="comparison-title">
             <h2 id="comparison-title" class="card__title">Compared with</h2>
             <p id="comparison-text">Loading the calibration…</p>
             <p class="hint">Detechum takes your word for the kind of text and does not check it.
@@ -147,7 +150,7 @@
       </div>
 
       <div class="layout">
-        <section class="card" aria-labelledby="revision-how">
+        <section class="card" data-file="How it will work" data-active aria-labelledby="revision-how">
           <h2 id="revision-how" class="card__title">How it will work</h2>
           <p class="lede">Revision mode will suggest rewrites one sentence at a time and explain each one. You
             decide on every change; nothing is applied for you.</p>
@@ -193,13 +196,13 @@
         </section>
 
         <aside class="side">
-          <section class="card" aria-labelledby="revision-report">
+          <section class="card" data-file="How results will be reported" aria-labelledby="revision-report">
             <h2 id="revision-report" class="card__title">How results will be reported</h2>
             <p>Only in this fixed form:</p>
             <blockquote class="template">Scored {a}→{b} on {detector}@{version} on {date}. Detectors change; this is
               not a guarantee.</blockquote>
           </section>
-          <section class="card" aria-labelledby="revision-never">
+          <section class="card" data-file="What revision mode will never do" aria-labelledby="revision-never">
             <h2 id="revision-never" class="card__title">What revision mode will never do</h2>
             <ul class="plain-list">
               <li>Apply a change without your choice.</li>
@@ -219,7 +222,7 @@
         <h1 id="settings-title" tabindex="-1">Settings</h1>
       </div>
       <div class="layout">
-        <form id="settings-form" class="card stack" novalidate>
+        <form id="settings-form" class="card stack" data-file="Settings" data-fixed data-active novalidate>
           <div class="field">
             <label for="calibration" class="card__title">Calibration file</label>
             <select id="calibration" aria-describedby="calibration-about"></select>
@@ -239,7 +242,7 @@
         </form>
 
         <aside class="side">
-          <section class="card" aria-labelledby="detector-title">
+          <section class="card" data-file="Detector" aria-labelledby="detector-title">
             <h2 id="detector-title" class="card__title">Detector</h2>
             <p class="hint">Set when the interface is started (<code>detechum-ui --models … --device …</code>).</p>
             <dl id="detector" class="facts facts--stacked"></dl>
@@ -257,7 +260,7 @@
       </div>
 
       <div class="layout">
-        <section class="card" aria-labelledby="about-verdicts">
+        <section class="card" data-file="Reading a verdict" data-active aria-labelledby="about-verdicts">
           <h2 id="about-verdicts" class="card__title">Reading a verdict</h2>
           <dl class="verdict-guide">
             <div class="verdict-guide__item" data-verdict="human"><dt>Likely human written</dt>
@@ -276,7 +279,7 @@
         </section>
 
         <aside class="side">
-          <section class="card" aria-labelledby="about-limits">
+          <section class="card" data-file="Limits" aria-labelledby="about-limits">
             <h2 id="about-limits" class="card__title">Limits</h2>
             <ul class="plain-list">
               <li><strong>Not proof.</strong> A verdict is one statistical signal. Before acting on it, look at the
@@ -295,6 +298,8 @@
       </div>
     </section>
   </main>
+
+  <div class="wallpaper wrap" aria-hidden="true"><span>Detechum</span><small>Evidence before certainty</small></div>
 
   <footer class="site-footer">
     <div class="wrap site-footer__inner">

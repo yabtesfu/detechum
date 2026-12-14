@@ -42,20 +42,60 @@ function svg(paths, extra = {}) {
   return el;
 }
 
+// Verdict icons as 12 by 12 pixel grids, drawn in the current text colour.
 const ICONS = {
-  human: [["circle", { cx: 12, cy: 8, r: 3.5 }], ["path", { d: "M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5" }]],
-  ai: [["rect", { x: 6, y: 6, width: 12, height: 12, rx: 2 }], ["rect", { x: 9.5, y: 9.5, width: 5, height: 5 }],
-    ["path", { d: "M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" }]],
-  "cant-tell": [["path", { d: "M12 4v16M8 20h8M5 7h14" }], ["path", { d: "M5 7l-3 6a3 3 0 0 0 6 0z" }],
-    ["path", { d: "M19 7l-3 6a3 3 0 0 0 6 0z" }]],
-  none: [["circle", { cx: 12, cy: 12, r: 9, "stroke-dasharray": "3 3" }], ["path", { d: "M12 11v5" }],
-    ["circle", { cx: 12, cy: 8, r: 0.6, fill: "currentColor" }]],
+  human: ["....####....", "...######...", "...######...", "...######...", "....####....", "............",
+    "..########..", ".##########.", ".##########.", ".##########.", ".##########.", "............"],
+  "cant-tell": [".....##.....", "############", ".#........#.", ".#........#.", "###......###", "###......###",
+    ".....##.....", ".....##.....", ".....##.....", ".....##.....", "...######...", "............"],
+  ai: ["...#.##.#...", "..########..", "###......###", "..#.####.#..", "###.#..#.###", "..#.#..#.#..",
+    "###.####.###", "..#......#..", "..########..", "...#.##.#...", "............", "............"],
+  none: ["...##..##...", ".#........#.", ".....##.....", "#..........#", "#....##....#", ".....##.....",
+    "#....##....#", "#....##....#", ".....##.....", ".#........#.", "...##..##...", "............"],
 };
+
+function pixelIcon(grid, cls) {
+  const rects = [];
+  grid.forEach((row, y) => {
+    for (let x = 0; x < row.length;) {
+      if (row[x] !== "#") { x++; continue; }
+      let run = 1;
+      while (row[x + run] === "#") run++;
+      rects.push(["rect", { x, y, width: run, height: 1 }]);
+      x += run;
+    }
+  });
+  return svg(rects, { viewBox: `0 0 ${grid[0].length} ${grid.length}`, class: cls, fill: "currentColor",
+    stroke: null, "shape-rendering": "crispEdges" });
+}
+
+// Each card with a data-file name becomes a window: a title bar with the file name and, unless the
+// window is fixed, a button that folds it to its title. The result window is fixed, so it cannot be hidden.
+function windowize(root = document) {
+  for (const card of root.querySelectorAll(".card[data-file]")) {
+    if (card.querySelector(":scope > .win-bar")) continue;
+    const name = card.dataset.file;
+    const bar = h("div", { class: "win-bar" }, h("span", { class: "win-bar__name", "aria-hidden": "true", text: name }));
+    if (!card.hasAttribute("data-fixed")) {
+      const fold = h("button", { type: "button", class: "win-fold", "aria-expanded": "true", "aria-label": `Fold ${name}` });
+      fold.addEventListener("click", () => {
+        const folded = card.classList.toggle("is-folded");
+        fold.setAttribute("aria-expanded", String(!folded));
+        fold.setAttribute("aria-label", `${folded ? "Open" : "Fold"} ${name}`);
+      });
+      bar.append(fold);
+    }
+    card.prepend(bar);
+    // When the window's own heading says the same as its title bar, the bar shows it once and the
+    // heading stays for screen readers.
+    const head = card.querySelector(":scope > h2");
+    if (head && head.textContent.trim() === name) head.classList.add("visually-hidden");
+  }
+}
 
 const fmt = (x, digits = 2) => Number(x).toFixed(digits);
 const countWords = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0);
 const kindLabel = (kind) => (kind ? KIND_NAMES[kind] || kind : "all texts in the file");
-const pct = (x) => `${Math.min(100, Math.max(0, x * 100))}%`;
 
 async function api(path, body) {
   const opts = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" },
@@ -267,7 +307,10 @@ function gauge(result) {
   return h("div", { class: "gauge", "aria-hidden": "true" }, el,
     h("div", { class: "gauge__center" }, result.p_ai == null
       ? h("span", { class: "gauge__value gauge__value--idle", text: "Not available" })
-      : h("span", { class: "gauge__value", text: fmt(result.p_ai) })));
+      : [h("span", { class: "gauge__value", text: fmt(result.p_ai) }),
+        h("span", { class: "gauge__interval" },
+          h("span", { text: `${Math.round(state.status.interval_level * 100)}% interval` }),
+          h("span", { text: `${fmt(result.interval[0])} to ${fmt(result.interval[1])}` }))]));
 }
 
 function scoreCard(result) {
@@ -281,7 +324,6 @@ function scoreCard(result) {
     const [low, high] = result.interval;
     const tau = result.tau;
     pai.append(
-      h("p", { class: "pai__interval", text: `${level}% interval ${fmt(low)} to ${fmt(high)}` }),
       h("p", { class: "visually-hidden", text: `P(AI) ${fmt(result.p_ai)}. The ${level}% interval runs from ` +
         `${fmt(low)} to ${fmt(high)}.` + (tau != null ? ` The threshold is ${fmt(tau)}.` : "") }),
       h("ul", { class: "legend", "aria-hidden": "true" },
@@ -291,9 +333,10 @@ function scoreCard(result) {
       h("p", { class: "hint", text: "A calibrated probability for the whole document: the share of AI texts among " +
         "calibration texts that scored like this one. A label needs the whole interval on one side of the threshold." }));
   }
-  return h("section", { class: `card score score--${info.key}`, "aria-labelledby": "verdict-name" },
+  return h("section", { class: `card score score--${info.key}`, "data-file": "Result", "data-fixed": true,
+    "data-active": true, "aria-labelledby": "verdict-name" },
     h("div", { class: "score__head" },
-      svg(ICONS[info.key], { class: "score__icon" }),
+      pixelIcon(ICONS[info.key], "score__icon"),
       h("div", {},
         h("h2", { id: "verdict-name", class: "score__verdict", text: result.verdict }),
         info.summary ? h("p", { class: "score__summary", text: info.summary }) : null,
@@ -302,7 +345,7 @@ function scoreCard(result) {
 }
 
 function sentencesSection(sentences) {
-  const card = h("section", { class: "card", "aria-labelledby": "sentences-title" },
+  const card = h("section", { class: "card", "data-file": "Sentences that raise the score most", "aria-labelledby": "sentences-title" },
     h("h2", { id: "sentences-title", text: "Sentences that raise the score most" }),
     h("p", { class: "card__intro", text: SENTENCES_INTRO }));
   if (sentences == null) {
@@ -322,8 +365,10 @@ function sentencesSection(sentences) {
     for (const s of sentences.strongest) {
       let without = `Without it: raw score ${fmt(s.score_without)}`;
       if (s.p_ai_without != null) without += `, P(AI) ${fmt(s.p_ai_without)}`;
-      const bar = h("div", { class: "signal__bar", "aria-hidden": "true" }, h("span"));
-      bar.firstChild.style.width = pct(s.contribution / max);
+      // Twenty blocks, filled in proportion to the strongest sentence.
+      const filled = Math.max(1, Math.round((s.contribution / max) * 20));
+      const bar = h("div", { class: "blocks", "aria-hidden": "true" },
+        Array.from({ length: 20 }, (_, i) => h("span", { class: i < filled ? "on" : null })));
       list.append(h("li", { class: "signal" },
         h("div", { class: "signal__head" },
           h("span", { class: "signal__index", text: `Sentence ${s.index}` }),
@@ -343,7 +388,7 @@ function sentencesSection(sentences) {
 }
 
 function whySection(result, meta) {
-  return h("section", { class: "card", "aria-labelledby": "why-title" },
+  return h("section", { class: "card", "data-file": "Why", "aria-labelledby": "why-title" },
     h("h2", { id: "why-title", text: "Why" }),
     meta.warnings.map((w) => h("div", { class: "notice notice--warning" },
       h("p", { class: "notice__title", text: "Calibration warning" }), h("p", { text: w }))),
@@ -353,7 +398,7 @@ function whySection(result, meta) {
 }
 
 function findingsSection(result) {
-  const card = h("section", { class: "card", "aria-labelledby": "findings-title" },
+  const card = h("section", { class: "card", "data-file": "Found in the input", "aria-labelledby": "findings-title" },
     h("h2", { id: "findings-title", text: "Found in the input" }));
   if (!result.normalization.length) {
     card.append(h("p", { text: NOTHING_FOUND }));
@@ -416,12 +461,13 @@ function renderResult() {
   $("#result").replaceChildren(
     meta.demo ? h("p", { class: "demo-tag", text: "Demo result from a stand in score. It says nothing about this text." }) : null,
     h("div", { class: "layout layout--result" },
-      h("div", { class: "side side--sticky" }, scoreCard(result)),
+      h("div", { class: "side" }, scoreCard(result)),
       h("div", { class: "main-col" },
         whySection(result, meta),
         sentencesSection(result.sentences),
         findingsSection(result),
         detailsSection(result, meta))));
+  windowize($("#result"));
 }
 
 // ---------- routing ----------
@@ -447,6 +493,7 @@ function route(focus = true) {
 // ---------- start ----------
 
 async function start() {
+  windowize();
   route(false);
   // The skip link moves focus itself: following "#main" would replace the route held in the hash.
   $(".skip-link").addEventListener("click", (event) => { event.preventDefault(); $("#main").focus(); });
