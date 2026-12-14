@@ -225,7 +225,9 @@ text other than those calibrated. The full record of results and limits for the 
   taken on trust and not checked against the text.
 * **Known weak spots.** On the version 2 test, AI essays of small Llama models were caught about 70% of the
   time, AI essays in a learner's voice about 77% and Claude student essays 79%. A humanlike AI essay can get
-  *Can't tell reliably*.
+  *Can't tell reliably*. With the eval_v7 student essay file, short essays get *Can't tell reliably* more often,
+  for learners (3.7% of PELIC texts) and for AI essays in a learner's voice (Gemma: 153 of 212 caught), on texts
+  already seen ([report](results/eval_v8/refit_seen.md)).
 * **Keep the paragraphs.** Joining all lines of a learner text into one paragraph raised its score and moved
   12 of 2,720 PELIC texts to *Likely AI*.
 * **Attacks.** Paraphrasing with DIPPER and AI rewrites lowered detection by at most 1.7 points. Commercial

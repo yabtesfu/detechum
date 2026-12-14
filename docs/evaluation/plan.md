@@ -1543,3 +1543,32 @@ Nothing is fitted or chosen here: the detector stays as shipped, and a fix, if o
       general calibration of the file has tau 0.678 and is not tested by eval_v7.
     * *Frozen for the tag:* `results/eval_v7/calibration.json`, SHA 256
       `0f89abde8cb385461cbb95a992a082c3b9be20e27269551277cbf7aa8f32a068`, normalizer `c1`.
+
+## 16. Changes of eval_plan_v8 (draft, not frozen)
+
+Open after eval_v7 (results/eval_v7/report.md): since 14 Dec 2026 the README recommends the refit
+(`results/eval_v7/calibration.json`) for student essays. eval_v7 tested it on BAWE, where 1,358 of 1,371 human
+texts have 500 words or more; on fresh text its general calibration (without `--kind`) is untested, and so is its
+student essay calibration on short learner essays.
+
+1. **The refit on learner texts already seen, written 14 Dec 2026 before any verdict of the refit on them was
+   computed.** TECCL test of eval_plan_v5 (2,539 essays by Chinese learners, 833 AI essays of Qwen 3.5 4B and
+   Gemma 4 E4B in a plain voice and a Chinese learner's voice) and PELIC test of eval_plan_v4 (3,447 learner
+   texts). Both were scored and read in earlier plans, so these are **texts already seen**: reported, not gated,
+   and nothing is chosen on them.
+   * *Scores, none taken here.* TECCL: `results/eval_v5/test/scores.jsonl` (C1 changes none of these texts).
+     PELIC: `results/eval_v4/pelic_test/scores.jsonl`, with the C1 scores of `results/eval_v6/pelic_c1/scores.jsonl`
+     for the 991 texts C1 changes, as in eval_v6. As a check, the shipped file must give its published counts
+     again (TECCL 0 of 2,539 and 803 of 833; PELIC 3 of 3,447), or the script stops.
+   * *Reported,* for the refit, the shipped file (eval_v5) and eval_v4, all `--kind student_essay`: every verdict
+     for learner texts and AI essays; by length band of the verdict (150 to 249, 250 to 499, 500 or more words);
+     PELIC by first language as in eval_v6; AI essays by generator and voice; the texts whose verdict differs
+     between the refit and the shipped file.
+   * *Reading, fixed now.* If the refit labels more learner texts "Likely AI" than the shipped file on either
+     corpus, the README and results.md say so with the counts, beside the eval_v7 result. A change of the
+     recommended file needs a new frozen plan with fresh text; it is not made on texts already seen.
+   * *Run on 14 Dec 2026* ([report](../../results/eval_v8/refit_seen.md)). The shipped file gave its published
+     counts again. Learner texts labelled AI by the refit: TECCL 0 of 2,539 (shipped 0), PELIC 0 of 3,447 (shipped
+     3), so no note is required. Reported beside it: "Can't tell reliably" for 44 against 19 TECCL and 126 against
+     65 PELIC texts, and AI essays caught 771 of 833 against 803, 31 of the 32 lost being Gemma essays in a
+     learner's voice, all in essays under 500 words.

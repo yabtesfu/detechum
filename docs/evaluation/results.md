@@ -17,6 +17,11 @@ in [plan.md](plan.md).
   14 more AI essays, labelled 1 more native text as AI and gave "Can't tell reliably" to 19 human texts instead
   of 9. BAWE texts are long assignments: the scorer read only their beginning. Its general calibration (without
   `--kind`) was not tested; keep `results/eval_v4/calibration.json` for other texts.
+* On short learner essays already seen (TECCL and PELIC test, [report](../../results/eval_v8/refit_seen.md)), the
+  refit labels no learner text as AI (0 of 2,539 and 0 of 3,447; the file before it 0 and 3), but it declines a
+  verdict more often: "Can't tell reliably" for 1.7% of TECCL and 3.7% of PELIC texts, against 0.7% and 1.9%. It
+  also catches fewer short AI essays: 771 of 833 TECCL test essays (92.6%) against 803 (96.4%), and 153 of 212
+  Gemma essays in a Chinese learner's voice against 184. The changes are all in essays under 500 words.
 * Until 14 Dec 2026 the student essay file was `results/eval_v5/calibration.json`, the student essay
   calibration of eval_v2, kept because the refit of eval_v4 doubled the human essays labelled as AI. It was
   fitted on scores taken before the layout fix, so its P(AI), interval and calibration counts compare a
