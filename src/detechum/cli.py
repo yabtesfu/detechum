@@ -21,6 +21,9 @@ CAVEAT = ("These are statistical signals, not proof of authorship. Human writers
           "in a second language, can trigger them.")
 AI_EDITED_NOTE = ("The text shows signs that an AI had a hand in it. A person may have written it and an AI edited "
                   "it, or an AI may have written all of it. This tool cannot tell those two cases apart.")
+NORMALIZER_WARNING = ("This calibration file does not record the text normalizer its scores were taken with, so "
+                      "they may predate the current one. P(AI), its interval and the counts of calibration texts "
+                      "below may then not match this score.")
 MAX_SENTENCES_SHOWN = 5
 # Wording follows results/attribution_pilot_v1: the top ranked sentence was the planted AI sentence in
 # 27 of 50 essays, and opening sentences ranked first more often than chance.
@@ -140,9 +143,7 @@ def analyse(text: str, scorer, calibration: dict | None, explain: bool = True, m
                      "normalizer": calibration.get("normalizer")},
         p_ai=doc.p_ai, interval=[doc.p_low, doc.p_high], tau=tau)
     if "normalizer" not in calibration:
-        reasons.append("This calibration file does not record the text normalizer its scores were taken with, so "
-                       "they may predate the current one. P(AI), its interval and the counts of calibration texts "
-                       "below may then not match this score.")
+        reasons.append(NORMALIZER_WARNING)
     if calibration.get("kind"):
         reasons.append(f"The text was compared only with calibration texts of the kind {calibration['kind']}, as "
                        "requested. The tool does not check that the text is of that kind.")

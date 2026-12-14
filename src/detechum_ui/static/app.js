@@ -314,12 +314,13 @@ function sentencesSection(sentences) {
 }
 
 function whySection(result, meta) {
+  const reasons = result.reasons.filter((r) => !meta.warnings.includes(r));
   return h("section", { class: "card", "aria-labelledby": "why-title" },
     h("h2", { id: "why-title", text: "Why" }),
     meta.warnings.map((w) => h("div", { class: "notice notice--warning" },
       h("p", { class: "notice__title", text: "Calibration warning" }), h("p", { text: w }))),
-    result.reasons.length
-      ? h("ul", { class: "plain-list reasons" }, result.reasons.map((r) => h("li", { text: r })))
+    reasons.length
+      ? h("ul", { class: "plain-list reasons" }, reasons.map((r) => h("li", { text: r })))
       : h("p", { text: "The tool gave no further reasons." }));
 }
 
