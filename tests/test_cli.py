@@ -8,6 +8,7 @@ from detechum.calibration import fit_calibrator
 from detechum.conformal import fit_conformal
 from detechum.cli import AI_EDITED_NOTE, CAVEAT, SENTENCE_CAVEAT, _load_scorer, analyse, render_text, select_kind
 from detechum.models import GPTTRACE
+from detechum.normalize import NORMALIZER_VERSION
 from detechum.verdict import Verdict
 
 
@@ -32,7 +33,7 @@ def calibration(tau=0.5, scorer="fake_scorer", conformal=None):
     labels = np.concatenate([np.zeros(200, int), np.ones(200, int)])
     cal = fit_calibrator(scores, labels, seed=0, n_bootstrap=100)
     out = {"name": "test_calibration", "scorer": scorer, "tau": tau, "description": "synthetic",
-           "calibrator": cal.to_dict()}
+           "normalizer": NORMALIZER_VERSION, "calibrator": cal.to_dict()}
     if conformal:
         n_human, n_ai, edge = conformal
         keep = np.concatenate([np.arange(n_human), 200 + np.arange(n_ai)])
@@ -185,6 +186,34 @@ class KindTest(unittest.TestCase):
         with self.assertRaises(ValueError) as raised:
             select_kind(calibration(), "student_essay")
         self.assertIn("none", str(raised.exception))
+
+
+class NormalizerTest(unittest.TestCase):
+    """A calibration file records the normalizer its scores were taken with (plan §15, item 12)."""
+
+    def test_a_file_of_the_current_normalizer_is_used_without_a_warning(self):
+        result = analyse(LONG_TEXT, FakeScorer(8.0), calibration())
+        self.assertEqual(result["calibration"]["normalizer"], NORMALIZER_VERSION)
+        self.assertFalse(any("normalizer" in r for r in result["reasons"]))
+
+    def test_a_file_of_another_normalizer_is_rejected(self):
+        with self.assertRaises(ValueError) as raised:
+            analyse(LONG_TEXT, FakeScorer(8.0), calibration() | {"normalizer": "older"})
+        self.assertIn("older", str(raised.exception))
+
+    def test_a_file_without_a_normalizer_is_used_with_a_warning(self):
+        old = calibration()
+        del old["normalizer"]  # as in every calibration file written before plan §15
+        result = analyse(LONG_TEXT, FakeScorer(8.0), old)
+        self.assertEqual(result["verdict"], Verdict.LIKELY_AI.value)
+        self.assertIsNone(result["calibration"]["normalizer"])
+        self.assertTrue(any("may predate the current one" in r for r in result["reasons"]))
+
+    def test_a_kind_keeps_the_normalizer_of_its_file(self):
+        cal = calibration_with_kinds() | {"normalizer": "older"}
+        self.assertEqual(select_kind(cal, "student_essay")["normalizer"], "older")
+        with self.assertRaises(ValueError):
+            analyse(LONG_TEXT, FakeScorer(8.0), select_kind(cal, "student_essay"))
 
 
 class RenderTextTest(unittest.TestCase):

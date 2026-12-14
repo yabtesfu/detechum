@@ -36,6 +36,11 @@ _BLANK_LINES = re.compile(r"\n[ \t]*\n\s*")
 _INDENT = re.compile(r"\n[ \t\u3000\u00a0]+")
 _LATIN = re.compile(r"[A-Za-z\u00c0-\u024f]")
 
+# Names the rules `normalize` applies to the scoring text. A calibration file records the version its scores were
+# taken with, and `detechum.cli.analyse` refuses a file fitted for another one. Change it whenever a change here can
+# change the scoring text of any input (docs/evaluation/plan.md \u00a715, item 12).
+NORMALIZER_VERSION = "c1"
+
 
 @dataclass
 class NormalizationReport:
