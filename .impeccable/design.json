@@ -1,0 +1,869 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T04:05:11+00:00",
+  "title": "Design System: Detechum",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f4f6f8",
+        "dark": "#0d1216",
+        "cssVar": "--color-paper",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a3a5a7",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#fcfdfd",
+        "dark": "#151b20",
+        "cssVar": "--color-card",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414242",
+          "#606161",
+          "#828282",
+          "#a4a5a5",
+          "#c8c9c9",
+          "#eeeeee"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Sunk Paper",
+        "canonical": "#edf1f4",
+        "dark": "#1c2329",
+        "cssVar": "--color-paper-2",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232527",
+          "#404244",
+          "#5e6264",
+          "#7f8385",
+          "#a2a5a8",
+          "#c7c9cb",
+          "#edeeef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#131c24",
+        "dark": "#e6ecef",
+        "cssVar": "--color-ink",
+        "tonalRamp": [
+          "#090b0d",
+          "#20262b",
+          "#3a434b",
+          "#58636c",
+          "#79848e",
+          "#9ca6b0",
+          "#c3cad1",
+          "#eceff2"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#33414d",
+        "dark": "#c7d0d6",
+        "cssVar": "--color-ink-2",
+        "tonalRamp": [
+          "#090c0e",
+          "#1e262d",
+          "#38444e",
+          "#556370",
+          "#758492",
+          "#99a7b3",
+          "#c0cbd4",
+          "#ebeff3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#56636e",
+        "dark": "#a2afb8",
+        "cssVar": "--color-muted",
+        "tonalRamp": [
+          "#090b0e",
+          "#1f262c",
+          "#39434c",
+          "#56636e",
+          "#778490",
+          "#9ba7b1",
+          "#c1cad2",
+          "#ebeff2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dde3e8",
+        "dark": "#2a333a",
+        "cssVar": "--color-rule",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#3e4346",
+          "#5d6266",
+          "#7e8388",
+          "#a1a6aa",
+          "#c6cacd",
+          "#edeff0"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#9aa6b0",
+        "dark": "#5f6b74",
+        "cssVar": "--color-rule-strong",
+        "tonalRamp": [
+          "#090b0d",
+          "#20262b",
+          "#3a434b",
+          "#58636c",
+          "#79848d",
+          "#9ca7af",
+          "#c3cad1",
+          "#eceff2"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Track",
+        "canonical": "#e3e8ec",
+        "dark": "#27313a",
+        "cssVar": "--color-track",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#3f4245",
+          "#5e6265",
+          "#7e8386",
+          "#a2a6a9",
+          "#c6c9cc",
+          "#edeff0"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Logo Cyan",
+        "canonical": "#0a6b80",
+        "dark": "#4fd0e4",
+        "cssVar": "--color-accent",
+        "tonalRamp": [
+          "#020d11",
+          "#002b36",
+          "#004b5c",
+          "#116c81",
+          "#3e8ea4",
+          "#6eb1c4",
+          "#a3d2e0",
+          "#e0f2f8"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Cyan Deep",
+        "canonical": "#08586a",
+        "dark": "#84e0ee",
+        "cssVar": "--color-accent-strong",
+        "tonalRamp": [
+          "#030d10",
+          "#022a34",
+          "#0a4a59",
+          "#266b7d",
+          "#4b8da0",
+          "#76afc0",
+          "#a9d1dd",
+          "#e2f2f7"
+        ]
+      },
+      "accent-press": {
+        "role": "primary",
+        "displayName": "Cyan Pressed",
+        "canonical": "#064654",
+        "dark": "#b0ecf5",
+        "cssVar": "--color-accent-press",
+        "tonalRamp": [
+          "#040d10",
+          "#0a2a31",
+          "#1a4955",
+          "#346a78",
+          "#568c9b",
+          "#7faebc",
+          "#aed0da",
+          "#e4f1f5"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "On Cyan",
+        "canonical": "#f5fbfc",
+        "dark": "#04232a",
+        "cssVar": "--color-accent-ink",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232626",
+          "#3f4343",
+          "#5d6263",
+          "#7e8384",
+          "#a1a6a7",
+          "#c6caca",
+          "#edefef"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Cyan Wash",
+        "canonical": "#e2f2f5",
+        "dark": "#12303a",
+        "cssVar": "--color-accent-soft",
+        "tonalRamp": [
+          "#090c0c",
+          "#1f2728",
+          "#394446",
+          "#566467",
+          "#778588",
+          "#9ba8aa",
+          "#c2cbcd",
+          "#ebeff0"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Cyan",
+        "canonical": "#0a6b80",
+        "dark": "#6cd8ea",
+        "cssVar": "--color-focus",
+        "tonalRamp": [
+          "#020d11",
+          "#002b36",
+          "#004b5c",
+          "#116c81",
+          "#3e8ea4",
+          "#6eb1c4",
+          "#a3d2e0",
+          "#e0f2f8"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error Rust",
+        "canonical": "#a3341f",
+        "dark": "#ff9b85",
+        "cssVar": "--color-error",
+        "tonalRamp": [
+          "#180503",
+          "#480b02",
+          "#781c09",
+          "#a43723",
+          "#cb5b45",
+          "#ea856f",
+          "#ffb3a3",
+          "#ffe6df"
+        ]
+      },
+      "error-bg": {
+        "role": "status",
+        "displayName": "Error Rust Tint",
+        "canonical": "#fbeeea",
+        "dark": "#2d1a16",
+        "cssVar": "--color-error-bg",
+        "tonalRamp": [
+          "#0d0b0a",
+          "#292422",
+          "#49403d",
+          "#695e5b",
+          "#8b7f7c",
+          "#ada29f",
+          "#cfc7c5",
+          "#f1eeed"
+        ]
+      },
+      "error-line": {
+        "role": "status",
+        "displayName": "Error Rust Line",
+        "canonical": "#e3a897",
+        "dark": "#7a3b2d",
+        "cssVar": "--color-error-line",
+        "tonalRamp": [
+          "#120806",
+          "#381d15",
+          "#5f3529",
+          "#855243",
+          "#a97363",
+          "#c99789",
+          "#e5bfb5",
+          "#fbebe6"
+        ]
+      },
+      "warn": {
+        "role": "status",
+        "displayName": "Caution Amber",
+        "canonical": "#5a3b00",
+        "dark": "#ffe2a8",
+        "cssVar": "--color-warn",
+        "tonalRamp": [
+          "#100a03",
+          "#332105",
+          "#573c11",
+          "#7b5b29",
+          "#9e7c4b",
+          "#bea074",
+          "#dcc5a6",
+          "#f6ede0"
+        ]
+      },
+      "warn-bg": {
+        "role": "status",
+        "displayName": "Caution Amber Tint",
+        "canonical": "#fdf3df",
+        "dark": "#2e2310",
+        "cssVar": "--color-warn-bg",
+        "tonalRamp": [
+          "#0d0b08",
+          "#29241b",
+          "#484133",
+          "#69604f",
+          "#8a8170",
+          "#aca494",
+          "#cec8bd",
+          "#f1eee9"
+        ]
+      },
+      "warn-line": {
+        "role": "status",
+        "displayName": "Caution Amber Line",
+        "canonical": "#d9a441",
+        "dark": "#8a6a2c",
+        "cssVar": "--color-warn-line",
+        "tonalRamp": [
+          "#120900",
+          "#391e00",
+          "#603800",
+          "#865600",
+          "#aa7800",
+          "#ca9d4c",
+          "#e5c48d",
+          "#faedd7"
+        ]
+      },
+      "human": {
+        "role": "verdict",
+        "displayName": "Human Green",
+        "canonical": "#1f6b4a",
+        "dark": "#8fd9b5",
+        "cssVar": "--human",
+        "tonalRamp": [
+          "#030e08",
+          "#032d1c",
+          "#0c4f34",
+          "#287150",
+          "#4c9370",
+          "#78b595",
+          "#aad5bd",
+          "#e2f4e9"
+        ]
+      },
+      "human-bg": {
+        "role": "verdict",
+        "displayName": "Human Green Tint",
+        "canonical": "#e6f3ec",
+        "dark": "#13261d",
+        "cssVar": "--human-bg",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#212724",
+          "#3b4440",
+          "#59645e",
+          "#7a867f",
+          "#9da8a2",
+          "#c4cbc7",
+          "#ecefee"
+        ]
+      },
+      "human-line": {
+        "role": "verdict",
+        "displayName": "Human Green Line",
+        "canonical": "#8cc5a8",
+        "dark": "#2f6a4f",
+        "cssVar": "--human-line",
+        "tonalRamp": [
+          "#050e09",
+          "#0d2c1e",
+          "#1e4c38",
+          "#386e55",
+          "#599075",
+          "#82b299",
+          "#b0d3c0",
+          "#e4f2eb"
+        ]
+      },
+      "human-band": {
+        "role": "verdict",
+        "displayName": "Human Green Band",
+        "canonical": "#2f8a62",
+        "dark": "#5cc497",
+        "cssVar": "--human-band",
+        "tonalRamp": [
+          "#020f08",
+          "#002e1a",
+          "#005031",
+          "#11734d",
+          "#3e966d",
+          "#6eb792",
+          "#a4d7bb",
+          "#e0f4e9"
+        ]
+      },
+      "cant": {
+        "role": "verdict",
+        "displayName": "Undecided Indigo",
+        "canonical": "#33408f",
+        "dark": "#b4bdf5",
+        "cssVar": "--cant",
+        "tonalRamp": [
+          "#070a19",
+          "#18204c",
+          "#2f3b7d",
+          "#4959a9",
+          "#687bcf",
+          "#8da0ec",
+          "#b7c7ff",
+          "#e7eeff"
+        ]
+      },
+      "cant-bg": {
+        "role": "verdict",
+        "displayName": "Undecided Indigo Tint",
+        "canonical": "#ebedf9",
+        "dark": "#181d36",
+        "cssVar": "--cant-bg",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#24252a",
+          "#40414a",
+          "#5f606a",
+          "#80828c",
+          "#a3a4ae",
+          "#c7c9d0",
+          "#eeeef1"
+        ]
+      },
+      "cant-line": {
+        "role": "verdict",
+        "displayName": "Undecided Indigo Line",
+        "canonical": "#9ea7dd",
+        "dark": "#3f4a8f",
+        "cssVar": "--cant-line",
+        "tonalRamp": [
+          "#090a13",
+          "#1f223c",
+          "#393e66",
+          "#565d8d",
+          "#767eb1",
+          "#9aa2d0",
+          "#c1c7e9",
+          "#ebeefc"
+        ]
+      },
+      "cant-band": {
+        "role": "verdict",
+        "displayName": "Undecided Indigo Band",
+        "canonical": "#4c5ac2",
+        "dark": "#8a96ea",
+        "cssVar": "--cant-band",
+        "tonalRamp": [
+          "#06091c",
+          "#181d54",
+          "#2d368a",
+          "#4754ba",
+          "#6577e0",
+          "#8a9dfc",
+          "#b4c5ff",
+          "#e5edff"
+        ]
+      },
+      "ai": {
+        "role": "verdict",
+        "displayName": "AI Plum",
+        "canonical": "#6c2f7c",
+        "dark": "#e3b4ef",
+        "cssVar": "--ai",
+        "tonalRamp": [
+          "#110614",
+          "#36143e",
+          "#5b2969",
+          "#814491",
+          "#a466b5",
+          "#c48dd4",
+          "#e1b8ec",
+          "#f9e8fd"
+        ]
+      },
+      "ai-bg": {
+        "role": "verdict",
+        "displayName": "AI Plum Tint",
+        "canonical": "#f4eaf6",
+        "dark": "#2a1830",
+        "cssVar": "--ai-bg",
+        "tonalRamp": [
+          "#0c0a0c",
+          "#282329",
+          "#463f47",
+          "#665e68",
+          "#887f89",
+          "#aaa2ab",
+          "#cdc7ce",
+          "#f0edf0"
+        ]
+      },
+      "ai-line": {
+        "role": "verdict",
+        "displayName": "AI Plum Line",
+        "canonical": "#c9a1d3",
+        "dark": "#6d3f7c",
+        "cssVar": "--ai-line",
+        "tonalRamp": [
+          "#0f0811",
+          "#301c35",
+          "#52355a",
+          "#75527e",
+          "#9872a1",
+          "#b997c2",
+          "#d8bfde",
+          "#f5eaf7"
+        ]
+      },
+      "ai-band": {
+        "role": "verdict",
+        "displayName": "AI Plum Band",
+        "canonical": "#8f449f",
+        "dark": "#c98cda",
+        "cssVar": "--ai-band",
+        "tonalRamp": [
+          "#120615",
+          "#391041",
+          "#60226d",
+          "#863d96",
+          "#aa5fba",
+          "#ca88d9",
+          "#e6b5f0",
+          "#fbe7ff"
+        ]
+      },
+      "none": {
+        "role": "verdict",
+        "displayName": "No Verdict Stone",
+        "canonical": "#4a4a44",
+        "dark": "#cfcdc4",
+        "cssVar": "--none",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252522",
+          "#42423d",
+          "#62625b",
+          "#83837c",
+          "#a5a59f",
+          "#c9c9c5",
+          "#eeeeed"
+        ]
+      },
+      "none-bg": {
+        "role": "verdict",
+        "displayName": "No Verdict Stone Tint",
+        "canonical": "#efeee9",
+        "dark": "#22231f",
+        "cssVar": "--none-bg",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#43423f",
+          "#62615d",
+          "#83827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "none-line": {
+        "role": "verdict",
+        "displayName": "No Verdict Stone Line",
+        "canonical": "#b9b7ad",
+        "dark": "#55554d",
+        "cssVar": "--none-line",
+        "tonalRamp": [
+          "#0b0b09",
+          "#262520",
+          "#44423b",
+          "#636159",
+          "#848379",
+          "#a7a59d",
+          "#cac9c3",
+          "#efeeec"
+        ]
+      },
+      "none-band": {
+        "role": "verdict",
+        "displayName": "No Verdict Stone Band",
+        "canonical": "#77776e",
+        "dark": "#a3a197",
+        "cssVar": "--none-band",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252521",
+          "#42423b",
+          "#626259",
+          "#83837a",
+          "#a6a69d",
+          "#c9cac3",
+          "#efefec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one page heading per view."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The P(AI) value inside the dial only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The verdict name in the score card head, in the verdict colour."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, section headings and the details summary."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text; ledes step up to 1.0625rem in Muted."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Quoted sentences in the sentence signals list."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sentence indexes, effect figures, fact terms, the demo tag and small buttons."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Calibration file paths and preview labels."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "File paths and the revision template."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgb(16 28 38 / 0.07), 0 2px 6px rgb(16 28 38 / 0.05)",
+        "dark": "0 1px 2px rgb(0 0 0 / 0.35), 0 2px 6px rgb(0 0 0 / 0.2)",
+        "purpose": "Every card; the only shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dur-micro",
+        "value": "120ms",
+        "purpose": "Hover and press colour changes on buttons, nav links and input borders."
+      },
+      {
+        "name": "dur-short",
+        "value": "200ms",
+        "purpose": "The details chevron rotation."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition."
+      },
+      {
+        "name": "spin",
+        "value": "0.9s linear infinite",
+        "purpose": "The working spinner; removed under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-max",
+        "value": "30rem",
+        "purpose": "max-width: tighter card padding and nav, shorter textarea"
+      },
+      {
+        "name": "facts",
+        "value": "40rem"
+      },
+      {
+        "name": "preview",
+        "value": "44rem"
+      },
+      {
+        "name": "tagline",
+        "value": "48rem"
+      },
+      {
+        "name": "two-column",
+        "value": "64rem"
+      }
+    ],
+    "focusRing": {
+      "value": "3px solid var(--color-focus)",
+      "offset": "2px (1px on inputs)",
+      "dark": "#6cd8ea"
+    },
+    "layout": {
+      "container": "72rem",
+      "gutter": "clamp(1rem, 4vw, 2rem)",
+      "sideColumn": "22rem"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action per view, such as Check text.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Check text</button>",
+      "css": ":root{--color-paper:#f4f6f8;--color-card:#fcfdfd;--color-paper-2:#edf1f4;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#56636e;--color-rule:#dde3e8;--color-rule-strong:#9aa6b0;--color-track:#e3e8ec;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-ink:#f5fbfc;--color-accent-soft:#e2f2f5;--color-focus:#0a6b80;--color-warn:#5a3b00;--color-warn-bg:#fdf3df;--color-warn-line:#d9a441;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--none:#4a4a44;--none-bg:#efeee9;--none-line:#b9b7ad;--font-body:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--radius-card:16px;--radius-control:10px;--radius-pill:999px;--shadow-card:0 1px 2px rgb(16 28 38 / 0.07),0 2px 6px rgb(16 28 38 / 0.05);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:0 1.125rem;border-radius:var(--radius-control);border:1px solid transparent;font:600 1rem/1.2 var(--font-body);cursor:pointer;transition:background-color 120ms var(--ease-out),border-color 120ms var(--ease-out),color 120ms var(--ease-out);} .ds-btn:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;} .ds-btn-primary{background:var(--color-accent);color:var(--color-accent-ink);} .ds-btn-primary:hover{background:var(--color-accent-strong);} .ds-btn-primary:active{background:var(--color-accent-press);}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Every secondary action, such as Edit the text.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Check another text</button>",
+      "css": ":root{--color-paper:#f4f6f8;--color-card:#fcfdfd;--color-paper-2:#edf1f4;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#56636e;--color-rule:#dde3e8;--color-rule-strong:#9aa6b0;--color-track:#e3e8ec;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-ink:#f5fbfc;--color-accent-soft:#e2f2f5;--color-focus:#0a6b80;--color-warn:#5a3b00;--color-warn-bg:#fdf3df;--color-warn-line:#d9a441;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--none:#4a4a44;--none-bg:#efeee9;--none-line:#b9b7ad;--font-body:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--radius-card:16px;--radius-control:10px;--radius-pill:999px;--shadow-card:0 1px 2px rgb(16 28 38 / 0.07),0 2px 6px rgb(16 28 38 / 0.05);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:0 1.125rem;border-radius:var(--radius-control);border:1px solid transparent;font:600 1rem/1.2 var(--font-body);cursor:pointer;transition:background-color 120ms var(--ease-out),border-color 120ms var(--ease-out),color 120ms var(--ease-out);} .ds-btn:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;} .ds-btn-quiet{background:transparent;color:var(--color-ink);border-color:var(--color-rule-strong);} .ds-btn-quiet:hover{background:var(--color-paper);border-color:var(--color-ink-2);} .ds-btn-quiet:active{background:var(--color-paper-2);}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White panel with hairline border and the one card shadow.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-card-title\">Compared with</h2><p class=\"ds-card-intro\">Student essays, 150 to 249 words.</p></section>",
+      "css": ":root{--color-paper:#f4f6f8;--color-card:#fcfdfd;--color-paper-2:#edf1f4;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#56636e;--color-rule:#dde3e8;--color-rule-strong:#9aa6b0;--color-track:#e3e8ec;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-ink:#f5fbfc;--color-accent-soft:#e2f2f5;--color-focus:#0a6b80;--color-warn:#5a3b00;--color-warn-bg:#fdf3df;--color-warn-line:#d9a441;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--none:#4a4a44;--none-bg:#efeee9;--none-line:#b9b7ad;--font-body:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--radius-card:16px;--radius-control:10px;--radius-pill:999px;--shadow-card:0 1px 2px rgb(16 28 38 / 0.07),0 2px 6px rgb(16 28 38 / 0.05);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-card{background:var(--color-card);color:var(--color-ink);border:1px solid var(--color-rule);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:1.5rem;font:1rem/1.6 var(--font-body);max-width:22rem;} .ds-card-title{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.3;} .ds-card-intro{margin:1rem 0 0;color:var(--color-muted);}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "The textarea where the writer pastes their text.",
+      "html": "<textarea class=\"ds-input\" placeholder=\"Paste your text here\"></textarea>",
+      "css": ":root{--color-paper:#f4f6f8;--color-card:#fcfdfd;--color-paper-2:#edf1f4;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#56636e;--color-rule:#dde3e8;--color-rule-strong:#9aa6b0;--color-track:#e3e8ec;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-ink:#f5fbfc;--color-accent-soft:#e2f2f5;--color-focus:#0a6b80;--color-warn:#5a3b00;--color-warn-bg:#fdf3df;--color-warn-line:#d9a441;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--none:#4a4a44;--none-bg:#efeee9;--none-line:#b9b7ad;--font-body:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--radius-card:16px;--radius-control:10px;--radius-pill:999px;--shadow-card:0 1px 2px rgb(16 28 38 / 0.07),0 2px 6px rgb(16 28 38 / 0.05);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-input{width:100%;min-height:9rem;padding:1rem;font:1rem/1.65 var(--font-body);color:var(--color-ink);background:var(--color-card);border:1px solid var(--color-rule-strong);border-radius:var(--radius-control);resize:vertical;transition:border-color 120ms var(--ease-out);} .ds-input::placeholder{color:var(--color-muted);} .ds-input:hover{border-color:var(--color-ink-2);} .ds-input:focus-visible{outline:3px solid var(--color-focus);outline-offset:1px;border-color:var(--color-accent);}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Four text links in the header; the current page sits on Sunk Paper.",
+      "html": "<nav><ul class=\"ds-nav\"><li><a href=\"#\" aria-current=\"page\">Check a text</a></li><li><a href=\"#\">Revision</a></li><li><a href=\"#\">Settings</a></li><li><a href=\"#\">About</a></li></ul></nav>",
+      "css": ":root{--color-paper:#f4f6f8;--color-card:#fcfdfd;--color-paper-2:#edf1f4;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#56636e;--color-rule:#dde3e8;--color-rule-strong:#9aa6b0;--color-track:#e3e8ec;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-ink:#f5fbfc;--color-accent-soft:#e2f2f5;--color-focus:#0a6b80;--color-warn:#5a3b00;--color-warn-bg:#fdf3df;--color-warn-line:#d9a441;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--none:#4a4a44;--none-bg:#efeee9;--none-line:#b9b7ad;--font-body:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--radius-card:16px;--radius-control:10px;--radius-pill:999px;--shadow-card:0 1px 2px rgb(16 28 38 / 0.07),0 2px 6px rgb(16 28 38 / 0.05);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-nav{list-style:none;display:flex;gap:.25rem;margin:0;padding:.75rem;background:var(--color-card);border-bottom:1px solid var(--color-rule);font-family:var(--font-body);} .ds-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 .75rem;border-radius:var(--radius-control);color:var(--color-muted);text-decoration:none;font-weight:500;transition:background-color 120ms var(--ease-out),color 120ms var(--ease-out);} .ds-nav a:hover{background:var(--color-paper);color:var(--color-ink);} .ds-nav a:active{background:var(--color-paper-2);} .ds-nav a:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;} .ds-nav a[aria-current=page]{background:var(--color-paper-2);color:var(--color-ink);font-weight:600;}"
+    },
+    {
+      "name": "Warning Notice",
+      "kind": "custom",
+      "refersTo": "notice-warning",
+      "description": "Calibration warnings; marks the tool's reliability, never the writer.",
+      "html": "<div class=\"ds-notice\"><p class=\"ds-notice-title\">Calibration warning</p><p>This calibration file does not record the text normalizer its scores were taken with.</p></div>",
+      "css": ":root{--color-paper:#f4f6f8;--color-card:#fcfdfd;--color-paper-2:#edf1f4;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#56636e;--color-rule:#dde3e8;--color-rule-strong:#9aa6b0;--color-track:#e3e8ec;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-ink:#f5fbfc;--color-accent-soft:#e2f2f5;--color-focus:#0a6b80;--color-warn:#5a3b00;--color-warn-bg:#fdf3df;--color-warn-line:#d9a441;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--none:#4a4a44;--none-bg:#efeee9;--none-line:#b9b7ad;--font-body:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--radius-card:16px;--radius-control:10px;--radius-pill:999px;--shadow-card:0 1px 2px rgb(16 28 38 / 0.07),0 2px 6px rgb(16 28 38 / 0.05);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-notice{background:var(--color-warn-bg);color:var(--color-warn);border:1px solid var(--color-warn-line);border-radius:var(--radius-control);padding:.75rem 1rem;font:1rem/1.6 var(--font-body);} .ds-notice p{margin:0;} .ds-notice p+p{margin-top:.25rem;} .ds-notice-title{font-weight:700;}"
+    },
+    {
+      "name": "Outcome List",
+      "kind": "chip",
+      "refersTo": "score-head-cant-tell",
+      "description": "The four possible results, each with a swatch; no verdict is dashed.",
+      "html": "<ul class=\"ds-outcomes\"><li data-v=\"cant\">Can't tell reliably</li><li data-v=\"none\">No verdict (outside calibrated conditions)</li></ul>",
+      "css": ":root{--color-paper:#f4f6f8;--color-card:#fcfdfd;--color-paper-2:#edf1f4;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#56636e;--color-rule:#dde3e8;--color-rule-strong:#9aa6b0;--color-track:#e3e8ec;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-ink:#f5fbfc;--color-accent-soft:#e2f2f5;--color-focus:#0a6b80;--color-warn:#5a3b00;--color-warn-bg:#fdf3df;--color-warn-line:#d9a441;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--none:#4a4a44;--none-bg:#efeee9;--none-line:#b9b7ad;--font-body:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--radius-card:16px;--radius-control:10px;--radius-pill:999px;--shadow-card:0 1px 2px rgb(16 28 38 / 0.07),0 2px 6px rgb(16 28 38 / 0.05);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-outcomes{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font:.875rem/1.6 var(--font-body);color:var(--color-ink);} .ds-outcomes li{display:flex;align-items:baseline;gap:.5rem;} .ds-outcomes li::before{content:\"\";width:.75rem;height:.75rem;border-radius:3px;flex:none;transform:translateY(1px);} .ds-outcomes [data-v=cant]::before{background:var(--cant-bg);border:2px solid var(--cant);} .ds-outcomes [data-v=none]::before{background:var(--none-bg);border:2px dashed var(--none);}"
+    },
+    {
+      "name": "Score Card Head",
+      "kind": "custom",
+      "refersTo": "score-head-cant-tell",
+      "description": "Signature: verdict tint, stroked icon, verdict name and the standing caveat.",
+      "html": "<div class=\"ds-score\"><svg class=\"ds-score-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v16M8 20h8M5 7h14\"/><path d=\"M5 7l-3 6a3 3 0 0 0 6 0z\"/><path d=\"M19 7l-3 6a3 3 0 0 0 6 0z\"/></svg><div><h2 class=\"ds-score-verdict\">Can't tell reliably</h2><p class=\"ds-score-summary\">The evidence does not support a label either way, so Detechum gives none.</p><p class=\"ds-score-caveat\">These are statistical signals, not proof of authorship.</p></div></div>",
+      "css": ":root{--color-paper:#f4f6f8;--color-card:#fcfdfd;--color-paper-2:#edf1f4;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#56636e;--color-rule:#dde3e8;--color-rule-strong:#9aa6b0;--color-track:#e3e8ec;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-ink:#f5fbfc;--color-accent-soft:#e2f2f5;--color-focus:#0a6b80;--color-warn:#5a3b00;--color-warn-bg:#fdf3df;--color-warn-line:#d9a441;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--none:#4a4a44;--none-bg:#efeee9;--none-line:#b9b7ad;--font-body:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--radius-card:16px;--radius-control:10px;--radius-pill:999px;--shadow-card:0 1px 2px rgb(16 28 38 / 0.07),0 2px 6px rgb(16 28 38 / 0.05);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;padding:1.5rem;max-width:22rem;background:var(--cant-bg);border:1px solid var(--color-rule);border-bottom-color:var(--cant-line);border-radius:var(--radius-card) var(--radius-card) 0 0;font:1rem/1.6 var(--font-body);color:var(--color-ink);} .ds-score-icon{width:2.25rem;height:2.25rem;margin-top:.125rem;fill:none;stroke:var(--cant);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;} .ds-score-verdict{margin:0;font-size:1.375rem;font-weight:700;line-height:1.2;color:var(--cant);} .ds-score-summary{margin:.5rem 0 0;} .ds-score-caveat{margin:.75rem 0 0;padding-top:.75rem;border-top:1px solid var(--cant-line);font-size:.875rem;color:var(--color-ink-2);}"
+    },
+    {
+      "name": "P(AI) Dial",
+      "kind": "custom",
+      "refersTo": "score-head-cant-tell",
+      "description": "Signature: track, 90% interval band, threshold tick and point, with the figure centred.",
+      "html": "<div class=\"ds-gauge\"><svg viewBox=\"0 0 200 160\" aria-hidden=\"true\"><path class=\"ds-track\" d=\"M30.72 140 A80 80 0 1 1 169.28 140\"/><path class=\"ds-band\" d=\"M31.4 63.9 A80 80 0 0 1 57.2 32.4\"/><line class=\"ds-tau\" x1=\"100\" y1=\"12\" x2=\"100\" y2=\"32\"/><circle class=\"ds-point\" cx=\"39.5\" cy=\"47.6\" r=\"8\"/></svg><span class=\"ds-value\">0.32</span></div>",
+      "css": ":root{--color-paper:#f4f6f8;--color-card:#fcfdfd;--color-paper-2:#edf1f4;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#56636e;--color-rule:#dde3e8;--color-rule-strong:#9aa6b0;--color-track:#e3e8ec;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-ink:#f5fbfc;--color-accent-soft:#e2f2f5;--color-focus:#0a6b80;--color-warn:#5a3b00;--color-warn-bg:#fdf3df;--color-warn-line:#d9a441;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--none:#4a4a44;--none-bg:#efeee9;--none-line:#b9b7ad;--font-body:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--radius-card:16px;--radius-control:10px;--radius-pill:999px;--shadow-card:0 1px 2px rgb(16 28 38 / 0.07),0 2px 6px rgb(16 28 38 / 0.05);--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-gauge{position:relative;width:15rem;font-family:var(--font-body);} .ds-gauge svg{display:block;width:100%;height:auto;overflow:visible;} .ds-track,.ds-band{fill:none;stroke-width:14;stroke-linecap:round;} .ds-track{stroke:#e3e8ec;} .ds-band{stroke:var(--cant-band);} .ds-tau{stroke:var(--color-ink);stroke-width:3;stroke-linecap:round;} .ds-point{fill:var(--color-card);stroke:var(--color-ink);stroke-width:4;} .ds-value{position:absolute;inset:47% 0 auto;text-align:center;font-size:2.75rem;font-weight:700;line-height:1;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:var(--color-ink);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calibrated Instrument",
+    "overview": "Detechum looks like the category it belongs to, on purpose: a clean, cool, near white checker with the writer's text on the left and a score dial on the right, built to the standard of Apple's system apps, Stripe, Linear and Grammarly. The familiarity is a kindness to a worried writer. Nothing about the frame should make them work to find the answer, so the frame stays quiet: white cards on a cool grey ground, one cyan primary, system sans throughout, figures in tabular numerals.\n\nThe character lives in how the instrument reports. The dial never shows a lone percentage; it always carries the 90% interval as a coloured arc and the threshold as a dark tick, with a legend that names all three. The four verdicts each have their own calm colour, icon and full name, and declining to label (\"Can't tell reliably\", \"No verdict\") is drawn with exactly the same care as a label. There is no alarm red anywhere in the verdict language, because a label is a statistical signal and never a finding of guilt.\n\nThe system is light and dark from one set of role tokens: every colour has a dark counterpart under `prefers-color-scheme: dark`, the accent brightening to the logo's own cyan on the dark ground. It rejects the category's habits of a single big red percentage, gamified meters, hype colour and decorative chrome.",
+    "keyCharacteristics": [
+      "Cool near white ground with white cards, a hairline border and a soft two layer shadow.",
+      "One filled primary action per view, in the logo's cyan deepened for contrast.",
+      "Four verdict palettes (green, indigo, plum, warm grey with a dashed edge), none of them red.",
+      "The P(AI) dial always shows point, interval and threshold together, with a legend.",
+      "System sans for everything, tabular figures for every number.",
+      "Mobile first, one column from 320px, a two column grid with a 22rem side column from 64rem."
+    ],
+    "rules": [
+      {
+        "name": "The No Alarm Red Rule",
+        "body": "No verdict is ever drawn in red or orange. Human, undecided, AI and no verdict use green, indigo, plum and stone; rust is reserved for software errors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Colour Alone Rule",
+        "body": "Every verdict carries its icon and its full name next to its colour, and the no verdict state adds a dashed edge, so the result reads in greyscale and in forced colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Cyan Rule",
+        "body": "Cyan means \"act here\" or \"you are here\": the primary button, links, focus and the finding notice. It never decorates.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number a writer might compare (P(AI), interval ends, threshold, raw score effects, facts) uses tabular numerals so columns and repeated values line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "The card shadow is the only shadow. Buttons, notices, inputs, the header and the dial stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do show P(AI) with its 90% interval band and threshold tick every time the dial carries a value, plus the legend that names them.",
+      "Do give the four verdicts their own family (text, tint, line, band) and always pair the colour with the verdict's icon and full name.",
+      "Do draw \"Can't tell reliably\" and \"No verdict\" with the same card, icon and typography as a label; the no verdict state keeps its 2px dashed edge.",
+      "Do keep one filled Logo Cyan (#0a6b80) button per view and make every other action a quiet button.",
+      "Do use tabular figures for every number a writer compares.",
+      "Do define every new colour as a role token with a light value and a `prefers-color-scheme: dark` value.",
+      "Do keep touch targets at 40px or more (44px for primary controls) and the 3px focus outline on everything interactive."
+    ],
+    "donts": [
+      "Don't use red, orange or any alarm colour for a verdict; Error Rust (#a3341f) is for software errors only.",
+      "Don't show a lone percentage or a dial without its interval and threshold.",
+      "Don't add shadows beyond the single card shadow, or lift buttons, notices or the header.",
+      "Don't fetch web fonts or introduce a display face; the system sans stack is the whole type system.",
+      "Don't let colour carry meaning by itself anywhere, including the demo and warning states.",
+      "Don't add small uppercase labels above headings, decorative gradients or illustration; the frame stays quiet so the result can speak."
+    ]
+  }
+}

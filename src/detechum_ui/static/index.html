@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Detechum checks an English text on your own computer and says what an AI detector would conclude, and why.">
   <title>Detechum</title>
   <link rel="icon" href="mark.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
@@ -23,7 +24,7 @@
           <option value="middle" selected>Middle</option>
           <option value="high">High</option>
         </select>
-        <button type="button" class="button button--quiet" id="demo-example">Load an example text</button>
+        <button type="button" class="button button--quiet button--small" id="demo-example">Load an example text</button>
       </div>
     </div>
   </div>
@@ -31,7 +32,7 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="#/check">
-        <img class="brand__mark" src="mark.png" alt="" width="36" height="36">
+        <img class="brand__mark" src="mark.png" alt="" width="32" height="32">
         <span class="brand__name">Detechum</span>
         <span class="brand__tag">Evidence before certainty</span>
       </a>
@@ -50,53 +51,81 @@
 
     <!-- Check a text -->
     <section id="view-check" class="view" aria-labelledby="check-title">
-      <h1 id="check-title" tabindex="-1">Check a text</h1>
-      <p class="lede">Paste or open an English text. Detechum reports a calibrated probability, shows the evidence
-        behind it, and gives a label only when that evidence supports one.</p>
+      <div class="page-head">
+        <h1 id="check-title" tabindex="-1">Check a text</h1>
+        <p class="lede">Paste or open an English text. Detechum reports a calibrated probability, shows the evidence
+          behind it, and gives a label only when that evidence supports one.</p>
+      </div>
 
-      <form id="check-form" class="stack" novalidate>
-        <div class="field">
-          <div class="field__head">
-            <label for="text" class="label">Text</label>
+      <div class="layout">
+        <form id="check-form" class="card editor" novalidate>
+          <div class="editor__head">
+            <label for="text" class="card__title">Text</label>
             <span class="file-picker">
               <input type="file" id="file" accept=".txt,.md,text/plain" class="visually-hidden">
-              <label for="file" class="button button--quiet">Open a text file</label>
+              <label for="file" class="button button--quiet button--small">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
+                Open a text file</label>
             </span>
           </div>
-          <textarea id="text" name="text" rows="14" spellcheck="false" aria-describedby="count"></textarea>
-          <p id="count" class="hint">0 words. A verdict needs at least 150.</p>
-          <p id="file-status" class="hint" role="status" aria-live="polite"></p>
-        </div>
+          <textarea id="text" name="text" rows="9" spellcheck="false" aria-describedby="count"
+            placeholder="Paste your text here"></textarea>
+          <div class="editor__meta">
+            <p id="count" class="hint">0 words. A verdict needs at least 150.</p>
+            <p id="file-status" class="hint" role="status" aria-live="polite"></p>
+          </div>
 
-        <div class="comparison" role="group" aria-labelledby="comparison-title">
-          <h2 id="comparison-title" class="label">Compared with</h2>
-          <p id="comparison-text">Loading the calibration…</p>
-          <p class="hint">Detechum takes your word for the kind of text and does not check it.
-            <a href="#/settings">Change the calibration</a></p>
-        </div>
+          <div class="toggle">
+            <input type="checkbox" id="explain" checked aria-describedby="explain-hint">
+            <label for="explain">Sentence analysis</label>
+            <p id="explain-hint" class="hint">Removes each sentence in turn and scores the rest again, which takes
+              longer.</p>
+          </div>
 
-        <div class="toggle">
-          <input type="checkbox" id="explain" checked aria-describedby="explain-hint">
-          <label for="explain">Sentence analysis</label>
-          <p id="explain-hint" class="hint">Removes each sentence in turn and scores the rest again, which takes
-            longer.</p>
-        </div>
+          <div class="editor__foot">
+            <div class="actions">
+              <button type="submit" class="button button--primary" id="submit">Check text</button>
+              <button type="button" class="button button--quiet" id="clear">Clear</button>
+            </div>
+            <p class="privacy">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" class="icon icon--small"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+              The text stays on this computer. It is not saved or sent anywhere.</p>
+            <p id="working" class="working" role="status" aria-live="polite"></p>
+            <p id="form-error" class="form-error" role="alert"></p>
+          </div>
+        </form>
 
-        <p class="privacy"><img src="lock.svg" alt="" width="16" height="16"> The text stays on this computer.
-          It is not saved or sent anywhere.</p>
+        <aside class="side" aria-label="About this check">
+          <section class="card score score--idle" aria-labelledby="idle-title">
+            <div class="gauge" aria-hidden="true">
+              <svg viewBox="0 0 200 160" focusable="false" class="gauge__svg">
+                <path class="gauge__track" d="M30.72 140 A80 80 0 1 1 169.28 140"/>
+              </svg>
+              <div class="gauge__center"><span class="gauge__value gauge__value--idle">No result yet</span></div>
+            </div>
+            <h2 id="idle-title" class="card__title">Four possible results</h2>
+            <ul class="outcomes">
+              <li data-verdict="human">Likely human written</li>
+              <li data-verdict="cant-tell">Can't tell reliably</li>
+              <li data-verdict="ai">Likely AI written or AI edited</li>
+              <li data-verdict="none">No verdict (outside calibrated conditions)</li>
+            </ul>
+            <p class="hint">Declining to label is a result, not an error. <a href="#/about">How to read them</a></p>
+          </section>
 
-        <div class="actions">
-          <button type="submit" class="button button--primary" id="submit">Check text</button>
-          <button type="button" class="button button--quiet" id="clear">Clear</button>
-        </div>
-        <p id="working" class="working" role="status" aria-live="polite"></p>
-        <p id="form-error" class="form-error" role="alert"></p>
-      </form>
+          <div class="card comparison" role="group" aria-labelledby="comparison-title">
+            <h2 id="comparison-title" class="card__title">Compared with</h2>
+            <p id="comparison-text">Loading the calibration…</p>
+            <p class="hint">Detechum takes your word for the kind of text and does not check it.
+              <a href="#/settings">Change the calibration</a></p>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <!-- Result -->
     <section id="view-result" class="view" aria-labelledby="result-title" hidden>
-      <div class="result-head">
+      <div class="page-head page-head--row">
         <h1 id="result-title" tabindex="-1">Result</h1>
         <div class="actions">
           <a class="button button--quiet" href="#/check">Edit the text</a>
@@ -108,137 +137,171 @@
 
     <!-- Revision mode: design preview only -->
     <section id="view-revision" class="view" aria-labelledby="revision-title" hidden>
-      <h1 id="revision-title" tabindex="-1">Revision</h1>
-      <div class="notice notice--unavailable" role="note">
-        <p class="notice__title">Not yet available</p>
-        <p>This page shows how revision mode will work. It generates no suggestions, and nothing on it is a
-          result.</p>
+      <div class="page-head">
+        <h1 id="revision-title" tabindex="-1">Revision</h1>
+        <div class="notice notice--unavailable" role="note">
+          <p class="notice__title">Not yet available</p>
+          <p>This page shows how revision mode will work. It generates no suggestions, and nothing on it is a
+            result.</p>
+        </div>
       </div>
 
-      <p class="lede">Revision mode will suggest rewrites one sentence at a time and explain each one. You decide
-        on every change; nothing is applied for you.</p>
+      <div class="layout">
+        <section class="card" aria-labelledby="revision-how">
+          <h2 id="revision-how" class="card__title">How it will work</h2>
+          <p class="lede">Revision mode will suggest rewrites one sentence at a time and explain each one. You
+            decide on every change; nothing is applied for you.</p>
 
-      <ol class="steps">
-        <li><strong>Suggestions, sentence by sentence.</strong> For each sentence that raises the score, up to
-          three rewrites that keep its meaning, facts and citations. A rewrite that fails a meaning or fact check
-          is rejected and listed as rejected, not hidden.</li>
-        <li><strong>You accept or reject each one.</strong> No change is made until you accept it.</li>
-        <li><strong>A diff with reasons.</strong> Every accepted change is shown against your original, with the
-          reason it was suggested.</li>
-        <li><strong>A report you can check.</strong> Scores before and after, from detectors that were not used to
-          choose the rewrites, with their versions and the date.</li>
-      </ol>
+          <ol class="steps">
+            <li><strong>Suggestions, sentence by sentence.</strong> For each sentence that raises the score, up to
+              three rewrites that keep its meaning, facts and citations. A rewrite that fails a meaning or fact
+              check is rejected and listed as rejected, not hidden.</li>
+            <li><strong>You accept or reject each one.</strong> No change is made until you accept it.</li>
+            <li><strong>A diff with reasons.</strong> Every accepted change is shown against your original, with
+              the reason it was suggested.</li>
+            <li><strong>A report you can check.</strong> Scores before and after, from detectors that were not used
+              to choose the rewrites, with their versions and the date.</li>
+          </ol>
 
-      <figure class="preview" aria-labelledby="preview-caption">
-        <figcaption id="preview-caption">Layout preview with no content. One card per sentence, a choice for each
-          suggestion, and the diff below.</figcaption>
-        <div class="preview__frame" aria-hidden="true">
-          <div class="preview__card">
-            <div class="preview__label">Sentence</div>
-            <div class="skeleton skeleton--line"></div>
-            <div class="skeleton skeleton--line skeleton--short"></div>
-            <div class="preview__label">Suggestion</div>
-            <div class="skeleton skeleton--line"></div>
-            <div class="preview__label">Why it was suggested</div>
-            <div class="skeleton skeleton--line skeleton--short"></div>
-            <div class="preview__choices"><span class="fake-button">Accept</span><span class="fake-button">Reject</span></div>
+          <figure class="preview" aria-labelledby="preview-caption">
+            <figcaption id="preview-caption">Layout preview with no content. One card per sentence, a choice for
+              each suggestion, and the diff below.</figcaption>
+            <div class="preview__frame" aria-hidden="true">
+              <div class="preview__pane">
+                <div class="preview__label">Sentence</div>
+                <div class="skeleton skeleton--line"></div>
+                <div class="skeleton skeleton--line skeleton--short"></div>
+                <div class="preview__label">Suggestion</div>
+                <div class="skeleton skeleton--line"></div>
+                <div class="preview__label">Why it was suggested</div>
+                <div class="skeleton skeleton--line skeleton--short"></div>
+                <div class="preview__choices"><span class="fake-button">Accept</span><span class="fake-button">Reject</span></div>
+              </div>
+              <div class="preview__pane">
+                <div class="preview__label">Changes</div>
+                <div class="diff-line diff-line--del"><span class="skeleton skeleton--inline"></span></div>
+                <div class="diff-line diff-line--ins"><span class="skeleton skeleton--inline"></span></div>
+              </div>
+            </div>
+          </figure>
+
+          <div class="actions">
+            <button type="button" class="button button--primary" disabled aria-describedby="revision-disabled">Start
+              revision</button>
+            <span id="revision-disabled" class="hint">Not yet available.</span>
           </div>
-          <div class="preview__card">
-            <div class="preview__label">Changes</div>
-            <div class="diff-line diff-line--del"><span class="skeleton skeleton--inline"></span></div>
-            <div class="diff-line diff-line--ins"><span class="skeleton skeleton--inline"></span></div>
-          </div>
-        </div>
-      </figure>
+        </section>
 
-      <h2>How results will be reported</h2>
-      <p>Only in this fixed form:</p>
-      <blockquote class="template">Scored {a}→{b} on {detector}@{version} on {date}. Detectors change; this is not a
-        guarantee.</blockquote>
-
-      <h2>What revision mode will never do</h2>
-      <ul class="plain-list">
-        <li>Apply a change without your choice.</li>
-        <li>Add typos, grammar errors, invisible characters, lookalike letters or random synonyms. Every rewrite
-          goes back through the same input checks as a text you paste.</li>
-        <li>Report scores from a detector it used to choose the rewrites.</li>
-        <li>Promise how any detector will score your text.</li>
-      </ul>
-
-      <div class="actions">
-        <button type="button" class="button button--primary" disabled aria-describedby="revision-disabled">Start
-          revision</button>
-        <span id="revision-disabled" class="hint">Not yet available.</span>
+        <aside class="side">
+          <section class="card" aria-labelledby="revision-report">
+            <h2 id="revision-report" class="card__title">How results will be reported</h2>
+            <p>Only in this fixed form:</p>
+            <blockquote class="template">Scored {a}→{b} on {detector}@{version} on {date}. Detectors change; this is
+              not a guarantee.</blockquote>
+          </section>
+          <section class="card" aria-labelledby="revision-never">
+            <h2 id="revision-never" class="card__title">What revision mode will never do</h2>
+            <ul class="plain-list">
+              <li>Apply a change without your choice.</li>
+              <li>Add typos, grammar errors, invisible characters, lookalike letters or random synonyms. Every rewrite
+                goes back through the same input checks as a text you paste.</li>
+              <li>Report scores from a detector it used to choose the rewrites.</li>
+              <li>Promise how any detector will score your text.</li>
+            </ul>
+          </section>
+        </aside>
       </div>
     </section>
 
     <!-- Settings -->
     <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
-      <h1 id="settings-title" tabindex="-1">Settings</h1>
-      <form id="settings-form" class="stack" novalidate>
-        <div class="field">
-          <label for="calibration" class="label">Calibration file</label>
-          <select id="calibration" aria-describedby="calibration-about"></select>
-          <div id="calibration-about" class="calibration-about"></div>
-        </div>
-        <div class="field">
-          <label for="kind" class="label">Compare with</label>
-          <select id="kind" aria-describedby="kind-hint"></select>
-          <p id="kind-hint" class="hint">A kind limits the comparison to calibration texts of that kind. Detechum does
-            not check that your text is of that kind.</p>
-        </div>
-        <div class="actions">
-          <button type="submit" class="button button--primary">Use these settings</button>
-          <button type="button" class="button button--quiet" id="settings-reset">Back to the default</button>
-        </div>
-        <p id="settings-saved" class="hint" role="status" aria-live="polite"></p>
-      </form>
+      <div class="page-head">
+        <h1 id="settings-title" tabindex="-1">Settings</h1>
+      </div>
+      <div class="layout">
+        <form id="settings-form" class="card stack" novalidate>
+          <div class="field">
+            <label for="calibration" class="card__title">Calibration file</label>
+            <select id="calibration" aria-describedby="calibration-about"></select>
+            <div id="calibration-about" class="calibration-about"></div>
+          </div>
+          <div class="field">
+            <label for="kind" class="card__title">Compare with</label>
+            <select id="kind" aria-describedby="kind-hint"></select>
+            <p id="kind-hint" class="hint">A kind limits the comparison to calibration texts of that kind. Detechum
+              does not check that your text is of that kind.</p>
+          </div>
+          <div class="actions">
+            <button type="submit" class="button button--primary">Use these settings</button>
+            <button type="button" class="button button--quiet" id="settings-reset">Back to the default</button>
+          </div>
+          <p id="settings-saved" class="hint" role="status" aria-live="polite"></p>
+        </form>
 
-      <h2>Detector</h2>
-      <p class="hint">Set when the interface is started (<code>detechum-ui --models … --device …</code>).</p>
-      <dl id="detector" class="facts"></dl>
+        <aside class="side">
+          <section class="card" aria-labelledby="detector-title">
+            <h2 id="detector-title" class="card__title">Detector</h2>
+            <p class="hint">Set when the interface is started (<code>detechum-ui --models … --device …</code>).</p>
+            <dl id="detector" class="facts facts--stacked"></dl>
+          </section>
+        </aside>
+      </div>
     </section>
 
     <!-- About -->
     <section id="view-about" class="view" aria-labelledby="about-title" hidden>
-      <h1 id="about-title" tabindex="-1">About Detechum</h1>
-      <p class="lede">Open source AI text detection whose first rule is not to falsely accuse a writer. It runs on
-        this computer and is research software at version 0.0.1.</p>
+      <div class="page-head">
+        <h1 id="about-title" tabindex="-1">About Detechum</h1>
+        <p class="lede">Open source AI text detection whose first rule is not to falsely accuse a writer. It runs
+          on this computer and is research software at version 0.0.1.</p>
+      </div>
 
-      <h2>Reading a verdict</h2>
-      <dl class="verdict-guide">
-        <div class="verdict-guide__item" data-verdict="human"><dt>Likely human written</dt>
-          <dd>The whole 90% interval is below the threshold, and AI is ruled out by the calibration texts of the same
-            length.</dd></div>
-        <div class="verdict-guide__item" data-verdict="cant-tell"><dt>Can't tell reliably</dt>
-          <dd>The interval contains the threshold, or the calibration texts of that length do not single out one
-            class. Detechum declines to label rather than guess.</dd></div>
-        <div class="verdict-guide__item" data-verdict="ai"><dt>Likely AI written or AI edited</dt>
-          <dd>The whole interval is at or above the threshold, and a human writer is ruled out at the 1% error
-            target. A person may have written the text and an AI edited it.</dd></div>
-        <div class="verdict-guide__item" data-verdict="none"><dt>No verdict (outside calibrated conditions)</dt>
-          <dd>The text has under 150 words, or its length has too few calibration texts to rule out either
-            class.</dd></div>
-      </dl>
+      <div class="layout">
+        <section class="card" aria-labelledby="about-verdicts">
+          <h2 id="about-verdicts" class="card__title">Reading a verdict</h2>
+          <dl class="verdict-guide">
+            <div class="verdict-guide__item" data-verdict="human"><dt>Likely human written</dt>
+              <dd>The whole 90% interval is below the threshold, and AI is ruled out by the calibration texts of the
+                same length.</dd></div>
+            <div class="verdict-guide__item" data-verdict="cant-tell"><dt>Can't tell reliably</dt>
+              <dd>The interval contains the threshold, or the calibration texts of that length do not single out one
+                class. Detechum declines to label rather than guess.</dd></div>
+            <div class="verdict-guide__item" data-verdict="ai"><dt>Likely AI written or AI edited</dt>
+              <dd>The whole interval is at or above the threshold, and a human writer is ruled out at the 1% error
+                target. A person may have written the text and an AI edited it.</dd></div>
+            <div class="verdict-guide__item" data-verdict="none"><dt>No verdict (outside calibrated conditions)</dt>
+              <dd>The text has under 150 words, or its length has too few calibration texts to rule out either
+                class.</dd></div>
+          </dl>
+        </section>
 
-      <h2>Limits</h2>
-      <ul class="plain-list">
-        <li><strong>Not proof.</strong> A verdict is one statistical signal. Before acting on it, look at the writing
-          itself and talk with the writer.</li>
-        <li><strong>Second language writers.</strong> English learners can trigger the same signals. Detechum
-          measures them as their own group, and its error target for ruling out a human writer is 1%.</li>
-        <li><strong>English only.</strong> Detechum does not detect the language or the kind of text.</li>
-        <li><strong>Length.</strong> Texts under 150 words get no verdict. Only the first 512 tokens of a long text
-          are scored, and the result says so.</li>
-        <li><strong>Keep the paragraphs.</strong> Joining every line of a text into one paragraph can raise its
-          score.</li>
-        <li><strong>Untested.</strong> Commercial humanizers and light human edits have not been measured.</li>
-      </ul>
+        <aside class="side">
+          <section class="card" aria-labelledby="about-limits">
+            <h2 id="about-limits" class="card__title">Limits</h2>
+            <ul class="plain-list">
+              <li><strong>Not proof.</strong> A verdict is one statistical signal. Before acting on it, look at the
+                writing itself and talk with the writer.</li>
+              <li><strong>Second language writers.</strong> English learners can trigger the same signals. Detechum
+                measures them as their own group, and its error target for ruling out a human writer is 1%.</li>
+              <li><strong>English only.</strong> Detechum does not detect the language or the kind of text.</li>
+              <li><strong>Length.</strong> Texts under 150 words get no verdict. Only the first 512 tokens of a long
+                text are scored, and the result says so.</li>
+              <li><strong>Keep the paragraphs.</strong> Joining every line of a text into one paragraph can raise its
+                score.</li>
+              <li><strong>Untested.</strong> Commercial humanizers and light human edits have not been measured.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">Detechum 0.0.1 · research software · runs on this computer only</div>
+    <div class="wrap site-footer__inner">
+      <span>Detechum 0.0.1</span>
+      <span>Research software</span>
+      <span>Runs on this computer only</span>
+    </div>
   </footer>
 </body>
 </html>

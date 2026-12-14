@@ -33,7 +33,7 @@ function svg(paths, extra = {}) {
   const el = document.createElementNS(NS, "svg");
   for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
     "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true",
-    focusable: "false", ...extra })) el.setAttribute(k, v);
+    focusable: "false", ...extra })) if (v != null) el.setAttribute(k, v);
   for (const [tag, attrs] of paths) {
     const p = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs)) p.setAttribute(k, v);
@@ -124,7 +124,7 @@ function renderSettings() {
   $("#detector").replaceChildren(...[
     ["Mode", st.demo ? "Demo: stand in scores, no model" : "Detector model"],
     ["Models folder", st.models], ["Device", st.device || "Chosen automatically"],
-    ["Model state", st.scorer_state], ["Model", st.demo ? "None in demo mode" : model],
+    ["Model state", st.demo ? "Not used in demo mode" : st.scorer_state], ["Model", st.demo ? "None in demo mode" : model],
   ].flatMap(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]));
 }
 
@@ -219,57 +219,86 @@ async function openFile(event) {
 
 // ---------- result ----------
 
-function verdictSection(result, meta) {
-  const info = VERDICTS[result.verdict] || FALLBACK_VERDICT;
-  return h("section", { class: `verdict verdict--${info.key}`, "aria-labelledby": "verdict-name" },
-    svg(ICONS[info.key], { class: "verdict__icon" }),
-    h("p", { class: "verdict__eyebrow", text: "Verdict" }),
-    h("h2", { id: "verdict-name", text: result.verdict }),
-    info.summary ? h("p", { class: "verdict__summary", text: info.summary }) : null,
-    h("p", { class: "verdict__caveat", text: state.status.copy.caveat }));
+// The dial: a 240 degree arc from 0 at the lower left to 1 at the lower right. P(AI) is the dot, its
+// interval the coloured arc and the threshold the tick across the track.
+const GAUGE = { cx: 100, cy: 100, r: 80, start: 150, sweep: 240 };
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+
+function gaugeXY(t, r = GAUGE.r) {
+  const a = ((GAUGE.start + GAUGE.sweep * clamp01(t)) * Math.PI) / 180;
+  return [GAUGE.cx + r * Math.cos(a), GAUGE.cy + r * Math.sin(a)];
 }
 
-function scale(low, p, high, tau) {
-  const tauLabel = tau == null ? null : h("span", { class: "scale__tau-label", style: null, text: `threshold ${fmt(tau)}` });
-  const parts = [
-    h("div", { class: "scale__track" }),
-    h("div", { class: "scale__band" }),
-    h("div", { class: "scale__point" }),
-    tau == null ? null : h("div", { class: "scale__tau" }, tauLabel),
-    h("div", { class: "scale__ticks" }, h("span", { text: "0" }), h("span", { text: "0.5" }), h("span", { text: "1" })),
-  ];
-  const el = h("div", { class: "scale", "aria-hidden": "true" }, parts);
-  // Positions are set through the CSSOM, which the content security policy allows; style attributes are not.
-  el.querySelector(".scale__band").style.cssText = `left:${pct(low)};width:${pct(high - low)}`;
-  el.querySelector(".scale__point").style.left = pct(p);
-  if (tau != null) el.querySelector(".scale__tau").style.left = pct(tau);
-  return el;
+function arcPath(t0, t1) {
+  const [x0, y0] = gaugeXY(t0);
+  const [x1, y1] = gaugeXY(Math.max(t1, t0 + 0.002));
+  const large = (t1 - t0) * GAUGE.sweep > 180 ? 1 : 0;
+  return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${GAUGE.r} ${GAUGE.r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
 }
 
-function paiSection(result) {
-  const level = Math.round(state.status.interval_level * 100);
-  const card = h("section", { class: "card", "aria-labelledby": "pai-title" },
-    h("h2", { id: "pai-title", text: "P(AI generated)" }));
-  if (result.p_ai == null) {
-    card.append(h("p", { class: "pai__value", text: "Not available" }),
-      h("p", { class: "hint", text: "Without a calibration the raw score cannot be turned into a probability." }));
-    return card;
+function gauge(result) {
+  const marks = [["path", { class: "gauge__track", d: arcPath(0, 1) }],
+    ["text", { class: "gauge__end", x: 12, y: 152, "text-anchor": "middle" }],
+    ["text", { class: "gauge__end", x: 188, y: 152, "text-anchor": "middle" }]];
+  if (result.p_ai != null) {
+    const [low, high] = result.interval;
+    // A degenerate interval (for example 1.00 to 1.00) still gets a short visible arc around the marker.
+    const mid = (low + high) / 2;
+    const half = Math.max((high - low) / 2, 0.02);
+    const b0 = clamp01(mid - half), b1 = clamp01(mid + half);
+    marks.push(["path", { class: "gauge__band", d: arcPath(Math.min(b0, 1 - 2 * half), Math.max(b1, 2 * half)) }]);
+    if (result.tau != null) {
+      const [x0, y0] = gaugeXY(result.tau, GAUGE.r - 15);
+      const [x1, y1] = gaugeXY(result.tau, GAUGE.r + 15);
+      marks.push(["line", { class: "gauge__tau", x1: x0.toFixed(2), y1: y0.toFixed(2), x2: x1.toFixed(2), y2: y1.toFixed(2) }]);
+      const [lx, ly] = gaugeXY(result.tau, GAUGE.r + 26);
+      const anchor = Math.abs(lx - GAUGE.cx) < 12 ? "middle" : lx < GAUGE.cx ? "end" : "start";
+      marks.push(["text", { class: "gauge__tau-label", x: lx.toFixed(2), y: (ly + 4).toFixed(2), "text-anchor": anchor }]);
+    }
+    const [px, py] = gaugeXY(result.p_ai);
+    marks.push(["circle", { class: "gauge__point", cx: px.toFixed(2), cy: py.toFixed(2), r: 8 }]);
   }
-  const [low, high] = result.interval;
-  const tau = result.tau;
-  card.append(
-    h("p", { class: "pai__value", text: fmt(result.p_ai) }),
-    h("p", { class: "pai__interval", text: `${level}% interval ${fmt(low)} to ${fmt(high)}` }),
-    scale(low, result.p_ai, high, tau),
-    h("p", { class: "visually-hidden", text: `P(AI) ${fmt(result.p_ai)}. The ${level}% interval runs from ` +
-      `${fmt(low)} to ${fmt(high)}.` + (tau != null ? ` The threshold is ${fmt(tau)}.` : "") }),
-    h("ul", { class: "legend", "aria-hidden": "true" },
-      h("li", {}, h("span", { class: "legend__swatch legend__swatch--point" }), "P(AI)"),
-      h("li", {}, h("span", { class: "legend__swatch legend__swatch--band" }), `${level}% interval`),
-      tau != null ? h("li", {}, h("span", { class: "legend__swatch legend__swatch--tau" }), "threshold") : null),
-    h("p", { class: "hint", text: "A calibrated probability for the whole document: the share of AI texts among " +
-      "calibration texts that scored like this one. A label needs the whole interval on one side of the threshold." }));
-  return card;
+  const el = svg(marks, { viewBox: "0 0 200 160", class: "gauge__svg", fill: null, stroke: null });
+  const ends = el.querySelectorAll(".gauge__end");
+  ends[0].textContent = "0";
+  ends[1].textContent = "1";
+  const tauLabel = el.querySelector(".gauge__tau-label");
+  if (tauLabel) tauLabel.textContent = fmt(result.tau);
+  return h("div", { class: "gauge", "aria-hidden": "true" }, el,
+    h("div", { class: "gauge__center" }, result.p_ai == null
+      ? h("span", { class: "gauge__value gauge__value--idle", text: "Not available" })
+      : h("span", { class: "gauge__value", text: fmt(result.p_ai) })));
+}
+
+function scoreCard(result) {
+  const info = VERDICTS[result.verdict] || FALLBACK_VERDICT;
+  const level = Math.round(state.status.interval_level * 100);
+  const pai = h("div", { class: "pai", role: "group", "aria-labelledby": "pai-title" },
+    h("h3", { id: "pai-title", class: "card__title", text: "P(AI generated)" }), gauge(result));
+  if (result.p_ai == null) {
+    pai.append(h("p", { class: "hint", text: "Without a calibration the raw score cannot be turned into a probability." }));
+  } else {
+    const [low, high] = result.interval;
+    const tau = result.tau;
+    pai.append(
+      h("p", { class: "pai__interval", text: `${level}% interval ${fmt(low)} to ${fmt(high)}` }),
+      h("p", { class: "visually-hidden", text: `P(AI) ${fmt(result.p_ai)}. The ${level}% interval runs from ` +
+        `${fmt(low)} to ${fmt(high)}.` + (tau != null ? ` The threshold is ${fmt(tau)}.` : "") }),
+      h("ul", { class: "legend", "aria-hidden": "true" },
+        h("li", {}, h("span", { class: "legend__swatch legend__swatch--point" }), `P(AI) ${fmt(result.p_ai)}`),
+        h("li", {}, h("span", { class: "legend__swatch legend__swatch--band" }), `${level}% interval`),
+        tau != null ? h("li", {}, h("span", { class: "legend__swatch legend__swatch--tau" }), `threshold ${fmt(tau)}`) : null),
+      h("p", { class: "hint", text: "A calibrated probability for the whole document: the share of AI texts among " +
+        "calibration texts that scored like this one. A label needs the whole interval on one side of the threshold." }));
+  }
+  return h("section", { class: `card score score--${info.key}`, "aria-labelledby": "verdict-name" },
+    h("div", { class: "score__head" },
+      svg(ICONS[info.key], { class: "score__icon" }),
+      h("div", {},
+        h("h2", { id: "verdict-name", class: "score__verdict", text: result.verdict }),
+        info.summary ? h("p", { class: "score__summary", text: info.summary }) : null,
+        h("p", { class: "score__caveat", text: state.status.copy.caveat }))),
+    pai);
 }
 
 function sentencesSection(sentences) {
@@ -386,12 +415,13 @@ function renderResult() {
   const { result, meta } = state.payload;
   $("#result").replaceChildren(
     meta.demo ? h("p", { class: "demo-tag", text: "Demo result from a stand in score. It says nothing about this text." }) : null,
-    verdictSection(result, meta),
-    paiSection(result),
-    sentencesSection(result.sentences),
-    whySection(result, meta),
-    findingsSection(result),
-    detailsSection(result, meta));
+    h("div", { class: "layout layout--result" },
+      h("div", { class: "side side--sticky" }, scoreCard(result)),
+      h("div", { class: "main-col" },
+        whySection(result, meta),
+        sentencesSection(result.sentences),
+        findingsSection(result),
+        detailsSection(result, meta))));
 }
 
 // ---------- routing ----------
