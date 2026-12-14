@@ -14,7 +14,7 @@ from detechum.calibration import INTERVAL_LEVEL, Calibrator
 from detechum.conformal import ConformalLayer, ConformalResult, min_calibration_texts
 from detechum.explain import MIN_CONTRIBUTION, sentence_contributions, split_sentences
 from detechum.models import GPTTRACE, ModelVerificationError, verify_model
-from detechum.normalize import normalize
+from detechum.normalize import NORMALIZER_VERSION, normalize
 from detechum.verdict import MIN_WORDS_FOR_VERDICT, Verdict, decide_verdict
 
 CAVEAT = ("These are statistical signals, not proof of authorship. Human writers, especially those writing "
@@ -86,7 +86,8 @@ def select_kind(calibration: dict, kind: str | None) -> dict:
         offered = ", ".join(sorted(kinds)) or "none"
         raise ValueError(f"calibration {calibration['name']!r} has no calibration for texts of the kind {kind!r}. "
                          f"Kinds it has: {offered}.")
-    return kinds[kind] | {"scorer": calibration["scorer"], "kind": kind}
+    return kinds[kind] | {"scorer": calibration["scorer"], "kind": kind} | (
+        {"normalizer": calibration["normalizer"]} if "normalizer" in calibration else {})
 
 
 def analyse(text: str, scorer, calibration: dict | None, explain: bool = True, model: dict | None = None) -> dict:
@@ -108,6 +109,9 @@ def analyse(text: str, scorer, calibration: dict | None, explain: bool = True, m
     if calibration is not None and calibration["scorer"] != scorer.name:
         raise ValueError(f"calibration {calibration['name']!r} was fitted for {calibration['scorer']!r}, "
                          f"not for {scorer.name!r}")
+    if calibration is not None and calibration.get("normalizer", NORMALIZER_VERSION) != NORMALIZER_VERSION:
+        raise ValueError(f"calibration {calibration['name']!r} was fitted on scores of the normalizer "
+                         f"{calibration['normalizer']!r}, not of the current {NORMALIZER_VERSION!r}")
 
     result = {
         "n_words": n_words, "scorer": scorer.name, "model": model, "raw_score": float(scorer.score([cleaned])[0]),
@@ -132,8 +136,13 @@ def analyse(text: str, scorer, calibration: dict | None, explain: bool = True, m
     tau = calibration["tau"]
     result.update(
         calibration={"name": calibration["name"], "description": calibration["description"],
-                     "kind": calibration.get("kind"), "n_human": calibrator.n_human, "n_ai": calibrator.n_ai},
+                     "kind": calibration.get("kind"), "n_human": calibrator.n_human, "n_ai": calibrator.n_ai,
+                     "normalizer": calibration.get("normalizer")},
         p_ai=doc.p_ai, interval=[doc.p_low, doc.p_high], tau=tau)
+    if "normalizer" not in calibration:
+        reasons.append("This calibration file does not record the text normalizer its scores were taken with, so "
+                       "they may predate the current one. P(AI), its interval and the counts of calibration texts "
+                       "below may then not match this score.")
     if calibration.get("kind"):
         reasons.append(f"The text was compared only with calibration texts of the kind {calibration['kind']}, as "
                        "requested. The tool does not check that the text is of that kind.")
