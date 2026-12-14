@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Detechum</title>
+  <link rel="icon" href="mark.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div id="demo-banner" class="demo-banner" role="note" aria-labelledby="demo-title" hidden>
+    <div class="wrap demo-banner__inner">
+      <p><strong id="demo-title">Demo mode.</strong> Results come from a stand in score chosen below, not from the
+        detector model. They say nothing about the text.</p>
+      <div class="demo-banner__controls">
+        <label for="demo-score">Stand in raw score</label>
+        <select id="demo-score">
+          <option value="low">Low</option>
+          <option value="middle" selected>Middle</option>
+          <option value="high">High</option>
+        </select>
+        <button type="button" class="button button--quiet" id="demo-example">Load an example text</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#/check">
+        <img class="brand__mark" src="mark.png" alt="" width="36" height="36">
+        <span class="brand__name">Detechum</span>
+        <span class="brand__tag">Evidence before certainty</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#/check" data-route="check">Check a text</a></li>
+          <li><a href="#/revision" data-route="revision">Revision</a></li>
+          <li><a href="#/settings" data-route="settings">Settings</a></li>
+          <li><a href="#/about" data-route="about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+
+    <!-- Check a text -->
+    <section id="view-check" class="view" aria-labelledby="check-title">
+      <h1 id="check-title" tabindex="-1">Check a text</h1>
+      <p class="lede">Paste or open an English text. Detechum reports a calibrated probability, shows the evidence
+        behind it, and gives a label only when that evidence supports one.</p>
+
+      <form id="check-form" class="stack" novalidate>
+        <div class="field">
+          <div class="field__head">
+            <label for="text" class="label">Text</label>
+            <span class="file-picker">
+              <input type="file" id="file" accept=".txt,.md,text/plain" class="visually-hidden">
+              <label for="file" class="button button--quiet">Open a text file</label>
+            </span>
+          </div>
+          <textarea id="text" name="text" rows="14" spellcheck="false" aria-describedby="count"></textarea>
+          <p id="count" class="hint">0 words. A verdict needs at least 150.</p>
+          <p id="file-status" class="hint" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="comparison" role="group" aria-labelledby="comparison-title">
+          <h2 id="comparison-title" class="label">Compared with</h2>
+          <p id="comparison-text">Loading the calibration…</p>
+          <p class="hint">Detechum takes your word for the kind of text and does not check it.
+            <a href="#/settings">Change the calibration</a></p>
+        </div>
+
+        <div class="toggle">
+          <input type="checkbox" id="explain" checked aria-describedby="explain-hint">
+          <label for="explain">Sentence analysis</label>
+          <p id="explain-hint" class="hint">Removes each sentence in turn and scores the rest again, which takes
+            longer.</p>
+        </div>
+
+        <p class="privacy"><img src="lock.svg" alt="" width="16" height="16"> The text stays on this computer.
+          It is not saved or sent anywhere.</p>
+
+        <div class="actions">
+          <button type="submit" class="button button--primary" id="submit">Check text</button>
+          <button type="button" class="button button--quiet" id="clear">Clear</button>
+        </div>
+        <p id="working" class="working" role="status" aria-live="polite"></p>
+        <p id="form-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Result -->
+    <section id="view-result" class="view" aria-labelledby="result-title" hidden>
+      <div class="result-head">
+        <h1 id="result-title" tabindex="-1">Result</h1>
+        <div class="actions">
+          <a class="button button--quiet" href="#/check">Edit the text</a>
+          <button type="button" class="button button--quiet" id="new-text">Check another text</button>
+        </div>
+      </div>
+      <div id="result"></div>
+    </section>
+
+    <!-- Revision mode: design preview only -->
+    <section id="view-revision" class="view" aria-labelledby="revision-title" hidden>
+      <h1 id="revision-title" tabindex="-1">Revision</h1>
+      <div class="notice notice--unavailable" role="note">
+        <p class="notice__title">Not yet available</p>
+        <p>This page shows how revision mode will work. It generates no suggestions, and nothing on it is a
+          result.</p>
+      </div>
+
+      <p class="lede">Revision mode will suggest rewrites one sentence at a time and explain each one. You decide
+        on every change; nothing is applied for you.</p>
+
+      <ol class="steps">
+        <li><strong>Suggestions, sentence by sentence.</strong> For each sentence that raises the score, up to
+          three rewrites that keep its meaning, facts and citations. A rewrite that fails a meaning or fact check
+          is rejected and listed as rejected, not hidden.</li>
+        <li><strong>You accept or reject each one.</strong> No change is made until you accept it.</li>
+        <li><strong>A diff with reasons.</strong> Every accepted change is shown against your original, with the
+          reason it was suggested.</li>
+        <li><strong>A report you can check.</strong> Scores before and after, from detectors that were not used to
+          choose the rewrites, with their versions and the date.</li>
+      </ol>
+
+      <figure class="preview" aria-labelledby="preview-caption">
+        <figcaption id="preview-caption">Layout preview with no content. One card per sentence, a choice for each
+          suggestion, and the diff below.</figcaption>
+        <div class="preview__frame" aria-hidden="true">
+          <div class="preview__card">
+            <div class="preview__label">Sentence</div>
+            <div class="skeleton skeleton--line"></div>
+            <div class="skeleton skeleton--line skeleton--short"></div>
+            <div class="preview__label">Suggestion</div>
+            <div class="skeleton skeleton--line"></div>
+            <div class="preview__label">Why it was suggested</div>
+            <div class="skeleton skeleton--line skeleton--short"></div>
+            <div class="preview__choices"><span class="fake-button">Accept</span><span class="fake-button">Reject</span></div>
+          </div>
+          <div class="preview__card">
+            <div class="preview__label">Changes</div>
+            <div class="diff-line diff-line--del"><span class="skeleton skeleton--inline"></span></div>
+            <div class="diff-line diff-line--ins"><span class="skeleton skeleton--inline"></span></div>
+          </div>
+        </div>
+      </figure>
+
+      <h2>How results will be reported</h2>
+      <p>Only in this fixed form:</p>
+      <blockquote class="template">Scored {a}→{b} on {detector}@{version} on {date}. Detectors change; this is not a
+        guarantee.</blockquote>
+
+      <h2>What revision mode will never do</h2>
+      <ul class="plain-list">
+        <li>Apply a change without your choice.</li>
+        <li>Add typos, grammar errors, invisible characters, lookalike letters or random synonyms. Every rewrite
+          goes back through the same input checks as a text you paste.</li>
+        <li>Report scores from a detector it used to choose the rewrites.</li>
+        <li>Promise how any detector will score your text.</li>
+      </ul>
+
+      <div class="actions">
+        <button type="button" class="button button--primary" disabled aria-describedby="revision-disabled">Start
+          revision</button>
+        <span id="revision-disabled" class="hint">Not yet available.</span>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+      <h1 id="settings-title" tabindex="-1">Settings</h1>
+      <form id="settings-form" class="stack" novalidate>
+        <div class="field">
+          <label for="calibration" class="label">Calibration file</label>
+          <select id="calibration" aria-describedby="calibration-about"></select>
+          <div id="calibration-about" class="calibration-about"></div>
+        </div>
+        <div class="field">
+          <label for="kind" class="label">Compare with</label>
+          <select id="kind" aria-describedby="kind-hint"></select>
+          <p id="kind-hint" class="hint">A kind limits the comparison to calibration texts of that kind. Detechum does
+            not check that your text is of that kind.</p>
+        </div>
+        <div class="actions">
+          <button type="submit" class="button button--primary">Use these settings</button>
+          <button type="button" class="button button--quiet" id="settings-reset">Back to the default</button>
+        </div>
+        <p id="settings-saved" class="hint" role="status" aria-live="polite"></p>
+      </form>
+
+      <h2>Detector</h2>
+      <p class="hint">Set when the interface is started (<code>detechum-ui --models … --device …</code>).</p>
+      <dl id="detector" class="facts"></dl>
+    </section>
+
+    <!-- About -->
+    <section id="view-about" class="view" aria-labelledby="about-title" hidden>
+      <h1 id="about-title" tabindex="-1">About Detechum</h1>
+      <p class="lede">Open source AI text detection whose first rule is not to falsely accuse a writer. It runs on
+        this computer and is research software at version 0.0.1.</p>
+
+      <h2>Reading a verdict</h2>
+      <dl class="verdict-guide">
+        <div class="verdict-guide__item" data-verdict="human"><dt>Likely human written</dt>
+          <dd>The whole 90% interval is below the threshold, and AI is ruled out by the calibration texts of the same
+            length.</dd></div>
+        <div class="verdict-guide__item" data-verdict="cant-tell"><dt>Can't tell reliably</dt>
+          <dd>The interval contains the threshold, or the calibration texts of that length do not single out one
+            class. Detechum declines to label rather than guess.</dd></div>
+        <div class="verdict-guide__item" data-verdict="ai"><dt>Likely AI written or AI edited</dt>
+          <dd>The whole interval is at or above the threshold, and a human writer is ruled out at the 1% error
+            target. A person may have written the text and an AI edited it.</dd></div>
+        <div class="verdict-guide__item" data-verdict="none"><dt>No verdict (outside calibrated conditions)</dt>
+          <dd>The text has under 150 words, or its length has too few calibration texts to rule out either
+            class.</dd></div>
+      </dl>
+
+      <h2>Limits</h2>
+      <ul class="plain-list">
+        <li><strong>Not proof.</strong> A verdict is one statistical signal. Before acting on it, look at the writing
+          itself and talk with the writer.</li>
+        <li><strong>Second language writers.</strong> English learners can trigger the same signals. Detechum
+          measures them as their own group, and its error target for ruling out a human writer is 1%.</li>
+        <li><strong>English only.</strong> Detechum does not detect the language or the kind of text.</li>
+        <li><strong>Length.</strong> Texts under 150 words get no verdict. Only the first 512 tokens of a long text
+          are scored, and the result says so.</li>
+        <li><strong>Keep the paragraphs.</strong> Joining every line of a text into one paragraph can raise its
+          score.</li>
+        <li><strong>Untested.</strong> Commercial humanizers and light human edits have not been measured.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Detechum 0.0.1 · research software · runs on this computer only</div>
+  </footer>
+</body>
+</html>

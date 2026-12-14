@@ -50,6 +50,27 @@ The JSON result records the model repository, revision and weights digest. The c
 revision, a broken download and a replaced file. It does not protect against someone who can also change
 the installed code.
 
+## The local web interface
+
+The web interface shows the same result as `detechum score --json`, laid out for reading: the verdict, P(AI)
+with its 90% interval, the sentences that raise the score, the reasons, and what the normalizer found in the
+input. It needs the `ui` extra, which the command line detector does not:
+
+```bash
+uv pip install --python .venv/bin/python -e ".[ui,models]"
+.venv/bin/detechum-ui --open
+```
+
+The server listens on 127.0.0.1 only, so a pasted text never leaves the computer, and it refuses requests
+that come from other web pages. The text is not saved. The model loads on the first check, not at start.
+By default a text is compared with the student essays of `results/eval_v5/calibration.json`; `--calibration`
+and `--kind` choose another default, and the Settings page lists every `results/*/calibration.json`.
+`--models` and `--device` work as they do for `detechum score`.
+
+`detechum-ui --demo` runs the interface without the model or its dependencies. Scores are stand ins chosen
+on the page, passed through the real calibration and verdict code, and every result is marked as a demo.
+The Revision page shows the planned design of revision mode (architecture §6), which is not yet available.
+
 ## Rebuilding the results
 
 `.venv/bin/python eval/calibration_pilot.py` rebuilds the pilot calibration files and their report from the
