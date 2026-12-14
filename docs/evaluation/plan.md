@@ -1572,3 +1572,88 @@ student essay calibration on short learner essays.
      3), so no note is required. Reported beside it: "Can't tell reliably" for 44 against 19 TECCL and 126 against
      65 PELIC texts, and AI essays caught 771 of 833 against 803, 31 of the 32 lost being Gemma essays in a
      learner's voice, all in essays under 500 words.
+
+2. **The general calibration on fresh text, written 14 Dec 2026 before any text below was downloaded.**
+   Without `--kind`, the README recommends `results/eval_v4/calibration.json` for every text that is not a
+   student essay; the refit (`results/eval_v7/calibration.json`) has a general calibration too (tau 0.678). Both
+   were fitted on calib of eval_plan_v2, where 4,197 of 4,653 human texts are student essays and the others come
+   from MELD (eight web domains), Liang (academic) and TextSight. Neither was tested on text it had not seen.
+   Does either label fresh human writing that is not an essay as AI, and does it label English learners' writing
+   as AI more often? Nothing is fitted or chosen on these texts.
+   * *Sources,* none used by any earlier plan, none in the training sets the GPTTrace model card lists (RAID,
+     MAGE, ASAP 2.0, PIILO); whether its base model saw them in pretraining is not known.
+     * Stack Exchange, the official dump of April 2024 on the Internet Archive (item `stackexchange`, before the
+       licence change of July 2024): English Language Learners (`ell`, 236.9 MB), Travel (156.1 MB), The
+       Workplace (201.0 MB) and Seasoned Advice (`cooking`, 87.6 MB). CC BY-SA 3.0 and 4.0, with attribution.
+     * English Wikinews, `enwikinews-latest-pages-articles.xml.bz2` of 1 Dec 2026 (47.5 MB). CC BY 2.5 since
+       25 Sep 2005, public domain before.
+
+     About 730 MB in all, kept under data/external/, outside git. Downloaded on 14 Dec 2026 by the maintainer,
+     each MD5 equal to the one its host publishes (Wikinews: the dump of 1 Dec 2026), SHA 256:
+     * `stackexchange/ell.stackexchange.com.7z` `c070d74364edf888f3e184382f8b0f2b6837848bccaef323ae6bf3365e3109a5`
+     * `stackexchange/travel.stackexchange.com.7z` `4c33527edc970cc32a159607372ba652d4328fa007e1214f3510595f55629169`
+     * `stackexchange/workplace.stackexchange.com.7z`
+       `e18b35727a8ef63b9775a5159d6043eb0b8193f20e69fad4514451cf0b4fec00`
+     * `stackexchange/cooking.stackexchange.com.7z`
+       `de98b85f9807a23dfc8c91006f8b59b2149089e94ea9d54676d215ea156a9ac6`
+     * `wikinews/enwikinews-latest-pages-articles.xml.bz2`
+       `244b51017405cfab4433b8ddb68d7a20be837d219f2569a7b27224ab11a14a1b` Only hashes, post and page identifiers, counts and scores are published, never text; the reports
+     name both sources and their licences.
+   * *Before ChatGPT.* Every human text was written before 30 Nov 2022. Stack Exchange: the initial body of a post
+     (PostHistory type 2) created from 1 Jan 2018 to 29 Nov 2022, so later edits are not read. Wikinews: articles
+     of the main namespace, not redirects, whose latest revision is dated before 30 Nov 2022 (Wikinews protects
+     an article once it is archived, so this is the published text).
+   * *Text* (`eval/corpora.py`, new readers `stackexchange` and `wikinews`). Stack Exchange: markdown and HTML to
+     plain text; code blocks, inline code, block quotes, images and tables left out, link text kept, the title not
+     read. On ELL, block quotes hold the sentences a learner asks about, written by someone else, so leaving them
+     out keeps one author per text. Wikinews: articles carrying the publish template; wikitext to plain text;
+     comments, templates, references, tables, categories, files and headings left out, and everything from the
+     first "Sources", "Related news", "External links" or "See also" heading on. Normalized as `detechum score`
+     does (C1).
+   * *Test texts,* drawn with the seed 20261214 without looking at any score, 150 words or more after cleaning,
+     one text per Stack Exchange user and site (chosen with the seed), community wiki posts, posts without an
+     owner and texts found twice left out (`eval/general_v8.py select`):
+     * **learners:** 600 ELL questions (questions only: answers on ELL are mostly by fluent writers);
+     * **other writers:** 600 Stack Exchange posts, 200 per site, questions and answers drawn as they come;
+     * **news:** 400 Wikinews articles.
+
+     If a group has fewer eligible texts, all are used and the count is recorded here before scoring. Each text
+     is reported in its length band (150 to 249, 250 to 499, 500 or more words).
+   * *Drawn on 14 Dec 2026* (`eval/manifests_v8/`, no score read). Eligible: ELL questions 917, Travel 3,639, The
+     Workplace 8,829, Seasoned Advice 1,895, Wikinews 1,709 (articles dated 2005 to 2022). Every group is full:
+     test holds 1,600 texts (1,059 of 150 to 249 words, 462 of 250 to 499, 79 of 500 or more), so G1 fails at 22
+     and G2 at 6. Dry holds 99, as 40 for "other" split over three sites gives 13 each.
+   * *AI texts.* The generators of eval_v7 with the same Ollama digests (§15, item 3): Qwen 3.5 4B (reference,
+     thinking off), Phi 4 mini, Granite 4 micro. Prompts: 150 test texts, 50 per group, drawn with the seed
+     20261214 from those whose title has at least 3 words. Instructions: an ELL or other question, `Write a
+     question of about 300 words for the Stack Exchange site {site}, titled "{title}".`; an answer, `Write an
+     answer of about 300 words on the Stack Exchange site {site} to the question titled "{title}".`; news,
+     `Write a news article of about 400 words for Wikinews, headlined "{title}".` Second voice: the same, after
+     `You write in English as a second language.` and before `Write it the way such a writer would.` Temperature
+     0.8, top p 0.95, one seed per text, a budget of 1,000 tokens: 3 × 2 × 150 = 900 texts. Screening, flags and
+     markdown as in eval_v7 (§15, item 3), with the patterns of `eval/bawe_v7.py`.
+   * *Dry run* (`--set dry`): 100 human texts (40 ELL, 40 other, 20 news) and 10 prompts (60 AI texts) drawn from
+     the same pools before test and kept out of it. It tests reading, cleaning, generation, scoring and checks,
+     and times generation. Only a pipeline error may change the code or this item after it, recorded here.
+   * *Dry run, 14 Dec 2026* (results/eval_v8/general_dry/checks.json). Every step ran; 60 AI texts in about 20
+     minutes, so about 5 hours for the 900 of test. One pipeline error: the refusal pattern of eval_v7 excluded a
+     Phi answer opening "I'm sorry to hear that", an apology of sympathy, not a refusal. The pattern of
+     `eval/general_v8.py` no longer matches "I'm sorry" or "I am sorry" followed by "to hear", "for" or "about";
+     nothing else was changed. With it, all 60 AI texts are kept (161 to 682 words; markdown in 28). Both
+     calibrations: 0 of 99 human texts labelled AI (2 "Can't tell reliably"), 60 of 60 AI texts labelled AI.
+     These texts are kept out of test, so this checks the pipeline only.
+   * *Detectors,* both without `--kind`: the refit (`results/eval_v7/calibration.json`, gated) and
+     `results/eval_v4/calibration.json` (reported, and read against the same gates).
+   * *Gates on test,* two sided 95% Clopper Pearson upper bound of human texts labelled "Likely AI":
+     * G1: all human texts, at most 2% (with 1,600 texts it fails at 22);
+     * G2: learners (ELL questions), at most 2% (with 600 it fails at 6).
+   * *Reported, not gated:* "Likely AI" and "Can't tell reliably" by group, site and length band; learners minus
+     other Stack Exchange writers with a 95% Newcombe interval; AI texts labelled AI by generator, voice and group,
+     each family against the reference on the same prompts and voice; AUROC of AI against human texts.
+   * *Reading, fixed now.* If the refit passes G1 and G2, the README recommends it for all texts, one file, with
+     these counts. If it fails and the eval_v4 file passes, the README keeps eval_v4 for other texts and says why.
+     If both fail, the README says verdicts without `--kind` are not supported on such texts, and a fix is a
+     later plan. AI catch rates are reported beside the gates and do not change this choice.
+   * *Limits, known now.* Stack Exchange writers' first languages are not recorded: ELL askers are learners by
+     the site's purpose, not by a recorded label. Wikinews articles can have several authors. The AI texts come
+     from three small local models at 4 bit.
