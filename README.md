@@ -99,7 +99,7 @@ Score a text with the calibration that matches it:
 
 ```bash
 # A student essay, compared only with the student essays of the calibration
-.venv/bin/detechum score essay.txt --calibration results/eval_v5/calibration.json --kind student_essay
+.venv/bin/detechum score essay.txt --calibration results/eval_v7/calibration.json --kind student_essay
 
 # Any other English text
 .venv/bin/detechum score text.txt --calibration results/eval_v4/calibration.json
@@ -185,6 +185,7 @@ Detechum's results come from preregistered evaluations. Each can fail, and some 
 | [v3](results/eval_v3/report.md) | New learners (ICNALE) and a new generator | Learner gate passed, 16 of 2,585. Chinese learners were labelled AI more often (9 of 397), confirmed on test and later traced, on texts already seen, to a leading space in some files. |
 | [v4](results/eval_v4/report.md) | Formatting sensitivity and learner disparities (PELIC) | Layout normalization and a refitted calibration. Learner gate passed, 9 of 3,447. Chinese learners were still labelled AI more often (5 of 691, p = 0.020), and the refit doubled human student essays labelled AI on texts already seen. |
 | [v5](results/eval_v5/report.md) | A student essay detector for release (TECCL) | Ships indentation removal with the version 2 student essay calibration. 0 of 2,539 Chinese learner texts labelled AI, 803 of 833 AI essays caught. Corrected on 8 Dec 2026: the gain comes from a stricter cutoff, not a better separation. |
+| [v7](results/eval_v7/report.md) | Long academic writing of non-native students (BAWE) and two new generators | Ships a student essay calibration refitted on the scores the tool computes now. 0 of 454 texts by non-native students labelled AI (0 of 181 Chinese), 1 of 917 by native students; 887 of 900 AI essays caught, and Phi and Granite no less often than the reference Qwen. |
 | [v6](results/eval_v6/report.md) | Remaining score overlap and learner groups | Of the 30 learner voice AI essays missed on calib, 15 score no higher than the highest learner essay of their length band; the other 15 are lost to the conservative cutoff (in sample). PELIC by first language: 3 of 3,447 labelled AI (texts already seen). One further check is held until its data licence allows publication. |
 
 ### Two results in figures

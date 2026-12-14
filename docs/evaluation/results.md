@@ -8,14 +8,27 @@ in [plan.md](plan.md).
   `--kind student_essay` 4,197 human and 2,187 AI essays ([report](../../results/eval_v2/report.md)). P(AI)
   assumes that mix of texts. It was refitted on the same texts after the layout fix below
   (`results/eval_v4/calibration.json`); `results/eval_v2/calibration.json` belongs to the detector before it.
-* For student essays, use `results/eval_v5/calibration.json` with `--kind student_essay`. It is the student
-  essay calibration of eval_v2, kept because the refit of eval_v4 doubled the human essays labelled as AI.
-  Its cutoff is stricter: an essay of 150 to 499 words is labelled AI from a score of 8.19, against 7.40 with
-  eval_v4, so it labels fewer texts as AI on the same scores; it does not separate learners from AI better.
+* For student essays, use `results/eval_v7/calibration.json` with `--kind student_essay`. It is the
+  calibration of eval_v2 fitted again on the calib scores the tool computes now (layout fix and C1), with its
+  student essay cutoff chosen on calib so that it labels no more learner texts as AI than the file before it
+  ([plan §15, item 12](plan.md)). On 1,371 BAWE texts never seen ([report](../../results/eval_v7/report.md)) it
+  labelled 0 of 454 texts by non-native students as AI (up to 0.81%; 0 of 181 Chinese) and 1 of 917 by native
+  students, and caught 887 of 900 AI essays of three small models (98.6%). Against the file before it, it caught
+  14 more AI essays, labelled 1 more native text as AI and gave "Can't tell reliably" to 19 human texts instead
+  of 9. BAWE texts are long assignments: the scorer read only their beginning. Its general calibration (without
+  `--kind`) was not tested; keep `results/eval_v4/calibration.json` for other texts.
+* Until 14 Dec 2026 the student essay file was `results/eval_v5/calibration.json`, the student essay
+  calibration of eval_v2, kept because the refit of eval_v4 doubled the human essays labelled as AI. It was
+  fitted on scores taken before the layout fix, so its P(AI), interval and calibration counts compare a
+  current score with scores the tool no longer computes; its verdict counts below were measured on current
+  scores and stand ([plan §15, item 11](plan.md)). Its cutoff is stricter: an essay of 150 to 499 words is
+  labelled AI from a score of 8.19, against 7.40 with eval_v4, so it labels fewer texts as AI on the same
+  scores; it does not separate learners from AI better.
   On fresh texts never seen ([report](../../results/eval_v5/report.md)) it labelled 0 of 2,539 essays by Chinese
   learners as AI, against 1 for eval_v4, and caught 803 of 833 AI essays (96.4%) against 815 (97.8%). All
   30 essays it missed were written by AI in the voice of a Chinese learner of English. Without `--kind`,
-  keep `results/eval_v4/calibration.json`: the general calibration of the eval_v5 file was not tested.
+  keep `results/eval_v4/calibration.json`: the general calibration of the eval_v5 file was not tested. The
+  tool now warns when a calibration file does not record its normalizer, as this one does not.
 * The test results below were measured before the layout fix. Rescored with the fix and the refit (texts
   already seen, [report](../../results/eval_v4/report.md)), AI student essays labelled as AI go from 88.3% to
   87.7%, and human student essays labelled as AI from 15 to 30 of 3,967 (0.8%, up to 1.1%). Over all kinds

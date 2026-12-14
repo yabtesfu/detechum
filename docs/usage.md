@@ -27,7 +27,7 @@ fetches the 4.1 GB that the command needs; the other models are used only by exp
 
 ```bash
 .venv/bin/detechum score essay.txt --calibration results/eval_v4/calibration.json
-.venv/bin/detechum score essay.txt --calibration results/eval_v5/calibration.json --kind student_essay
+.venv/bin/detechum score essay.txt --calibration results/eval_v7/calibration.json --kind student_essay
 ```
 
 The command removes invisible characters, lookalike letters and the spaces and line breaks at the start
