@@ -1,0 +1,4 @@
+# Manifests and results are identified by their SHA 256, so git never converts their line ends, whatever
+# core.autocrlf is set to on the machine that clones them.
+eval/manifests_*/** -text
+results/** -text

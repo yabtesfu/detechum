@@ -370,6 +370,174 @@ def bawe(root: Path) -> list[dict]:
     return out
 
 
+SE_LICENSE = ("Stack Exchange dump of April 2024 (Internet Archive item stackexchange): CC BY-SA 3.0 and 4.0, "
+              "attribution")
+SE_SITES = {"ell": "English Language Learners", "travel": "Travel", "workplace": "The Workplace",
+            "cooking": "Seasoned Advice"}
+SE_FROM, SE_UNTIL = "2018-01-01", "2022-11-30"  # creation dates kept: from the first, before the second
+SE_DROP_BLOCK = re.compile(r"<(pre|code|blockquote|table)\b.*?</\1>", re.S | re.I)
+SE_FENCE = re.compile(r"^ {0,3}(```|~~~).*?^ {0,3}\1[^\n]*$", re.S | re.M)
+
+
+def _se_text(md: str) -> str:
+    """The writer's own prose of a Stack Exchange post: markdown and HTML to plain text. Code (fenced, indented,
+    inline), block quotes, images, tables and link targets are left out; the text of a link is kept."""
+    import html
+
+    md = SE_FENCE.sub("", SE_DROP_BLOCK.sub("", md.replace("\r\n", "\n")))
+    kept, prev = [], "blank"  # prev: what the line before was, "blank", "dropped" (code, quote...) or "text"
+    for line in md.split("\n"):
+        indented = line.startswith(("    ", "\t")) and prev != "text"  # a markdown code block
+        if indented or re.match(r"^\s*>", line) or re.match(r"^\s*\|.*\|\s*$", line) \
+                or re.match(r"^\s*\[[^\]]+\]:\s*\S+", line):
+            kept.append("")  # a dropped line ends the paragraph before it
+            prev = "dropped"
+            continue
+        kept.append(line)
+        prev = "text" if line.strip() else "blank"
+    text = "\n".join(kept)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)|!\[[^\]]*\]\[[^\]]*\]", "", text)      # images
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)|\[([^\]]+)\]\[[^\]]*\]", lambda m: m.group(1) or m.group(2), text)
+    text = re.sub(r"`[^`\n]*`", "", text)                                          # inline code
+    text = re.sub(r"<[^>]+>", " ", text)                                           # other HTML tags
+    text = re.sub(r"https?://\S+", "", text)                                       # bare links
+    text = re.sub(r"^[ \t]{0,3}#{1,6}[ \t]*(.*)$", r"\n\1\n", text, flags=re.M)   # a heading is its own paragraph
+    text = re.sub(r"^[ \t]*([-*+]|\d+\.)[ \t]+", "", text, flags=re.M)            # list markers
+    text = re.sub(r"(\*\*|__|\*|_)(?=\S)(.+?)(?<=\S)\1", r"\2", text)              # emphasis markers
+    paragraphs = (re.sub(r"\s+", " ", p).strip() for p in html.unescape(text).split("\n\n"))
+    return "\n\n".join(p for p in paragraphs if p)
+
+
+def _xml_rows(archive: Path, member: str):
+    """The attributes of every <row> of one XML file inside a 7z archive, streamed through bsdtar (named `tar` on
+    Windows, which ships libarchive's bsdtar under that name)."""
+    import os
+    import shutil
+    import subprocess
+    import xml.etree.ElementTree as ET
+
+    # GNU tar (as in Git Bash) cannot read 7z, so the first candidate that reports itself as bsdtar is used.
+    candidates = [shutil.which("bsdtar"), shutil.which("tar")]
+    if os.name == "nt":
+        candidates.append(os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "tar.exe"))
+    tar = next((c for c in candidates if c and os.path.exists(c) and "bsdtar" in subprocess.run(
+        [c, "--version"], capture_output=True, text=True).stdout), None)
+    if tar is None:
+        raise SystemExit("reading the Stack Exchange dumps needs bsdtar (libarchive)")
+    proc = subprocess.Popen([tar, "-xOf", str(archive), member], stdout=subprocess.PIPE)
+    try:
+        for _, el in ET.iterparse(proc.stdout):
+            if el.tag == "row":
+                yield el.attrib
+            el.clear()
+    finally:
+        proc.stdout.close()
+        if proc.wait() != 0:
+            raise SystemExit(f"bsdtar could not read {member} of {archive}")
+
+
+def stackexchange(root: Path, site: str) -> list[dict]:
+    """Questions and answers of one Stack Exchange site (plan §16, item 2), as first posted.
+
+    The text is the initial body (PostHistory type 2), so no later edit is read, of a post created from SE_FROM to
+    before SE_UNTIL, owned by a user, not community wiki, and written by its owner. `title` is the question's title
+    (an answer's question for an answer), which prompts AI texts and never goes to git; the group is the user, so
+    the texts of one writer stay together.
+    """
+    archive = root / f"{site}.stackexchange.com.7z"
+    posts, titles = {}, {}
+    for r in _xml_rows(archive, "Posts.xml"):
+        if r.get("PostTypeId") == "1":
+            titles[r["Id"]] = r.get("Title", "")
+        if (r.get("PostTypeId") in ("1", "2") and SE_FROM <= r["CreationDate"] < SE_UNTIL
+                and r.get("OwnerUserId") and not r.get("CommunityOwnedDate")):
+            posts[r["Id"]] = r
+    out = []
+    for h in _xml_rows(archive, "PostHistory.xml"):
+        p = posts.get(h.get("PostId"))
+        if h.get("PostHistoryTypeId") != "2" or p is None or h.get("UserId") != p["OwnerUserId"]:
+            continue
+        question = p["PostTypeId"] == "1"
+        out.append(_record(_se_text(h.get("Text", "")), f"stackexchange_{site}", p["Id"], "human",
+                           "learner" if site == "ell" and question else "unknown", "qa", None,
+                           f"user/{p['OwnerUserId']}", SE_LICENSE, p["CreationDate"][:10], site=site,
+                           site_name=SE_SITES[site], post_type="question" if question else "answer",
+                           user=p["OwnerUserId"], title=titles.get(p["Id"] if question else p.get("ParentId"), "")))
+    return out
+
+
+WN_LICENSE = "English Wikinews: CC BY 2.5 since 25 Sep 2005, public domain before"
+WN_UNTIL = "2022-11-30"
+WN_END = re.compile(r"^==+[ \t]*(sources?|related news|external links?|see also)[ \t]*==+", re.I | re.M)
+
+
+def _innermost(pattern: str, text: str, repl=" ") -> str:
+    """`text` with every match of `pattern` replaced, innermost first, until none is left (nested templates)."""
+    rx = re.compile(pattern, re.S)
+    while True:
+        new = rx.sub(repl, text)
+        if new == text:
+            return new
+        text = new
+
+
+def _wikinews_text(wikitext: str) -> str:
+    """The article's prose: wikitext to plain text. Comments, references, templates, tables, files, categories and
+    headings are left out, and everything from the Sources, Related news, External links or See also heading on;
+    the text of a link is kept."""
+    import html
+
+    t = WN_END.split(wikitext, maxsplit=1)[0]
+    t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
+    t = re.sub(r"<ref[^>/]*/>|<ref[^>]*>.*?</ref>", "", t, flags=re.S | re.I)
+    t = _innermost(r"\{\{[^{}]*\}\}", t)                         # templates
+    t = _innermost(r"\{\|(?:(?!\{\|).)*?\|\}", t)                # tables
+    t = _innermost(r"\[\[([^\[\]]*)\]\]", t, _wiki_link)            # links, innermost first
+    t = re.sub(r"\[https?://\S+\s+([^\]]*)\]", r"\1", t)          # external links keep their text
+    t = re.sub(r"\[?https?://\S+\]?", "", t)
+    t = re.sub(r"^=+.*?=+[ \t]*$", "", t, flags=re.M)               # headings
+    t = re.sub(r"'{2,}", "", t)                                   # bold and italic
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"^[*#:;]+[ \t]*", "", t, flags=re.M)
+    paragraphs = (re.sub(r"\s+", " ", p).strip() for p in html.unescape(t).split("\n\n"))
+    return "\n\n".join(p for p in paragraphs if p)
+
+
+def _wiki_link(m) -> str:
+    """A wiki link's text: nothing for a file, image, media or category link, else the part after the last bar."""
+    target = m.group(1).lstrip(":")
+    if re.match(r"(?i)(file|image|media|category)\s*:", target):
+        return ""
+    return target.rsplit("|", 1)[-1]
+
+
+def wikinews(root: Path) -> list[dict]:
+    """Published articles of English Wikinews (plan §16, item 2): main namespace, not redirects, carrying the publish
+    template, with a latest revision dated before WN_UNTIL, so the text read is the one published before ChatGPT.
+    `title` is the headline, which prompts AI texts and never goes to git; each article is its own group."""
+    import bz2
+    import xml.etree.ElementTree as ET
+
+    out = []
+    with bz2.open(root / "enwikinews-latest-pages-articles.xml.bz2") as fh:
+        for _, el in ET.iterparse(fh):
+            if not el.tag.endswith("}page"):
+                continue
+            ns = el.tag[:-4]
+            rev = el.find(f"{ns}revision")
+            wikitext = rev.findtext(f"{ns}text") or ""
+            stamp = rev.findtext(f"{ns}timestamp") or ""
+            if (el.findtext(f"{ns}ns") == "0" and el.find(f"{ns}redirect") is None and stamp < WN_UNTIL
+                    and re.search(r"\{\{\s*publish", wikitext, re.I)):
+                date = re.search(r"\{\{\s*date\s*\|\s*([^}|]+)", wikitext, re.I)
+                out.append(_record(_wikinews_text(wikitext), "wikinews", el.findtext(f"{ns}id"), "human", "unknown",
+                                   "news", None, f"article/{el.findtext(f'{ns}id')}", WN_LICENSE,
+                                   date.group(1).strip() if date else stamp[:10], revised=stamp[:10],
+                                   title=el.findtext(f"{ns}title")))
+            el.clear()
+    return out
+
+
 def generated(root: Path, name: str, flags=()) -> list[dict]:
     """Essays written for this project from `essay_tasks` (plan §10), with their records.jsonl."""
     out = []
