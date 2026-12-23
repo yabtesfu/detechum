@@ -409,11 +409,22 @@ def _se_text(md: str) -> str:
 
 
 def _xml_rows(archive: Path, member: str):
-    """The attributes of every <row> of one XML file inside a 7z archive, streamed through bsdtar."""
+    """The attributes of every <row> of one XML file inside a 7z archive, streamed through bsdtar (named `tar` on
+    Windows, which ships libarchive's bsdtar under that name)."""
+    import os
+    import shutil
     import subprocess
     import xml.etree.ElementTree as ET
 
-    proc = subprocess.Popen(["bsdtar", "-xOf", str(archive), member], stdout=subprocess.PIPE)
+    # GNU tar (as in Git Bash) cannot read 7z, so the first candidate that reports itself as bsdtar is used.
+    candidates = [shutil.which("bsdtar"), shutil.which("tar")]
+    if os.name == "nt":
+        candidates.append(os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "tar.exe"))
+    tar = next((c for c in candidates if c and os.path.exists(c) and "bsdtar" in subprocess.run(
+        [c, "--version"], capture_output=True, text=True).stdout), None)
+    if tar is None:
+        raise SystemExit("reading the Stack Exchange dumps needs bsdtar (libarchive)")
+    proc = subprocess.Popen([tar, "-xOf", str(archive), member], stdout=subprocess.PIPE)
     try:
         for _, el in ET.iterparse(proc.stdout):
             if el.tag == "row":

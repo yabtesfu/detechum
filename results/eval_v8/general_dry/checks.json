@@ -1,5 +1,9 @@
 {
  "set": "dry",
+ "commits": {
+  "head": "0869c84698f74fdc48a11ccbb94438a544c618e5",
+  "tag": null
+ },
  "human": {
   "all": {
    "texts": 99,
@@ -182,7 +186,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.09025110096033431
+       0.0902511009603343
       ]
      },
      "eval_v4": {
@@ -191,7 +195,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.09025110096033431
+       0.0902511009603343
       ]
      }
     },
@@ -554,7 +558,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.7075982261787134
+       0.7075982261787133
       ]
      },
      "eval_v4": {
@@ -563,7 +567,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.7075982261787134
+       0.7075982261787133
       ]
      }
     },
@@ -660,7 +664,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.218019360910534
+       0.21801936091053403
       ]
      },
      "eval_v4": {
@@ -669,7 +673,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.218019360910534
+       0.21801936091053403
       ]
      }
     },
@@ -714,7 +718,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.1322746044977541
+       0.13227460449775408
       ]
      },
      "eval_v4": {
@@ -723,7 +727,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.1322746044977541
+       0.13227460449775408
       ]
      }
     },
@@ -1032,7 +1036,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.1322746044977541
+       0.13227460449775408
       ]
      },
      "eval_v4": {
@@ -1041,7 +1045,7 @@
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.1322746044977541
+       0.13227460449775408
       ]
      }
     },
@@ -1087,6 +1091,7 @@
  "ai": {
   "written": 60,
   "excluded": {},
+  "excluded_by_generator_voice_and_group": {},
   "by_generator_and_voice": {
    "granite4-micro / plain": {
     "texts": 10,
@@ -1298,7 +1303,7 @@
    },
    "qwen3.5-4b / plain": {
     "texts": 10,
-    "truncated": 4,
+    "truncated": 6,
     "verdicts": {
      "refit": {
       "Likely AI written or AI edited": 10
@@ -1404,7 +1409,7 @@
   "by_group": {
    "learners": {
     "texts": 24,
-    "truncated": 8,
+    "truncated": 7,
     "verdicts": {
      "refit": {
       "Likely AI written or AI edited": 24
@@ -1456,7 +1461,7 @@
    },
    "news": {
     "texts": 12,
-    "truncated": 11,
+    "truncated": 12,
     "verdicts": {
      "refit": {
       "Likely AI written or AI edited": 12
@@ -1508,7 +1513,7 @@
    },
    "other": {
     "texts": 24,
-    "truncated": 2,
+    "truncated": 4,
     "verdicts": {
      "refit": {
       "Likely AI written or AI edited": 24
@@ -1666,7 +1671,7 @@
    },
    "qwen3.5-4b": {
     "texts": 20,
-    "truncated": 10,
+    "truncated": 12,
     "verdicts": {
      "refit": {
       "Likely AI written or AI edited": 20
@@ -1771,32 +1776,32 @@
     }
    },
    "250 to 499": {
-    "texts": 44,
-    "truncated": 10,
+    "texts": 47,
+    "truncated": 15,
     "verdicts": {
      "refit": {
-      "Likely AI written or AI edited": 44
+      "Likely AI written or AI edited": 47
      },
      "eval_v4": {
-      "Likely AI written or AI edited": 44
+      "Likely AI written or AI edited": 47
      }
     },
     "likely_ai": {
      "refit": {
-      "k": 44,
-      "n": 44,
+      "k": 47,
+      "n": 47,
       "rate": 1.0,
       "ci95": [
-       0.9195800602364241,
+       0.9245142663089414,
        1.0
       ]
      },
      "eval_v4": {
-      "k": 44,
-      "n": 44,
+      "k": 47,
+      "n": 47,
       "rate": 1.0,
       "ci95": [
-       0.9195800602364241,
+       0.9245142663089414,
        1.0
       ]
      }
@@ -1804,51 +1809,51 @@
     "likely_human": {
      "refit": {
       "k": 0,
-      "n": 44,
+      "n": 47,
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.08041993976357587
+       0.07548573369105858
       ]
      },
      "eval_v4": {
       "k": 0,
-      "n": 44,
+      "n": 47,
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.08041993976357587
+       0.07548573369105858
       ]
      }
     }
    },
    "500 or more": {
-    "texts": 11,
-    "truncated": 11,
+    "texts": 8,
+    "truncated": 8,
     "verdicts": {
      "refit": {
-      "Likely AI written or AI edited": 11
+      "Likely AI written or AI edited": 8
      },
      "eval_v4": {
-      "Likely AI written or AI edited": 11
+      "Likely AI written or AI edited": 8
      }
     },
     "likely_ai": {
      "refit": {
-      "k": 11,
-      "n": 11,
+      "k": 8,
+      "n": 8,
       "rate": 1.0,
       "ci95": [
-       0.7150858470818455,
+       0.6305833524471807,
        1.0
       ]
      },
      "eval_v4": {
-      "k": 11,
-      "n": 11,
+      "k": 8,
+      "n": 8,
       "rate": 1.0,
       "ci95": [
-       0.7150858470818455,
+       0.6305833524471807,
        1.0
       ]
      }
@@ -1856,20 +1861,20 @@
     "likely_human": {
      "refit": {
       "k": 0,
-      "n": 11,
+      "n": 8,
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.28491415291815436
+       0.36941664755281917
       ]
      },
      "eval_v4": {
       "k": 0,
-      "n": 11,
+      "n": 8,
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.28491415291815436
+       0.36941664755281917
       ]
      }
     }
@@ -1982,7 +1987,7 @@
    },
    "qwen3.5-4b": {
     "texts": 20,
-    "truncated": 10,
+    "truncated": 12,
     "verdicts": {
      "refit": {
       "Likely AI written or AI edited": 20
@@ -2243,32 +2248,32 @@
     }
    },
    "qwen3.5-4b / markdown False": {
-    "texts": 3,
-    "truncated": 0,
+    "texts": 7,
+    "truncated": 1,
     "verdicts": {
      "refit": {
-      "Likely AI written or AI edited": 3
+      "Likely AI written or AI edited": 7
      },
      "eval_v4": {
-      "Likely AI written or AI edited": 3
+      "Likely AI written or AI edited": 7
      }
     },
     "likely_ai": {
      "refit": {
-      "k": 3,
-      "n": 3,
+      "k": 7,
+      "n": 7,
       "rate": 1.0,
       "ci95": [
-       0.2924017738212866,
+       0.5903836027749966,
        1.0
       ]
      },
      "eval_v4": {
-      "k": 3,
-      "n": 3,
+      "k": 7,
+      "n": 7,
       "rate": 1.0,
       "ci95": [
-       0.2924017738212866,
+       0.5903836027749966,
        1.0
       ]
      }
@@ -2276,51 +2281,51 @@
     "likely_human": {
      "refit": {
       "k": 0,
-      "n": 3,
+      "n": 7,
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.7075982261787134
+       0.40961639722500337
       ]
      },
      "eval_v4": {
       "k": 0,
-      "n": 3,
+      "n": 7,
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.7075982261787134
+       0.40961639722500337
       ]
      }
     }
    },
    "qwen3.5-4b / markdown True": {
-    "texts": 17,
-    "truncated": 10,
+    "texts": 13,
+    "truncated": 11,
     "verdicts": {
      "refit": {
-      "Likely AI written or AI edited": 17
+      "Likely AI written or AI edited": 13
      },
      "eval_v4": {
-      "Likely AI written or AI edited": 17
+      "Likely AI written or AI edited": 13
      }
     },
     "likely_ai": {
      "refit": {
-      "k": 17,
-      "n": 17,
+      "k": 13,
+      "n": 13,
       "rate": 1.0,
       "ci95": [
-       0.8049356770309067,
+       0.752947361999529,
        1.0
       ]
      },
      "eval_v4": {
-      "k": 17,
-      "n": 17,
+      "k": 13,
+      "n": 13,
       "rate": 1.0,
       "ci95": [
-       0.8049356770309067,
+       0.752947361999529,
        1.0
       ]
      }
@@ -2328,20 +2333,20 @@
     "likely_human": {
      "refit": {
       "k": 0,
-      "n": 17,
+      "n": 13,
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.19506432296909318
+       0.24705263800047092
       ]
      },
      "eval_v4": {
       "k": 0,
-      "n": 17,
+      "n": 13,
       "rate": 0.0,
       "ci95": [
        0.0,
-       0.19506432296909318
+       0.24705263800047092
       ]
      }
     }

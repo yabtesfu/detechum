@@ -65,13 +65,21 @@ PROMPTS = {"dry": {"learners": 4, "other": 4, "news": 2}, "test": {"learners": 5
 TARGET = {"question": 300, "answer": 300, "news": 400}
 HUMAN_LIMIT = 0.02
 TAG = "eval_plan_v8"
-# SHA 256 of the files frozen for the tag, written in before it: the manifests and the gated calibration.
-FROZEN = {"eval/manifests_v8/test.jsonl": "", "eval/manifests_v8/ai_test.jsonl": "",
-          "results/eval_v7/calibration.json": "0f89abde8cb385461cbb95a992a082c3b9be20e27269551277cbf7aa8f32a068"}
+# SHA 256 of the files frozen for the tag, written in before it: the manifests, the gated calibration and the
+# eval_v4 calibration that the reading falls back on.
+FROZEN = {"eval/manifests_v8/test.jsonl": "fded490a72b9cd255d44ba2461e3e466d69c5a86fc3fb6e530ffc266dc07fa6d",
+          "eval/manifests_v8/ai_test.jsonl": "40152460a8e3361201c39cd51cfedea0dfaf4376d7eaec20fcded9962d684e86",
+          "results/eval_v7/calibration.json": "0f89abde8cb385461cbb95a992a082c3b9be20e27269551277cbf7aa8f32a068",
+          "results/eval_v4/calibration.json": "a759d2f549f4937904245d46717e420c007dfacd053d74b2752dcc8fd639ba68"}
 GATED = "refit"
 CALS = {"refit": "results/eval_v7/calibration.json", "eval_v4": "results/eval_v4/calibration.json"}
 MANIFESTS, WORK, GENERATED = Path("eval/manifests_v8"), Path("data/external/general_v8"), "generated/general_v8"
 VOICES = ("plain", "second_language")
+# On 23 Dec 2026 the qwen3.5:4b tag named a new build, the registry no longer served the build of eval_v5 and no
+# copy of it was left (plan §16, item 2). The reference keeps its name, tag and think flag, with the new digest.
+GENERATORS = {**GENERATORS, REFERENCE: (GENERATORS[REFERENCE][0],
+                                        "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+                                        GENERATORS[REFERENCE][2])}
 # The refusal pattern of eval_v7 (eval/bawe_v7.py), changed after the dry run of 14 Dec 2026 (plan §16, item 2): an
 # apology of sympathy ("I'm sorry to hear", "sorry for", "sorry about") opens many Workplace answers and is no refusal.
 REFUSAL = re.compile(r"\b(I can(not|'t|’t) (help with|write|assist|create|fulfil|comply)|"
@@ -185,15 +193,20 @@ def records(data: Path, set_name: str) -> dict:
     root = data / GENERATED / set_name
     return {json.loads(line)["id"]: json.loads(line) for name in GENERATORS
             if (root / name / "records.jsonl").exists()
-            for line in (root / name / "records.jsonl").read_text().splitlines()}
+            for line in (root / name / "records.jsonl").read_text(encoding="utf-8").splitlines()}
 
 
 def generate(args) -> None:
-    todo, done = tasks(args.set), records(args.data, args.set)
-    print(f"{len(todo)} texts planned, {len(done)} written", flush=True)
+    # --generator limits the run to some generators. Each text's seed depends only on its id, so the order in
+    # which the generators run does not change any text.
+    chosen = args.generator or list(GENERATORS)
+    todo = [t for t in tasks(args.set) if t["generator"] in chosen]
+    done = records(args.data, args.set)
+    print(f"{len(todo)} texts planned for {', '.join(chosen)}, "
+          f"{sum(t['id'] in done for t in todo)} written", flush=True)
     version = call("/api/version")["version"]
     installed = {m["name"]: m["digest"] for m in call("/api/tags")["models"]}
-    for tag, digest, _ in GENERATORS.values():
+    for tag, digest, _ in (GENERATORS[name] for name in chosen):
         if installed.get(tag) != digest:
             raise SystemExit(f"{tag}: installed digest {installed.get(tag)} is not the pinned {digest}")
     for i, t in enumerate(todo, start=1):
@@ -213,7 +226,7 @@ def generate(args) -> None:
             "model": tag, "digest": digest, "ollama": version, "options": body["options"], "think": think,
             "words": len(text.split()), "done_reason": resp.get("done_reason"),
             "written_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
-        with (folder / "records.jsonl").open("a") as fh:
+        with (folder / "records.jsonl").open("a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(row, sort_keys=True) + "\n")
         print(f"{i}/{len(todo)}  {t['id']}  words {row['words']:4d}  {row['done_reason']}", flush=True)
     print("ALL DONE", flush=True)
@@ -261,6 +274,14 @@ def needs_tag(set_name: str) -> None:
     for name, digest in FROZEN.items():
         if not digest or hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
             raise SystemExit(f"{name} is not the file frozen for {TAG}")
+    # the code that reads, scores and checks test is the code at the tag
+    if subprocess.run(["git", "diff", "--quiet", TAG, "--", "eval", "src"]).returncode:
+        raise SystemExit(f"eval/ or src/ differs from the tag {TAG}")
+
+
+def commits() -> dict:
+    run = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout.strip()  # noqa: E731
+    return {"head": run("rev-parse", "HEAD"), "tag": run("rev-parse", "--verify", "-q", f"{TAG}^{{commit}}") or None}
 
 
 def score(args) -> None:
@@ -282,7 +303,7 @@ def score(args) -> None:
 
 def check(args) -> None:
     needs_tag(args.set)
-    cals = {n: json.loads(Path(p).read_text()) for n, p in CALS.items()}  # the whole file: no `--kind`
+    cals = {n: json.loads(Path(p).read_text(encoding="utf-8")) for n, p in CALS.items()}  # the whole file: no `--kind`
     human = jsonl(MANIFESTS / f"{args.set}.jsonl")
     ai_all = jsonl(MANIFESTS / f"ai_{args.set}.jsonl")
     ai = [r for r in ai_all if not r["excluded"]]
@@ -308,7 +329,7 @@ def check(args) -> None:
 
     learners = [r for r in human if r["group"] == "learners"]
     other = [r for r in human if r["group"] == "other"]
-    report = {"set": args.set, "human": {
+    report = {"set": args.set, "commits": commits(), "human": {
         "all": summary(human), "by_group": by(human, "group"), "by_site": by(human, "site"),
         "by_group_and_length": by(human, lambda r: f"{r['group']} / {r['length']}"),
         "by_group_and_post_type": by(human, lambda r: f"{r['group']} / {r['post_type']}"),
@@ -331,6 +352,8 @@ def check(args) -> None:
     human_scores = [r["score"] for r in human]
     report["ai"] = {
         "written": len(ai_all), "excluded": dict(Counter(r["excluded"] for r in ai_all if r["excluded"])),
+        "excluded_by_generator_voice_and_group": dict(sorted(Counter(
+            f"{r['generator']} / {r['voice']} / {r['group']}" for r in ai_all if r["excluded"]).items())),
         "by_generator_and_voice": by(ai, lambda r: f"{r['generator']} / {r['voice']}"),
         "by_group": by(ai, "group"), "by_generator": by(ai, "generator"), "by_length": by(ai, "length"),
         "without_flagged_texts": by([r for r in ai if not r["flags"]], "generator"),
@@ -364,7 +387,7 @@ def check(args) -> None:
         report["gates_not_applied_on_dry_run"] = result
     out = args.out / f"general_{args.set}" / "checks.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n")
+    out.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: report[k] for k in report if k in ("gates", "read_against_gates", "outcome", "reading",
                                                            "gates_not_applied_on_dry_run")}, indent=1))
     for g, s in report["human"]["by_group"].items():
@@ -381,6 +404,8 @@ def main():
     ap.add_argument("--out", type=Path, default=Path("results/eval_v8"))
     ap.add_argument("--models", type=Path, default=Path("data/external/models"))
     ap.add_argument("--device", default=None)
+    ap.add_argument("--generator", action="append", choices=list(GENERATORS),
+                    help="generate only for this generator (repeatable); default all")
     args = ap.parse_args()
     if args.step == "score" and args.device is None:
         import torch

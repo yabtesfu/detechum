@@ -1544,7 +1544,7 @@ Nothing is fitted or chosen here: the detector stays as shipped, and a fix, if o
     * *Frozen for the tag:* `results/eval_v7/calibration.json`, SHA 256
       `0f89abde8cb385461cbb95a992a082c3b9be20e27269551277cbf7aa8f32a068`, normalizer `c1`.
 
-## 16. Changes of eval_plan_v8 (draft, not frozen)
+## 16. Changes of eval_plan_v8 (frozen at the tag)
 
 Open after eval_v7 (results/eval_v7/report.md): since 14 Dec 2026 the README recommends the refit
 (`results/eval_v7/calibration.json`) for student essays. eval_v7 tested it on BAWE, where 1,358 of 1,371 human
@@ -1597,7 +1597,9 @@ student essay calibration on short learner essays.
      * `stackexchange/cooking.stackexchange.com.7z`
        `de98b85f9807a23dfc8c91006f8b59b2149089e94ea9d54676d215ea156a9ac6`
      * `wikinews/enwikinews-latest-pages-articles.xml.bz2`
-       `244b51017405cfab4433b8ddb68d7a20be837d219f2569a7b27224ab11a14a1b` Only hashes, post and page identifiers, counts and scores are published, never text; the reports
+       `244b51017405cfab4433b8ddb68d7a20be837d219f2569a7b27224ab11a14a1b`
+
+     Only hashes, post and page identifiers, counts and scores are published, never text; the reports
      name both sources and their licences.
    * *Before ChatGPT.* Every human text was written before 30 Nov 2022. Stack Exchange: the initial body of a post
      (PostHistory type 2) created from 1 Jan 2018 to 29 Nov 2022, so later edits are not read. Wikinews: articles
@@ -1642,14 +1644,36 @@ student essay calibration on short learner essays.
      nothing else was changed. With it, all 60 AI texts are kept (161 to 682 words; markdown in 28). Both
      calibrations: 0 of 99 human texts labelled AI (2 "Can't tell reliably"), 60 of 60 AI texts labelled AI.
      These texts are kept out of test, so this checks the pipeline only.
+   * *Generation of test moved to a second machine, 23 Dec 2026, before any test score.* By then 24 of the 900
+     texts (8 per generator) had been written on the first machine, with Ollama 0.40.22. The rest are written on a
+     Windows PC with Ollama 0.40.17 on its GPU, with the same digests, seeds and options. Scoring of test runs there
+     on CPU, in fp32 as before. Fresh downloads on 23 Dec matched the pinned digests of Phi 4 mini and Granite 4
+     micro, but `qwen3.5:4b` now names another build, and the registry no longer serves the pinned one
+     (`7f3251fa6878…`), of which no copy is left. `generate` refuses any digest that is not pinned, so no text came
+     from the new build before this note. The reference is therefore Qwen 3.5 4B at the build the tag names on 23
+     Dec, `d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04` (Q4_K_M, thinking off as before),
+     pinned in `eval/general_v8.py` only; eval_v5 to eval_v7 keep theirs. Its texts are no longer the same model
+     as the reference of eval_v5 to eval_v7, so comparisons of Qwen across those evaluations are across builds.
+     The 28 Qwen texts of the old build (20 of dry, 8 of test, which were never scored) are set aside, kept
+     outside git, and written again with the new one; the dry run of Qwen is repeated and its result added below, before test is
+     scored. A `--generator` option limits `generate` to some generators; the seed of each text depends only on
+     its id, so the order changes no text. Each record keeps the digest and Ollama version that wrote it. A fixed
+     seed need not give the same text on other hardware, so texts are identified by the hashes in the AI
+     manifest, not by rerunning.
+   * *Dry run of the new Qwen build, 23 Dec 2026* (results/eval_v8/general_dry/checks.json). The 20 texts were
+     scored on CPU, the other 159 kept their scores of 14 Dec. All 20 are kept (299 to 574 words; markdown in
+     13), so all 60 AI texts are kept (161 to 682 words; markdown in 24). Both calibrations: 0 of 99 human texts
+     labelled AI (2 "Can't tell reliably"), 60 of 60 AI texts labelled AI, as on 14 Dec. No pipeline error. The
+     scores file still holds the 20 scores of the retired texts, which `check` does not read, as it looks scores
+     up by the hashes of the manifest.
    * *Detectors,* both without `--kind`: the refit (`results/eval_v7/calibration.json`, gated) and
      `results/eval_v4/calibration.json` (reported, and read against the same gates).
    * *Gates on test,* two sided 95% Clopper Pearson upper bound of human texts labelled "Likely AI":
      * G1: all human texts, at most 2% (with 1,600 texts it fails at 22);
      * G2: learners (ELL questions), at most 2% (with 600 it fails at 6).
    * *Reported, not gated:* "Likely AI" and "Can't tell reliably" by group, site and length band; learners minus
-     other Stack Exchange writers with a 95% Newcombe interval; AI texts labelled AI by generator, voice and group,
-     each family against the reference on the same prompts and voice; AUROC of AI against human texts.
+     other Stack Exchange writers with a 95% Newcombe interval; AI texts labelled AI by generator and voice, and
+     by group; each family against the reference on the same prompts and voice; AUROC of AI against human texts.
    * *Reading, fixed now.* If the refit passes G1 and G2, the README recommends it for all texts, one file, with
      these counts. If it fails and the eval_v4 file passes, the README keeps eval_v4 for other texts and says why.
      If both fail, the README says verdicts without `--kind` are not supported on such texts, and a fix is a
@@ -1657,3 +1681,44 @@ student essay calibration on short learner essays.
    * *Limits, known now.* Stack Exchange writers' first languages are not recorded: ELL askers are learners by
      the site's purpose, not by a recorded label. Wikinews articles can have several authors. The AI texts come
      from three small local models at 4 bit.
+   * *Generate and screen of test, 14 to 23 Dec 2026, before any test score.* 16 texts (Phi and Granite, 8 each)
+     were written on the first machine and the other 884 on the second, between 23 Dec 02:04 and 16:13 UTC; a
+     restart skips texts already written, and none was written twice. Every record carries a pinned digest.
+     Screening kept 881 (151 to 926 words) and excluded 19, all Phi texts under 150 words (8 to 145). Flags: a
+     preamble in 10 (Phi 7, Granite 3), a word count line in 2 (Qwen 1, Phi 1), cut off by the token budget in 2
+     (Qwen 1, Granite 1). Markdown in 457 of the 900: Qwen 238, Phi 160, Granite 59. Of the 19 excluded, 14 come
+     from prompts of ELL questions, so Phi's rate on the learner group rests on 86 texts; `check` reports the
+     exclusions by generator, voice and group.
+   * *Pairs with the reference.* A family is compared with Qwen on the pairs of the same prompt and voice in
+     which both texts are kept, so a pair with an excluded text leaves both sides (Phi: 140 plain and 141 second
+     language pairs). As in eval_v7, the refit's labels are read on the discordant pairs: "lower than the
+     reference" if the 95% interval of the share in which only the reference is labelled AI lies above one half,
+     "higher" if it lies below, otherwise "no difference shown".
+   * *Pipeline error found at screening of test, 23 Dec 2026, before any test score.* On Windows, Python writes
+     each line end of a text file as CR LF, so the manifests, `checks.json` and the scores appended on the second
+     machine were not the bytes the same rows give on macOS and Linux, and their hashes would not be
+     reproducible there. `write` in `eval/bawe_v7.py`, the score appender in `eval/learner_calib_v6.py`, and the
+     writers of `records.jsonl` and `checks.json` in `eval/general_v8.py` now write `\n` and UTF-8; on macOS and
+     Linux this changes no byte, so the files of eval_v6 and eval_v7 are unchanged. A `.gitattributes` keeps git
+     from converting the line ends of manifests and results on a clone with `core.autocrlf` set. The two AI manifests were written again by `screen` and the dry
+     `checks.json` by `check`, and the CR were removed from the 20 score lines appended on 23 Dec (JSON lines hold
+     no raw CR, so nothing else changed). The AI texts and the `records.jsonl` files written on the second
+     machine, under data/external/ and outside git, keep CR LF; they are read with universal newlines, so their
+     hashes, cleaning and scores are the same as with LF.
+   * *Rule of §14, item 5.* G1 and G2 compare an upper bound with a fixed 2%, not one detector with another, so
+     each can fail: on test, 22 human texts labelled AI fail G1 and 6 learner texts fail G2.
+   * *Power, stated before the tag, 23 Dec 2026 (review).* Both calibrations target a false positive rate of 1%,
+     and G2 passes only with at most 5 of 600 (0.83%). If each text is labelled AI independently at a true rate
+     of 0.5%, 0.75%, 1% or 1.25%, G1 passes with probability 100%, 99%, 91% or 64% and G2 with 92%, 70%, 45% or
+     24%. The gates are kept as written on 14 Dec: they ask for evidence that the rate on learners is low, so a
+     failed G2 reads as "not shown to be at most 2%", not as a rate above the target.
+   * *Order.* `select`, the dry run, `generate` and `screen` of test, which read no score. The hashes below are
+     written into `FROZEN` in `eval/general_v8.py`, and the maintainer tags `eval_plan_v8`. Test is scored and
+     checked once after the tag (`eval/general_v8.py score --set test`, then `check --set test`, from
+     PowerShell or a shell whose `tar` is bsdtar); the script refuses unless the tag exists, the frozen files
+     match and eval/ and src/ equal the tag, and `checks.json` records the commits of HEAD and the tag.
+   * *Frozen for the tag,* SHA 256: eval/manifests_v8/test.jsonl
+     `fded490a72b9cd255d44ba2461e3e466d69c5a86fc3fb6e530ffc266dc07fa6d`, eval/manifests_v8/ai_test.jsonl
+     `40152460a8e3361201c39cd51cfedea0dfaf4376d7eaec20fcded9962d684e86`, results/eval_v7/calibration.json
+     `0f89abde8cb385461cbb95a992a082c3b9be20e27269551277cbf7aa8f32a068`, and results/eval_v4/calibration.json
+     `a759d2f549f4937904245d46717e420c007dfacd053d74b2752dcc8fd639ba68`, as the reading falls back on it.

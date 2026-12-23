@@ -98,16 +98,19 @@ MARKDOWN = re.compile(r"^\s*#|\*\*|^\s*[-*] ", re.M)
 
 
 def load(path) -> dict:
-    return {json.loads(line)["sha256"]: json.loads(line) for line in Path(path).read_text().splitlines()}
+    return {json.loads(line)["sha256"]: json.loads(line)
+            for line in Path(path).read_text(encoding="utf-8").splitlines()}
 
 
 def jsonl(path) -> list:
-    return [json.loads(line) for line in Path(path).read_text().splitlines()]
+    return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
 
 
 def write(path: Path, rows: list) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in rows))
+    # newline="\n" keeps the bytes, and so the hashes, the same on Windows as on macOS and Linux
+    path.write_text("".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in rows),
+                    encoding="utf-8", newline="\n")
 
 
 def l1_group(l1: str) -> str:
