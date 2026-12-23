@@ -1722,3 +1722,7 @@ student essay calibration on short learner essays.
      `40152460a8e3361201c39cd51cfedea0dfaf4376d7eaec20fcded9962d684e86`, results/eval_v7/calibration.json
      `0f89abde8cb385461cbb95a992a082c3b9be20e27269551277cbf7aa8f32a068`, and results/eval_v4/calibration.json
      `a759d2f549f4937904245d46717e420c007dfacd053d74b2752dcc8fd639ba68`, as the reading falls back on it.
+   * *A first tag, made by mistake on 23 Dec 2026.* `eval_plan_v8` was first pushed on `d290a69`, the `main` of
+     before this plan was merged, which holds none of this item; `FROZEN` is empty there, so the script would have
+     refused to score test, and nothing was scored. That tag was deleted and made again on the merge commit of
+     this plan, before any test score.
