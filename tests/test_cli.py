@@ -1,12 +1,16 @@
+import io
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
 from detechum.calibration import fit_calibrator
 from detechum.conformal import fit_conformal
-from detechum.cli import AI_EDITED_NOTE, CAVEAT, SENTENCE_CAVEAT, _load_scorer, analyse, render_text, select_kind
+from detechum.cli import (AI_EDITED_NOTE, CAVEAT, SENTENCE_CAVEAT, _load_scorer, analyse, read_input, render_text,
+                          select_kind)
 from detechum.models import GPTTRACE
 from detechum.normalize import NORMALIZER_VERSION
 from detechum.verdict import Verdict
@@ -298,6 +302,30 @@ class SentenceEffectsTest(unittest.TestCase):
         result = analyse(MARKED_TEXT, MarkerScorer(-2.0), None)
         self.assertIsNone(result["sentences"]["strongest"][0]["p_ai_without"])
         self.assertIn("Without it: raw score -2.00\n", render_text(result))
+
+
+class ReadInputTest(unittest.TestCase):
+    """Notepad and Windows PowerShell save UTF 8 with a byte order mark; it must not read as hidden text."""
+
+    def read_bytes(self, data: bytes) -> str:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "essay.txt"
+            path.write_bytes(data)
+            return read_input(str(path))
+
+    def test_a_leading_byte_order_mark_is_dropped_and_not_reported(self):
+        text = self.read_bytes("﻿My essay, café.".encode("utf-8"))
+        self.assertEqual(text, "My essay, café.")
+        result = analyse(text, FakeScorer(0.0), None, explain=False)
+        self.assertEqual(result["normalization"], [])
+
+    def test_a_byte_order_mark_inside_the_text_is_kept(self):
+        self.assertEqual(self.read_bytes("A﻿B".encode("utf-8")), "A﻿B")
+
+    def test_standard_input_is_read_as_utf8(self):
+        stdin = type("Stdin", (), {"buffer": io.BytesIO("﻿café".encode("utf-8"))})()
+        with mock.patch.object(sys, "stdin", stdin):
+            self.assertEqual(read_input("-"), "café")
 
 
 if __name__ == "__main__":

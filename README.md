@@ -75,8 +75,14 @@ comes from Detechum's own report code applied to the essay's saved score
 ## Quick start
 
 You need Python 3.12 or newer, [uv](https://docs.astral.sh/uv/) and about 4.1 GB of disk space for the
-model. Detechum was developed on Apple silicon; continuous integration runs the model free tests on Linux with
-Python 3.12, 3.13 and 3.14.
+model. Detechum was developed on Apple silicon and Windows; continuous integration runs the model free tests on
+Linux and Windows with Python 3.12, 3.13 and 3.14. The commands below are for macOS and Linux. On Windows, in
+PowerShell, write `.venv\Scripts\` where they say `.venv/bin/`, for example:
+
+```powershell
+uv pip install --python .venv\Scripts\python.exe -e ".[models]"
+.venv\Scripts\detechum.exe score essay.txt --calibration results/eval_v7/calibration.json --kind student_essay
+```
 
 ```bash
 git clone https://github.com/yabtesfu/detechum.git
@@ -115,7 +121,7 @@ models.
 | `-` as the file name | Read the text from standard input |
 | `--json` | Print the full result as JSON, including the model revision and weights digest |
 | `--no-explain` | Skip the sentence analysis, which costs one scorer pass per sentence |
-| `--device` | Choose the torch device; by default Apple GPU (`mps`), then `cuda`, then `cpu` |
+| `--device` | Choose the torch device; by default Apple GPU (`mps`), then `cuda`, then `cpu`. The model needs about 4.1 GB of memory, so use `--device cpu` on a smaller GPU |
 | `--models` | Folder that holds the model files (default `data/external/models`) |
 | no `--calibration` | Print the raw score only, with no probability and no verdict |
 

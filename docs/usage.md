@@ -13,6 +13,12 @@ uv pip install --python .venv/bin/python -e ".[models]"
 .venv/bin/python -m unittest discover -s tests
 ```
 
+On Windows, in PowerShell, write `.venv\Scripts\` where this guide says `.venv/bin/`
+(`.venv\Scripts\python.exe`, `.venv\Scripts\detechum.exe`, `.venv\Scripts\detechum-ui.exe`). Run the scripts in
+`eval/` as `.venv\Scripts\python.exe -X utf8 eval\...`: some of them read and write text in the system's default
+encoding, which is UTF 8 on macOS and Linux but not on Windows. `detechum score` and the web interface do not
+need it. PyTorch from PyPI runs on the CPU on Windows; for an NVIDIA GPU, install a CUDA build of PyTorch first.
+
 The core package requires NumPy and SciPy.
 The `models` extra adds PyTorch and Transformers for the scorers in `src/detechum/scorers` and the
 experiments in `eval/`.
@@ -38,8 +44,10 @@ whole interval lies on one side of the threshold and the calibration texts of si
 other class. Otherwise the verdict is "Can't tell reliably". It then removes each sentence in
 turn, scores the rest again, and lists the sentences whose removal lowers the score most. Use `-` as the
 file name to read standard input, `--json` for the full result and `--no-explain` to skip the sentence
-analysis, which needs one scorer pass per sentence. Without `--calibration` it prints the raw score and no
-verdict. `--kind student_essay` compares the text only with the student essays of the calibration; the
+analysis, which needs one scorer pass per sentence. The file is read as UTF 8; a byte order mark at its start,
+which Notepad and Windows PowerShell often write, is dropped and not reported as an invisible character. The
+model takes about 4.1 GB of memory, so on a GPU with less, use `--device cpu`. Without `--calibration` it prints
+the raw score and no verdict. `--kind student_essay` compares the text only with the student essays of the calibration; the
 command does not check that the text is one.
 
 Before it loads the model, the command checks every file in the model folder against the size and SHA 256

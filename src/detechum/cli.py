@@ -246,6 +246,19 @@ def _load_scorer(models: Path, device: str | None):
     return GPTTraceScorer(snapshot, device, typography=False), GPTTRACE.record()
 
 
+def read_input(name: str) -> str:
+    """Return the text of a UTF 8 file, or of standard input for "-".
+
+    A byte order mark at the start, which Notepad and Windows PowerShell often write, marks the encoding and is
+    not part of the text. It is dropped here, so that the normalizer does not report it as an invisible
+    character. One further on in the text is kept and reported.
+    """
+    if name == "-":
+        stream = getattr(sys.stdin, "buffer", None)
+        return stream.read().decode("utf-8-sig") if stream else sys.stdin.read().removeprefix("﻿")
+    return Path(name).read_text(encoding="utf-8-sig")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="detechum")
     score = parser.add_subparsers(dest="command", required=True).add_parser(
@@ -260,8 +273,8 @@ def main(argv: list[str] | None = None) -> int:
     score.add_argument("--no-explain", action="store_true", help="skip the sentence analysis, which is slower")
     args = parser.parse_args(argv)
 
-    text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
-    calibration = json.loads(args.calibration.read_text()) if args.calibration else None
+    text = read_input(args.file)
+    calibration = json.loads(args.calibration.read_text(encoding="utf-8")) if args.calibration else None
     if args.kind and calibration is None:
         raise SystemExit("--kind needs --calibration")
     try:
@@ -273,6 +286,10 @@ def main(argv: list[str] | None = None) -> int:
         result = analyse(text, scorer, calibration, explain=not args.no_explain, model=model)
     except ValueError as exc:
         raise SystemExit(str(exc))
+    if hasattr(sys.stdout, "reconfigure"):
+        # On Windows, output redirected to a file is written in the ANSI code page, which cannot hold every
+        # character of the sentences the report quotes from the input.
+        sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(result, indent=1) if args.json else render_text(result))
     return 0
 
