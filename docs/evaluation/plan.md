@@ -564,6 +564,16 @@ from the reference Qwen is shown. Under §15 item 8 the detector is kept.
 (`16e82d7`), merged after the tag by mistake. The refit was run on 9 Dec with that code present in the working
 tree, and the scoring and checks do not import it, so no result depends on it. The tag was not moved.
 
+### eval_v8 (26 Dec 2026)
+
+Run once on test at the tag eval_plan_v8 (`eval/general_v8.py score --set test` and `check --set test`, from
+`5806ecb`, on CPU; [report](../../results/eval_v8/report.md)). The general calibration of the eval_v7 refit
+passed both gates: human texts labelled as AI 3 of 1,600 (upper bound 0.55%, G1), ELL questions 2 of 600 (upper
+bound 1.20%, G2). eval_v4 gave the same verdict to every human text. AI texts labelled as AI: 881 of 881, against
+880 for eval_v4; for Phi and Granite no difference from the reference Qwen is shown. Under §16 item 2 the README
+recommends the eval_v7 file for all texts. The first scoring process was stopped by a shutdown while it read
+the sources, before any text was scored; it was started again from the same commit.
+
 ## 10. Changes of eval_plan_v2 (frozen at the tag eval_plan_v2 on 23 Nov 2026)
 
 Reason: after eval_v1, an AI written personal essay of 182 words was scored with the eval_v1 calibration. Its
