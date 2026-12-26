@@ -7,11 +7,12 @@ No model is loaded and nothing is scored. Every number comes from a committed re
 
 * screenshots/score-cant-tell.svg: `detechum score` output for one AI essay of the eval_v5 test split. The saved
   GPTTrace score of that essay (results/eval_v5/test/scores.jsonl) is passed through `detechum.cli.analyse`
-  and `render_text` with the shipped student essay calibration, the way the eval scripts replay saved scores
-  (eval/compare_v2_calib_fixed.py). The essay text is not used or shown.
-* charts/learner-checks-*.svg: results/eval_v3/metrics.json, results/eval_v4/shipped_on_test.json and
-  results/eval_v5/test_checks.json.
-* charts/ai-essays-v5-*.svg: results/eval_v5/test_checks.json.
+  and `render_text` with the student essay calibration of the recommended file, results/eval_v7/calibration.json,
+  the way the eval scripts replay saved scores (eval/compare_v2_calib_fixed.py). The essay text is not used or
+  shown.
+* charts/learner-checks-*.svg: results/eval_v3/metrics.json, results/eval_v4/shipped_on_test.json,
+  results/eval_v5/test_checks.json, results/eval_v7/test/checks.json and results/eval_v8/general_test/checks.json.
+* charts/ai-texts-*.svg: results/eval_v7/test/checks.json and results/eval_v8/general_test/checks.json.
 * diagrams/pipeline-*.svg: the steps of `detechum.cli.main` and `analyse`, in the order they run.
 
 branding/logo.png is the original logo and is never changed. branding/logo-header.png is cropped from it.
@@ -48,11 +49,11 @@ LOGO_BACKGROUND = "#03060d"  # sampled from the corners of branding/logo.png
 
 
 def load(path: str):
-    return json.loads((ROOT / path).read_text())
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
 def jsonl(path: str) -> list[dict]:
-    return [json.loads(line) for line in (ROOT / path).read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in (ROOT / path).read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def text(x, y, s, size=13, fill="#000", weight=400, anchor="start", family=SANS, extra=""):
@@ -81,7 +82,8 @@ def eyebrow(x, y, label, t):
 
 DEMO_ESSAY = "75448d5ddf6e"  # first 12 hex digits of the sha256 in eval/manifests_v5/test.jsonl
 DEMO_COMMAND = ["$ detechum score essay.txt --kind student_essay --no-explain \\",
-                "    --calibration results/eval_v5/calibration.json"]
+                "    --calibration results/eval_v7/calibration.json"]
+DEMO_CALIBRATION = "results/eval_v7/calibration.json"
 
 
 def demo_output() -> str:
@@ -102,7 +104,7 @@ def demo_output() -> str:
 
         # The verdict depends on the word count and the score only, so placeholder words of the right count
         # stand in for the essay.
-    calibration = select_kind(load("results/eval_v5/calibration.json"), "student_essay")
+    calibration = select_kind(load(DEMO_CALIBRATION), "student_essay")
     result = analyse(" ".join(["w"] * row["length_words"]), SavedScore(), calibration, explain=False,
                      model=GPTTRACE.record())
     return render_text(result)
@@ -284,9 +286,18 @@ def ci_row(label, stat, reference=None):
             "reference": reference["rate"] if reference else None}
 
 
+def pooled(stats: list[dict]) -> dict:
+    """One rate over several disjoint groups, with its 95% Clopper Pearson interval."""
+    from detechum.stats import clopper_pearson
+
+    k, n = sum(s["k"] for s in stats), sum(s["n"] for s in stats)
+    return {"k": k, "n": n, "rate": k / n, "ci95": list(clopper_pearson(k, n))}
+
+
 def learner_chart(t) -> str:
     v3, v4, v5 = (load("results/eval_v3/metrics.json"), load("results/eval_v4/shipped_on_test.json"),
                   load("results/eval_v5/test_checks.json"))
+    v7, v8 = load("results/eval_v7/test/checks.json")["human"], load("results/eval_v8/general_test/checks.json")["human"]
     groups = [
         ("eval_v3 · ICNALE, learners in Asia", [
             ci_row("All learners", v3["m3"]["nonnative"]),
@@ -296,33 +307,49 @@ def learner_chart(t) -> str:
             ci_row("Chinese first language", v4["groups"]["l1/Chinese"] | {"k": v4["groups"]["l1/Chinese"]["likely_ai"]})]),
         ("eval_v5 · TECCL, Chinese learners", [
             ci_row("All learners", v5["teccl"]["likely_ai"]["candidate"])]),
+        ("eval_v7 · BAWE, non-native students", [
+            ci_row("All non-native students", v7["nonnative"]["likely_ai"]["refit"]),
+            ci_row("Chinese first language", v7["nonnative_by"]["l1_group"]["Chinese"]["likely_ai"]["refit"])]),
+        ("eval_v8 · English Language Learners questions", [
+            ci_row("All learners", v8["by_group"]["learners"]["likely_ai"]["refit"])]),
     ]
     return interval_chart(
-        t, "Learner essays labelled Likely AI",
+        t, "Learner texts labelled Likely AI",
         "Human texts by English learners, each test split scored once, with 95% Clopper Pearson intervals",
         groups, 0.045, [0, 0.01, 0.02, 0.03, 0.04],
         ["Sources: results/eval_v3/metrics.json, results/eval_v4/shipped_on_test.json,",
-         "         results/eval_v5/test_checks.json"],
+         "         results/eval_v5/test_checks.json, results/eval_v7/test/checks.json,",
+         "         results/eval_v8/general_test/checks.json"],
         gate=(0.02, "Learner gate: upper bound at most 2%"))
 
 
 def ai_chart(t) -> str:
-    ai = load("results/eval_v5/test_checks.json")["ai"]
-    pair = lambda s: (s["candidate"], s["eval_v4"])
-    rows = [("All AI essays", pair(ai["likely_ai"])),
-            ("Plain voice", pair(ai["by"]["voice"]["plain"])),
-            ("Voice of a Chinese learner", pair(ai["by"]["voice"]["learner"])),
-            ("Qwen 3.5 4B", pair(ai["by"]["generator"]["qwen3.5-4b"])),
-            ("Gemma 4 E4B", pair(ai["by"]["generator"]["gemma4-e4b-it-qat"]))]
-    groups = [(None, [ci_row(label, shipped, before) for label, (shipped, before) in rows[:3]]),
-              ("By generator", [ci_row(label, shipped, before) for label, (shipped, before) in rows[3:]])]
+    """AI texts caught by the recommended file (eval_v7) and by the file it replaced, on the two tests of it."""
+    v7, v8 = load("results/eval_v7/test/checks.json")["ai"], load("results/eval_v8/general_test/checks.json")["ai"]
+
+    def rows(groups, before):
+        voices = [(label, groups[key]["likely_ai"]) for label, key in groups["_voices"]]
+        both = [(name, pooled([s[name] for _, s in voices])) for name in ("refit", before)]
+        return [ci_row(groups["_all"], both[0][1], both[1][1])] + [
+            ci_row(label, s["refit"], s[before]) for label, s in voices]
+
+    essays = dict(v7["by_voice"], _all="All AI essays",
+                  _voices=[("Plain voice", "plain"), ("Voice of a learner", "learner")])
+    other = {voice: {"likely_ai": {d: pooled([v8["by_generator_and_voice"][f"{g} / {voice}"]["likely_ai"][d]
+                                              for g in v8["by_generator"]]) for d in ("refit", "eval_v4")}}
+             for voice in ("plain", "second_language")}
+    other |= {"_all": "All AI texts", "_voices": [("Plain voice", "plain"), ("Second language voice", "second_language")]}
+    groups = [("eval_v7 · BAWE assignment prompts, --kind student_essay", rows(essays, "eval_v5")),
+              ("eval_v8 · Stack Exchange and Wikinews titles, no --kind", rows(other, "eval_v4"))]
     return interval_chart(
-        t, "AI essays labelled Likely AI",
-        "Version 5 test: 833 essays written for it by two small local models, 95% intervals",
-        groups, 1.0, [0.85, 0.9, 0.95, 1.0],
-        ["Source: results/eval_v5/test_checks.json"], reference=True, x_min=0.85,
-        legend=[("filled", "Shipped student essay detector (eval_v5)"), ("hollow", "Previous detector (eval_v4)")],
-        value_header="Shipped: caught / texts")
+        t, "AI texts labelled Likely AI",
+        "Texts written for each test by three small local models, with 95% Clopper Pearson intervals",
+        groups, 1.0, [0.95, 0.975, 1.0],
+        ["Sources: results/eval_v7/test/checks.json, results/eval_v8/general_test/checks.json"],
+        reference=True, x_min=0.95,
+        legend=[("filled", "Recommended file (eval_v7)"),
+                ("hollow", "File before it: eval_v5 for essays, eval_v4 for other texts")],
+        value_header="eval_v7: caught / texts")
 
 
 # Badges ----------------------------------------------------------------------------------------------
@@ -376,10 +403,10 @@ def main():
     for mode, theme in THEMES.items():
         files[f"diagrams/pipeline-{mode}.svg"] = pipeline_svg(theme)
         files[f"charts/learner-checks-{mode}.svg"] = learner_chart(theme)
-        files[f"charts/ai-essays-v5-{mode}.svg"] = ai_chart(theme)
+        files[f"charts/ai-texts-{mode}.svg"] = ai_chart(theme)
     for name, content in files.items():
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
-        (OUT / name).write_text(content)
+        (OUT / name).write_text(content, encoding="utf-8", newline="\n")
         print(f"wrote docs/assets/{name}")
     if args.logo:
         build_logo()

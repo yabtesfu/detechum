@@ -1357,7 +1357,8 @@ Nothing is fitted or chosen here: the detector stays as shipped, and a fix, if o
 1. **Data checked on 8 Dec 2026.** PELIC, TECCL, ELLIPSE and ICNALE were scored in earlier plans; CLC FCE results
    wait for Cambridge's consent (§14, item 2); ICLE v3 is paid and its free release has no date; EFCAMDAT needs an
    academic affiliation; SCoCESLE stays rejected (§14, item 2); PERSUADE is left out (§9, ASAP 2.0). Only BAWE
-   gives fresh human learner text.
+   gives fresh human learner text. On 26 Dec 2026 the ICLE page still said that the free release of ICLE v3,
+   planned for 15 Sep 2026, was delayed, with no new date; access must still be ordered.
 2. **Human texts: BAWE.**
    * *Source.* British Academic Written English corpus (Nesi and Gardner), downloaded on 8 Dec 2026 with the
      owner's approval from the Oxford LLDS (item 20.500.14106/2539), file `2539.zip`, SHA 256
