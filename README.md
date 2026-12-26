@@ -95,15 +95,19 @@ into `data/external/models` and checks every file against its SHA 256. An interr
 it stopped. `detechum score` never downloads anything: if a model file is missing or changed, it stops
 without a score.
 
-Score a text with the calibration that matches it:
+Score a text with the recommended calibration, `results/eval_v7/calibration.json`, one file for all texts:
 
 ```bash
 # A student essay, compared only with the student essays of the calibration
 .venv/bin/detechum score essay.txt --calibration results/eval_v7/calibration.json --kind student_essay
 
 # Any other English text
-.venv/bin/detechum score text.txt --calibration results/eval_v4/calibration.json
+.venv/bin/detechum score text.txt --calibration results/eval_v7/calibration.json
 ```
+
+On fresh text written before 30 November 2022 ([version 8](results/eval_v8/report.md)), the second command labelled
+3 of 1,600 human texts as AI (2 of 600 questions by English learners) and caught all 881 AI texts of three small
+models.
 
 | Option | Effect |
 |---|---|
@@ -187,6 +191,7 @@ Detechum's results come from preregistered evaluations. Each can fail, and some 
 | [v5](results/eval_v5/report.md) | A student essay detector for release (TECCL) | Ships indentation removal with the version 2 student essay calibration. 0 of 2,539 Chinese learner texts labelled AI, 803 of 833 AI essays caught. Corrected on 8 Dec 2026: the gain comes from a stricter cutoff, not a better separation. |
 | [v7](results/eval_v7/report.md) | Long academic writing of non-native students (BAWE) and two new generators | Ships a student essay calibration refitted on the scores the tool computes now. 0 of 454 texts by non-native students labelled AI (0 of 181 Chinese), 1 of 917 by native students; 887 of 900 AI essays caught, and Phi and Granite no less often than the reference Qwen. |
 | [v6](results/eval_v6/report.md) | Remaining score overlap and learner groups | Of the 30 learner voice AI essays missed on calib, 15 score no higher than the highest learner essay of their length band; the other 15 are lost to the conservative cutoff (in sample). PELIC by first language: 3 of 3,447 labelled AI (texts already seen). One further check is held until its data licence allows publication. |
+| [v8](results/eval_v8/report.md) | The general calibration (without `--kind`) on fresh text: learner questions, Stack Exchange posts, Wikinews | Recommends the eval_v7 file for all texts. 3 of 1,600 human texts labelled AI (2 of 600 by English learners, up to 1.20%), the same verdicts as eval_v4 on every human text; 881 of 881 AI texts caught. |
 
 ### Two results in figures
 

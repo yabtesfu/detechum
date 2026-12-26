@@ -8,7 +8,15 @@ in [plan.md](plan.md).
   `--kind student_essay` 4,197 human and 2,187 AI essays ([report](../../results/eval_v2/report.md)). P(AI)
   assumes that mix of texts. It was refitted on the same texts after the layout fix below
   (`results/eval_v4/calibration.json`); `results/eval_v2/calibration.json` belongs to the detector before it.
-* For student essays, use `results/eval_v7/calibration.json` with `--kind student_essay`. It is the
+* Since 26 Dec 2026, use `results/eval_v7/calibration.json` for all texts: with `--kind student_essay` for
+  student essays, without `--kind` for other English text. On 1,600 fresh human texts written before 30 Nov
+  2022 ([report](../../results/eval_v8/report.md)), its general calibration labelled 3 as AI (0.19%, up to
+  0.55%): 2 of 600 questions on English Language Learners (up to 1.20%), 1 of 600 posts on Travel, The Workplace
+  and Seasoned Advice, 0 of 400 Wikinews articles. It caught all 881 AI texts of three small models in a plain
+  and a second language voice. eval_v4, the general file before it, gave the same verdict to every human text
+  and missed one AI text. The texts labelled AI are short questions; long learner texts, other kinds of text
+  and larger or commercial models were not tested.
+* For student essays, `results/eval_v7/calibration.json` with `--kind student_essay` is the
   calibration of eval_v2 fitted again on the calib scores the tool computes now (layout fix and C1), with its
   student essay cutoff chosen on calib so that it labels no more learner texts as AI than the file before it
   ([plan §15, item 12](plan.md)). On 1,371 BAWE texts never seen ([report](../../results/eval_v7/report.md)) it
@@ -16,7 +24,7 @@ in [plan.md](plan.md).
   students, and caught 887 of 900 AI essays of three small models (98.6%). Against the file before it, it caught
   14 more AI essays, labelled 1 more native text as AI and gave "Can't tell reliably" to 19 human texts instead
   of 9. BAWE texts are long assignments: the scorer read only their beginning. Its general calibration (without
-  `--kind`) was not tested; keep `results/eval_v4/calibration.json` for other texts.
+  `--kind`) was tested in eval_v8, above.
 * On short learner essays already seen (TECCL and PELIC test, [report](../../results/eval_v8/refit_seen.md)), the
   refit labels no learner text as AI (0 of 2,539 and 0 of 3,447; the file before it 0 and 3), but it declines a
   verdict more often: "Can't tell reliably" for 1.7% of TECCL and 3.7% of PELIC texts, against 0.7% and 1.9%. It
@@ -32,7 +40,7 @@ in [plan.md](plan.md).
   On fresh texts never seen ([report](../../results/eval_v5/report.md)) it labelled 0 of 2,539 essays by Chinese
   learners as AI, against 1 for eval_v4, and caught 803 of 833 AI essays (96.4%) against 815 (97.8%). All
   30 essays it missed were written by AI in the voice of a Chinese learner of English. Without `--kind`,
-  keep `results/eval_v4/calibration.json`: the general calibration of the eval_v5 file was not tested. The
+  `results/eval_v4/calibration.json` was used then: the general calibration of the eval_v5 file was not tested. The
   tool now warns when a calibration file does not record its normalizer, as this one does not.
 * The test results below were measured before the layout fix. Rescored with the fix and the refit (texts
   already seen, [report](../../results/eval_v4/report.md)), AI student essays labelled as AI go from 88.3% to
