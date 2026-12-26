@@ -11,7 +11,7 @@ from detechum_ui.demo import PRESETS, StandInScorer
 from detechum_ui.service import MAX_CHARS, Service, ServiceError, Settings, calibration_warnings
 
 ROOT = Path(__file__).resolve().parents[1]
-CALIBRATION = ROOT / "results" / "eval_v5" / "calibration.json"
+CALIBRATION = ROOT / "results" / "eval_v7" / "calibration.json"
 SCORER_NAME = json.loads(CALIBRATION.read_text())["scorer"]
 ESSAY = " ".join(f"Sentence number {i} says something plain about the town library." for i in range(1, 24))  # 230 words
 

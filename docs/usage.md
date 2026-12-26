@@ -63,8 +63,10 @@ uv pip install --python .venv/bin/python -e ".[ui,models]"
 
 The server listens on 127.0.0.1 only, so a pasted text never leaves the computer, and it refuses requests
 that come from other web pages. The text is not saved. The model loads on the first check, not at start.
-By default a text is compared with the student essays of `results/eval_v5/calibration.json`; `--calibration`
-and `--kind` choose another default, and the Settings page lists every `results/*/calibration.json`.
+By default a text is compared with the student essays of `results/eval_v7/calibration.json`. For other English
+text, choose "All texts in the file" under "Compare with" on the Settings page: that is the general calibration of the same file,
+tested on fresh text in [eval_v8](../results/eval_v8/report.md). `--calibration` and `--kind` choose another
+default, and the Settings page lists every `results/*/calibration.json`.
 `--models` and `--device` work as they do for `detechum score`.
 
 `detechum-ui --demo` runs the interface without the model or its dependencies. Scores are stand ins chosen

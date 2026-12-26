@@ -9,7 +9,7 @@ import sys
 import webbrowser
 from pathlib import Path
 
-DEFAULT_CALIBRATION = Path("results/eval_v5/calibration.json")
+DEFAULT_CALIBRATION = Path("results/eval_v7/calibration.json")
 DEFAULT_KIND = "student_essay"
 HOST = "127.0.0.1"
 

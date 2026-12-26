@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T06:05:21+00:00",
+  "title": "Design System: Detechum",
+  "extensions": {
+    "colorMeta": {
+      "desk": {
+        "role": "neutral",
+        "displayName": "Night Desk",
+        "canonical": "#0b1014",
+        "cssVar": "--color-desk",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222528",
+          "#3e4346",
+          "#5c6267",
+          "#7d8388",
+          "#a1a6aa",
+          "#c6cacd",
+          "#eceff1"
+        ]
+      },
+      "desk-dot": {
+        "role": "neutral",
+        "displayName": "Desk Dot",
+        "canonical": "#16222b",
+        "cssVar": "--color-desk-dot",
+        "tonalRamp": [
+          "#080c0f",
+          "#1f262b",
+          "#3a434b",
+          "#57636d",
+          "#77848f",
+          "#9ca7af",
+          "#c2cad1",
+          "#e9eff4"
+        ]
+      },
+      "desk-ink": {
+        "role": "neutral",
+        "displayName": "Desk Ink",
+        "canonical": "#e6ecef",
+        "cssVar": "--color-desk-ink",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#3f4344",
+          "#5d6264",
+          "#7e8386",
+          "#a2a6a8",
+          "#c6cacb",
+          "#eceff0"
+        ]
+      },
+      "desk-muted": {
+        "role": "neutral",
+        "displayName": "Desk Muted",
+        "canonical": "#a2afb8",
+        "cssVar": "--color-desk-muted",
+        "tonalRamp": [
+          "#080c0e",
+          "#20262a",
+          "#3b4349",
+          "#58636a",
+          "#79848c",
+          "#9da7ad",
+          "#c3cad0",
+          "#eaeff3"
+        ]
+      },
+      "desk-faint": {
+        "role": "neutral",
+        "displayName": "Desk Faint",
+        "canonical": "#1a2731",
+        "cssVar": "--color-desk-faint",
+        "tonalRamp": [
+          "#080c0f",
+          "#1f262c",
+          "#39434c",
+          "#56636e",
+          "#768490",
+          "#9ba7b0",
+          "#c1cbd2",
+          "#e9eff5"
+        ]
+      },
+      "focus-desk": {
+        "role": "primary",
+        "displayName": "Bright Logo Cyan",
+        "canonical": "#4fd0e4",
+        "cssVar": "--color-focus-desk",
+        "tonalRamp": [
+          "#001015",
+          "#002d36",
+          "#004d5a",
+          "#007081",
+          "#0293a4",
+          "#5eb4c2",
+          "#97d5e0",
+          "#ccf8ff"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Window Cream",
+        "canonical": "#f4f1e6",
+        "cssVar": "--color-card",
+        "dark": "#151b20",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262520",
+          "#44423b",
+          "#646159",
+          "#858279",
+          "#a7a59d",
+          "#cbc9c3",
+          "#f0eeea"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field Cream",
+        "canonical": "#fffdf6",
+        "cssVar": "--color-field",
+        "dark": "#0f1418",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a6a5a0",
+          "#cac9c5",
+          "#efeeec"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ebe6d6",
+        "cssVar": "--color-paper",
+        "dark": "#1c2329",
+        "tonalRamp": [
+          "#0c0b07",
+          "#27251e",
+          "#454238",
+          "#656155",
+          "#868275",
+          "#a8a59a",
+          "#ccc9c0",
+          "#f0eee8"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper 2",
+        "canonical": "#e2dccb",
+        "cssVar": "--color-paper-2",
+        "dark": "#232c33",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27251e",
+          "#454237",
+          "#666153",
+          "#878274",
+          "#a9a599",
+          "#ccc9bf",
+          "#f1eee7"
+        ]
+      },
+      "bevel-hi": {
+        "role": "neutral",
+        "displayName": "Bevel Light",
+        "canonical": "#fffdf6",
+        "cssVar": "--color-bevel-hi",
+        "dark": "#2b353e",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a6a5a0",
+          "#cac9c5",
+          "#efeeec"
+        ]
+      },
+      "bevel-lo": {
+        "role": "neutral",
+        "displayName": "Bevel Shade",
+        "canonical": "#bfb8a0",
+        "cssVar": "--color-bevel-lo",
+        "dark": "#05080b",
+        "tonalRamp": [
+          "#0d0b05",
+          "#28251a",
+          "#464233",
+          "#67614d",
+          "#88826e",
+          "#aaa594",
+          "#cdc9bb",
+          "#f1eee5"
+        ]
+      },
+      "hard": {
+        "role": "neutral",
+        "displayName": "Hard Line",
+        "canonical": "#05080b",
+        "cssVar": "--color-hard",
+        "dark": "#020405",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4246",
+          "#5d6266",
+          "#7e8387",
+          "#a1a6a9",
+          "#c6cacc",
+          "#eceff1"
+        ]
+      },
+      "bar": {
+        "role": "primary",
+        "displayName": "Active Title Bar",
+        "canonical": "#0a6b80",
+        "cssVar": "--color-bar",
+        "dark": "#4fd0e4",
+        "tonalRamp": [
+          "#000e15",
+          "#002a35",
+          "#0b4a58",
+          "#1e6c7f",
+          "#458ea2",
+          "#77afc0",
+          "#a6d1df",
+          "#d6f5fe"
+        ]
+      },
+      "bar-ink": {
+        "role": "neutral",
+        "displayName": "Title Bar Ink",
+        "canonical": "#f5fbfc",
+        "cssVar": "--color-bar-ink",
+        "dark": "#04232a",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232626",
+          "#3f4343",
+          "#5e6263",
+          "#7e8384",
+          "#a2a6a7",
+          "#c6caca",
+          "#ecefef"
+        ]
+      },
+      "bar-off": {
+        "role": "neutral",
+        "displayName": "Inactive Bar",
+        "canonical": "#d6d0bd",
+        "cssVar": "--color-bar-off",
+        "dark": "#2a333a",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464236",
+          "#666152",
+          "#878272",
+          "#a9a597",
+          "#ccc9be",
+          "#f1eee7"
+        ]
+      },
+      "bar-off-ink": {
+        "role": "neutral",
+        "displayName": "Inactive Bar Ink",
+        "canonical": "#131c24",
+        "cssVar": "--color-bar-off-ink",
+        "dark": "#e6ecef",
+        "tonalRamp": [
+          "#080c0e",
+          "#20262b",
+          "#3c434a",
+          "#59636b",
+          "#79848d",
+          "#9ea6ae",
+          "#c3cad0",
+          "#eaeff4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#131c24",
+        "cssVar": "--color-ink",
+        "dark": "#e6ecef",
+        "tonalRamp": [
+          "#080c0e",
+          "#20262b",
+          "#3c434a",
+          "#59636b",
+          "#79848d",
+          "#9ea6ae",
+          "#c3cad0",
+          "#eaeff4"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#33414d",
+        "cssVar": "--color-ink-2",
+        "dark": "#c7d0d6",
+        "tonalRamp": [
+          "#070c10",
+          "#1f262c",
+          "#39434c",
+          "#56636f",
+          "#768491",
+          "#9ba7b1",
+          "#c1cbd3",
+          "#e9eff6"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#535f69",
+        "cssVar": "--color-muted",
+        "dark": "#a2afb8",
+        "tonalRamp": [
+          "#080c0f",
+          "#20262b",
+          "#3b434a",
+          "#58636c",
+          "#78848e",
+          "#9da6af",
+          "#c2cad1",
+          "#eaeff4"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d3cdb9",
+        "cssVar": "--color-rule",
+        "dark": "#2a333a",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251c",
+          "#464236",
+          "#666151",
+          "#878271",
+          "#a9a597",
+          "#ccc9be",
+          "#f1eee6"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "#8f8a78",
+        "cssVar": "--color-rule-strong",
+        "dark": "#5f6b74",
+        "tonalRamp": [
+          "#0d0b06",
+          "#27251d",
+          "#454236",
+          "#666152",
+          "#878272",
+          "#a9a597",
+          "#ccc9be",
+          "#f1eee7"
+        ]
+      },
+      "block": {
+        "role": "neutral",
+        "displayName": "Block",
+        "canonical": "#8f8a78",
+        "cssVar": "--color-block",
+        "dark": "#5f6b74",
+        "tonalRamp": [
+          "#0d0b06",
+          "#27251d",
+          "#454236",
+          "#666152",
+          "#878272",
+          "#a9a597",
+          "#ccc9be",
+          "#f1eee7"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Track",
+        "canonical": "#ddd6c3",
+        "cssVar": "--color-track",
+        "dark": "#27313a",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464236",
+          "#666152",
+          "#888272",
+          "#aaa597",
+          "#cdc9be",
+          "#f1eee7"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Logo Cyan, deepened",
+        "canonical": "#0a6b80",
+        "cssVar": "--color-accent",
+        "dark": "#4fd0e4",
+        "tonalRamp": [
+          "#000e15",
+          "#002a35",
+          "#0b4a58",
+          "#1e6c7f",
+          "#458ea2",
+          "#77afc0",
+          "#a6d1df",
+          "#d6f5fe"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Cyan Hover",
+        "canonical": "#08586a",
+        "cssVar": "--color-accent-strong",
+        "dark": "#84e0ee",
+        "tonalRamp": [
+          "#000e14",
+          "#062a33",
+          "#194956",
+          "#2d6a7b",
+          "#508c9e",
+          "#7eaebc",
+          "#abd0dc",
+          "#daf4fc"
+        ]
+      },
+      "accent-press": {
+        "role": "primary",
+        "displayName": "Cyan Pressed",
+        "canonical": "#064654",
+        "cssVar": "--color-accent-press",
+        "dark": "#b0ecf5",
+        "tonalRamp": [
+          "#010e12",
+          "#0e2931",
+          "#224852",
+          "#386977",
+          "#5a8b99",
+          "#85adb8",
+          "#b0cfd9",
+          "#ddf3fa"
+        ]
+      },
+      "accent-hi": {
+        "role": "primary",
+        "displayName": "Cyan Bevel Light",
+        "canonical": "#3d97aa",
+        "cssVar": "--color-accent-hi",
+        "dark": "#a6eaf4",
+        "tonalRamp": [
+          "#000f14",
+          "#002b34",
+          "#024b57",
+          "#146d7d",
+          "#3f8fa0",
+          "#73b0be",
+          "#a4d2dd",
+          "#d5f5fd"
+        ]
+      },
+      "accent-lo": {
+        "role": "primary",
+        "displayName": "Cyan Bevel Shade",
+        "canonical": "#053d49",
+        "cssVar": "--color-accent-lo",
+        "dark": "#1f7f8f",
+        "tonalRamp": [
+          "#020d11",
+          "#11292f",
+          "#264851",
+          "#3d6974",
+          "#5e8a97",
+          "#88acb6",
+          "#b3cfd7",
+          "#def3f8"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "On Cyan",
+        "canonical": "#f5fbfc",
+        "cssVar": "--color-accent-ink",
+        "dark": "#04232a",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232626",
+          "#3f4343",
+          "#5e6263",
+          "#7e8384",
+          "#a2a6a7",
+          "#c6caca",
+          "#ecefef"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Accent Soft",
+        "canonical": "#dcefef",
+        "cssVar": "--color-accent-soft",
+        "dark": "#12303a",
+        "tonalRamp": [
+          "#070c0c",
+          "#1f2727",
+          "#394545",
+          "#566565",
+          "#768686",
+          "#9ba8a8",
+          "#c1cccc",
+          "#e9f0f0"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Ring",
+        "canonical": "#0a6b80",
+        "cssVar": "--color-focus",
+        "dark": "#6cd8ea",
+        "tonalRamp": [
+          "#000e15",
+          "#002a35",
+          "#0b4a58",
+          "#1e6c7f",
+          "#458ea2",
+          "#77afc0",
+          "#a6d1df",
+          "#d6f5fe"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Brick",
+        "canonical": "#a3341f",
+        "cssVar": "--color-error",
+        "dark": "#ff9b85",
+        "tonalRamp": [
+          "#1e0000",
+          "#460f05",
+          "#712516",
+          "#a03c29",
+          "#c75f4a",
+          "#e28a77",
+          "#fcb5a6",
+          "#ffe1d5"
+        ]
+      },
+      "error-bg": {
+        "role": "status",
+        "displayName": "Brick Tint",
+        "canonical": "#fbeeea",
+        "cssVar": "--color-error-bg",
+        "dark": "#2d1a16",
+        "tonalRamp": [
+          "#0e0a09",
+          "#292422",
+          "#48403e",
+          "#695f5c",
+          "#8a807c",
+          "#aca3a0",
+          "#cec7c5",
+          "#f2edeb"
+        ]
+      },
+      "error-line": {
+        "role": "status",
+        "displayName": "Brick Line",
+        "canonical": "#b8573f",
+        "cssVar": "--color-error-line",
+        "dark": "#7a3b2d",
+        "tonalRamp": [
+          "#1c0200",
+          "#421408",
+          "#6c2b1b",
+          "#99432e",
+          "#bf654f",
+          "#db8f7b",
+          "#f6b8a8",
+          "#ffe3d7"
+        ]
+      },
+      "warn": {
+        "role": "status",
+        "displayName": "Amber",
+        "canonical": "#5a3b00",
+        "cssVar": "--color-warn",
+        "dark": "#ffe2a8",
+        "tonalRamp": [
+          "#130900",
+          "#322208",
+          "#543d1b",
+          "#795b2e",
+          "#9c7c4f",
+          "#bba07c",
+          "#dbc6a9",
+          "#fbecd7"
+        ]
+      },
+      "warn-bg": {
+        "role": "status",
+        "displayName": "Amber Tint",
+        "canonical": "#fdf3df",
+        "cssVar": "--color-warn-bg",
+        "dark": "#2e2310",
+        "tonalRamp": [
+          "#0d0b06",
+          "#29251c",
+          "#474135",
+          "#686051",
+          "#8a8171",
+          "#aba496",
+          "#cec9be",
+          "#f2eee6"
+        ]
+      },
+      "warn-line": {
+        "role": "status",
+        "displayName": "Amber Line",
+        "canonical": "#b78a2c",
+        "cssVar": "--color-warn-line",
+        "dark": "#8a6a2c",
+        "tonalRamp": [
+          "#150800",
+          "#352000",
+          "#593c00",
+          "#805900",
+          "#a37b27",
+          "#c1a062",
+          "#e0c596",
+          "#ffeccb"
+        ]
+      },
+      "px-k": {
+        "role": "pixel",
+        "displayName": "Pixel Black",
+        "canonical": "#0b1014",
+        "cssVar": "--color-px-k",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222528",
+          "#3e4346",
+          "#5c6267",
+          "#7d8388",
+          "#a1a6aa",
+          "#c6cacd",
+          "#eceff1"
+        ]
+      },
+      "px-w": {
+        "role": "pixel",
+        "displayName": "Pixel White",
+        "canonical": "#e6ecef",
+        "cssVar": "--color-px-w",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#3f4344",
+          "#5d6264",
+          "#7e8386",
+          "#a2a6a8",
+          "#c6cacb",
+          "#eceff0"
+        ]
+      },
+      "px-g": {
+        "role": "pixel",
+        "displayName": "Pixel Grey",
+        "canonical": "#9fb0bb",
+        "cssVar": "--color-px-g",
+        "tonalRamp": [
+          "#070c0f",
+          "#1f262b",
+          "#39444b",
+          "#55646d",
+          "#76858e",
+          "#9ba7af",
+          "#c1cbd1",
+          "#e9f0f4"
+        ]
+      },
+      "px-c": {
+        "role": "pixel",
+        "displayName": "Pixel Cyan",
+        "canonical": "#22c3dd",
+        "cssVar": "--color-px-c",
+        "tonalRamp": [
+          "#001017",
+          "#002d39",
+          "#004e5f",
+          "#007187",
+          "#0094aa",
+          "#55b5c7",
+          "#91d6e5",
+          "#c9f8ff"
+        ]
+      },
+      "human": {
+        "role": "verdict",
+        "displayName": "Human Green",
+        "canonical": "#1f6b4a",
+        "cssVar": "--human",
+        "dark": "#8fd9b5",
+        "tonalRamp": [
+          "#001006",
+          "#072d1c",
+          "#1a4d36",
+          "#2f7051",
+          "#529272",
+          "#7fb397",
+          "#acd4be",
+          "#daf7e6"
+        ]
+      },
+      "human-bg": {
+        "role": "verdict",
+        "displayName": "Human Green Tint",
+        "canonical": "#e6f3ec",
+        "cssVar": "--human-bg",
+        "dark": "#13261d",
+        "tonalRamp": [
+          "#090c0a",
+          "#212724",
+          "#3c4440",
+          "#5a645f",
+          "#7b8580",
+          "#9fa8a3",
+          "#c4cbc7",
+          "#ebf0ed"
+        ]
+      },
+      "human-line": {
+        "role": "verdict",
+        "displayName": "Human Green Line",
+        "canonical": "#8cc5a8",
+        "cssVar": "--human-line",
+        "dark": "#2f6a4f",
+        "tonalRamp": [
+          "#010f08",
+          "#102b1f",
+          "#254b39",
+          "#3c6d56",
+          "#5d8f76",
+          "#87b09b",
+          "#b2d2c1",
+          "#def5e9"
+        ]
+      },
+      "human-band": {
+        "role": "verdict",
+        "displayName": "Human Green Band",
+        "canonical": "#2f8a62",
+        "cssVar": "--human-band",
+        "dark": "#5cc497",
+        "tonalRamp": [
+          "#001006",
+          "#002e1b",
+          "#0b4f34",
+          "#1e724f",
+          "#46946f",
+          "#77b595",
+          "#a7d6bc",
+          "#d7f8e5"
+        ]
+      },
+      "cant": {
+        "role": "verdict",
+        "displayName": "Undecided Indigo",
+        "canonical": "#33408f",
+        "cssVar": "--cant",
+        "dark": "#b4bdf5",
+        "tonalRamp": [
+          "#050821",
+          "#192149",
+          "#313c75",
+          "#4b5aa4",
+          "#6a7cca",
+          "#90a1e2",
+          "#b8c7fb",
+          "#e2edff"
+        ]
+      },
+      "cant-bg": {
+        "role": "verdict",
+        "displayName": "Undecided Indigo Tint",
+        "canonical": "#ebedf9",
+        "cssVar": "--cant-bg",
+        "dark": "#181d36",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24252a",
+          "#404149",
+          "#5f616a",
+          "#80828b",
+          "#a3a4ad",
+          "#c7c9cf",
+          "#edeef3"
+        ]
+      },
+      "cant-line": {
+        "role": "verdict",
+        "displayName": "Undecided Indigo Line",
+        "canonical": "#9ea7dd",
+        "cssVar": "--cant-line",
+        "dark": "#3f4a8f",
+        "tonalRamp": [
+          "#080a18",
+          "#20233b",
+          "#3a3f61",
+          "#575d8a",
+          "#777fae",
+          "#9ba2ca",
+          "#c1c7e7",
+          "#e9edff"
+        ]
+      },
+      "cant-band": {
+        "role": "verdict",
+        "displayName": "Undecided Indigo Band",
+        "canonical": "#4c5ac2",
+        "cssVar": "--cant-band",
+        "dark": "#8a96ea",
+        "tonalRamp": [
+          "#050626",
+          "#181e51",
+          "#2f3981",
+          "#4856b4",
+          "#6779da",
+          "#8d9ff0",
+          "#b6c5ff",
+          "#e0ecff"
+        ]
+      },
+      "ai": {
+        "role": "verdict",
+        "displayName": "AI Plum",
+        "canonical": "#6c2f7c",
+        "cssVar": "--ai",
+        "dark": "#e3b4ef",
+        "tonalRamp": [
+          "#140319",
+          "#35163d",
+          "#582e64",
+          "#7f478e",
+          "#a268b2",
+          "#c091ce",
+          "#dfbaea",
+          "#ffe4ff"
+        ]
+      },
+      "ai-bg": {
+        "role": "verdict",
+        "displayName": "AI Plum Tint",
+        "canonical": "#f4eaf6",
+        "cssVar": "--ai-bg",
+        "dark": "#2a1830",
+        "tonalRamp": [
+          "#0d0a0d",
+          "#282328",
+          "#464047",
+          "#665e67",
+          "#877f89",
+          "#a9a2ab",
+          "#ccc7ce",
+          "#f1edf2"
+        ]
+      },
+      "ai-line": {
+        "role": "verdict",
+        "displayName": "AI Plum Line",
+        "canonical": "#c9a1d3",
+        "cssVar": "--ai-line",
+        "dark": "#6d3f7c",
+        "tonalRamp": [
+          "#110714",
+          "#2f1d33",
+          "#503757",
+          "#74537c",
+          "#96749f",
+          "#b699be",
+          "#d7c0dd",
+          "#f9e8fd"
+        ]
+      },
+      "ai-band": {
+        "role": "verdict",
+        "displayName": "AI Plum Band",
+        "canonical": "#8f449f",
+        "cssVar": "--ai-band",
+        "dark": "#c98cda",
+        "tonalRamp": [
+          "#16021b",
+          "#37123f",
+          "#5c2967",
+          "#844192",
+          "#a863b7",
+          "#c68cd2",
+          "#e4b7ed",
+          "#ffe2ff"
+        ]
+      },
+      "none": {
+        "role": "verdict",
+        "displayName": "No Verdict Stone",
+        "canonical": "#4a4a44",
+        "cssVar": "--none",
+        "dark": "#cfcdc4",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252522",
+          "#42423e",
+          "#62625c",
+          "#83837d",
+          "#a5a5a0",
+          "#c9c9c5",
+          "#efefec"
+        ]
+      },
+      "none-bg": {
+        "role": "verdict",
+        "displayName": "No Verdict Stone Tint",
+        "canonical": "#efeee9",
+        "cssVar": "--none-bg",
+        "dark": "#22231f",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#43423f",
+          "#62615d",
+          "#83827e",
+          "#a6a5a2",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "none-line": {
+        "role": "verdict",
+        "displayName": "No Verdict Stone Line",
+        "canonical": "#a9a79d",
+        "cssVar": "--none-line",
+        "dark": "#55554d",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#43423c",
+          "#636159",
+          "#84827a",
+          "#a7a59e",
+          "#cac9c3",
+          "#efeeea"
+        ]
+      },
+      "none-band": {
+        "role": "verdict",
+        "displayName": "No Verdict Stone Band",
+        "canonical": "#77776e",
+        "cssVar": "--none-band",
+        "dark": "#a3a197",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252521",
+          "#42423c",
+          "#62625a",
+          "#83837b",
+          "#a5a59e",
+          "#c9c9c4",
+          "#efefeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wallpaper": {
+        "displayName": "Wallpaper",
+        "purpose": "The wordmark printed large on the desk, decorative only."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles on the desk."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The P(AI) value in the dial."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The verdict name, in verdict ink."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Window headings that differ from the bar name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, including every result word."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Quoted sentences in the sentence list."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small bold labels: sentence index, effect, facts, legend, task buttons."
+      },
+      "bar-label": {
+        "displayName": "Bar label",
+        "purpose": "Plain window names in title bars and the Details bar, body face."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code and the revision template only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bevel",
+        "value": "inset 2px 2px 0 #fffdf6, inset -2px -2px 0 #bfb8a0",
+        "purpose": "Raised surfaces: windows, quiet buttons, task buttons, the fold button."
+      },
+      {
+        "name": "bevel-pressed",
+        "value": "inset 2px 2px 0 #bfb8a0, inset -2px -2px 0 #fffdf6",
+        "purpose": "The current task button, the tray, any button while pressed."
+      },
+      {
+        "name": "bevel-field",
+        "value": "inset 2px 2px 0 #bfb8a0",
+        "purpose": "Sunken wells: text areas and selects."
+      },
+      {
+        "name": "bevel-primary",
+        "value": "inset 2px 2px 0 #3d97aa, inset -2px -2px 0 #053d49",
+        "purpose": "The primary button; swapped when pressed."
+      },
+      {
+        "name": "taskbar-edge",
+        "value": "inset 0 2px 0 #fffdf6",
+        "purpose": "The taskbar's light top edge under its 2px hard border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button colour changes."
+      },
+      {
+        "name": "dur-micro",
+        "value": "120ms",
+        "purpose": "Button background and colour transitions."
+      },
+      {
+        "name": "win-pop",
+        "value": "0.2s steps(4), clip-path inset(30%) to inset(0) with opacity 0 to 1",
+        "purpose": "Windows popping in when a view opens; stepped, not eased."
+      },
+      {
+        "name": "spin",
+        "value": "0.9s linear infinite",
+        "purpose": "The working spinner."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none",
+        "purpose": "All motion stops under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width 30rem"
+      },
+      {
+        "name": "tray",
+        "value": "max-width 40rem"
+      },
+      {
+        "name": "facts",
+        "value": "min-width 40rem"
+      },
+      {
+        "name": "preview",
+        "value": "min-width 44rem"
+      },
+      {
+        "name": "two-column",
+        "value": "min-width 64rem"
+      }
+    ],
+    "darkScheme": {
+      "block": "#5f6b74",
+      "note": "Under prefers-color-scheme: dark the desk tokens stay the same; window, accent, status and verdict tokens take the dark values in colorMeta.",
+      "bevel-hi": "#2b353e",
+      "bevel-lo": "#05080b"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action on a screen: Check text, Use these settings.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Check text</button>",
+      "css": ":root{--color-card:#f4f1e6;--color-field:#fffdf6;--color-paper:#ebe6d6;--color-paper-2:#e2dccb;--color-bevel-hi:#fffdf6;--color-bevel-lo:#bfb8a0;--color-hard:#05080b;--color-bar:#0a6b80;--color-bar-ink:#f5fbfc;--color-bar-off:#d6d0bd;--color-bar-off-ink:#131c24;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#535f69;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-hi:#3d97aa;--color-accent-lo:#053d49;--color-accent-ink:#f5fbfc;--color-focus:#0a6b80;--color-track:#ddd6c3;--color-rule:#d3cdb9;--color-block:#8f8a78;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--bevel:inset 2px 2px 0 #fffdf6,inset -2px -2px 0 #bfb8a0;--bevel-pressed:inset 2px 2px 0 #bfb8a0,inset -2px -2px 0 #fffdf6;--bevel-field:inset 2px 2px 0 #bfb8a0;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}.ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.125rem;border:2px solid var(--color-hard);border-radius:0;font-family:var(--font-body);font-weight:600;font-size:1rem;cursor:pointer;transition:background-color 120ms cubic-bezier(0.16,1,0.3,1);} .ds-btn-primary{background:var(--color-accent);color:var(--color-accent-ink);box-shadow:inset 2px 2px 0 var(--color-accent-hi),inset -2px -2px 0 var(--color-accent-lo);} .ds-btn-primary:hover{background:var(--color-accent-strong);} .ds-btn-primary:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;} .ds-btn-primary:active{background:var(--color-accent-press);box-shadow:inset 2px 2px 0 var(--color-accent-lo),inset -2px -2px 0 var(--color-accent-hi);transform:translate(1px,1px);}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Every other action, bevelled window cream so it stays visible on the desk.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Check another text</button>",
+      "css": ":root{--color-card:#f4f1e6;--color-field:#fffdf6;--color-paper:#ebe6d6;--color-paper-2:#e2dccb;--color-bevel-hi:#fffdf6;--color-bevel-lo:#bfb8a0;--color-hard:#05080b;--color-bar:#0a6b80;--color-bar-ink:#f5fbfc;--color-bar-off:#d6d0bd;--color-bar-off-ink:#131c24;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#535f69;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-hi:#3d97aa;--color-accent-lo:#053d49;--color-accent-ink:#f5fbfc;--color-focus:#0a6b80;--color-track:#ddd6c3;--color-rule:#d3cdb9;--color-block:#8f8a78;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--bevel:inset 2px 2px 0 #fffdf6,inset -2px -2px 0 #bfb8a0;--bevel-pressed:inset 2px 2px 0 #bfb8a0,inset -2px -2px 0 #fffdf6;--bevel-field:inset 2px 2px 0 #bfb8a0;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}.ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.125rem;border:2px solid var(--color-hard);border-radius:0;font-family:var(--font-body);font-weight:600;font-size:1rem;cursor:pointer;} .ds-btn-quiet{background:var(--color-card);color:var(--color-ink);box-shadow:var(--bevel);} .ds-btn-quiet:hover{background:var(--color-paper);} .ds-btn-quiet:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;} .ds-btn-quiet:active{background:var(--color-paper-2);box-shadow:var(--bevel-pressed);transform:translate(1px,1px);}"
+    },
+    {
+      "name": "Window",
+      "kind": "card",
+      "refersTo": "window",
+      "description": "A cream bevelled card with a plain window name in its title bar and a fold button; a heading that repeats the name is visually hidden.",
+      "html": "<section class=\"ds-win\"><div class=\"ds-win-bar\"><span class=\"ds-win-name\" aria-hidden=\"true\">Why</span><button class=\"ds-win-fold\" aria-label=\"Fold Why\" aria-expanded=\"true\"></button></div><h2 class=\"ds-vh\">Why</h2><p class=\"ds-win-body\">The whole interval (0.23 to 0.41) is below the threshold 0.50.</p></section>",
+      "css": ":root{--color-card:#f4f1e6;--color-field:#fffdf6;--color-paper:#ebe6d6;--color-paper-2:#e2dccb;--color-bevel-hi:#fffdf6;--color-bevel-lo:#bfb8a0;--color-hard:#05080b;--color-bar:#0a6b80;--color-bar-ink:#f5fbfc;--color-bar-off:#d6d0bd;--color-bar-off-ink:#131c24;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#535f69;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-hi:#3d97aa;--color-accent-lo:#053d49;--color-accent-ink:#f5fbfc;--color-focus:#0a6b80;--color-track:#ddd6c3;--color-rule:#d3cdb9;--color-block:#8f8a78;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--bevel:inset 2px 2px 0 #fffdf6,inset -2px -2px 0 #bfb8a0;--bevel-pressed:inset 2px 2px 0 #bfb8a0,inset -2px -2px 0 #fffdf6;--bevel-field:inset 2px 2px 0 #bfb8a0;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}.ds-win{background:var(--color-card);color:var(--color-ink);border:2px solid var(--color-hard);box-shadow:var(--bevel);padding:0 1.5rem 1.5rem;font-family:var(--font-body);} .ds-win-bar{display:flex;align-items:center;gap:0.5rem;min-height:30px;margin:0 -1.5rem 1.5rem;padding:2px 4px 2px 0.75rem;background:var(--color-bar-off);color:var(--color-bar-off-ink);border-bottom:2px solid var(--color-hard);font:700 0.875rem/1.2 var(--font-body);} .ds-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;} .ds-win-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .ds-win-fold{display:grid;place-items:center;width:24px;height:24px;padding:0;background:var(--color-card);border:2px solid var(--color-hard);box-shadow:var(--bevel);color:var(--color-ink);cursor:pointer;} .ds-win-fold::before{content:'';width:10px;height:2px;margin-top:0.5rem;background:currentColor;} .ds-win-fold:hover{background:var(--color-paper);} .ds-win-fold:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;} .ds-win-fold:active{box-shadow:var(--bevel-pressed);} .ds-win-title{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.3;} .ds-win-body{margin:0;line-height:1.6;}"
+    },
+    {
+      "name": "Result Window",
+      "kind": "custom",
+      "refersTo": "window-bar-active",
+      "description": "The fixed, active result window: cyan title bar, verdict head on its tint, no fold button.",
+      "html": "<section class=\"ds-res\"><div class=\"ds-res-bar\">Result</div><div class=\"ds-res-head\"><svg class=\"ds-res-icon\" viewBox=\"0 0 12 12\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"5\" y=\"0\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"1\" width=\"12\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"2\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"2\"/><rect x=\"0\" y=\"4\" width=\"3\" height=\"2\"/><rect x=\"9\" y=\"4\" width=\"3\" height=\"2\"/><rect x=\"5\" y=\"6\" width=\"2\" height=\"4\"/><rect x=\"3\" y=\"10\" width=\"6\" height=\"1\"/></svg><div><h2 class=\"ds-res-verdict\">Can't tell reliably</h2><p class=\"ds-res-summary\">The evidence does not support a label either way, so Detechum gives none.</p></div></div></section>",
+      "css": ":root{--color-card:#f4f1e6;--color-field:#fffdf6;--color-paper:#ebe6d6;--color-paper-2:#e2dccb;--color-bevel-hi:#fffdf6;--color-bevel-lo:#bfb8a0;--color-hard:#05080b;--color-bar:#0a6b80;--color-bar-ink:#f5fbfc;--color-bar-off:#d6d0bd;--color-bar-off-ink:#131c24;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#535f69;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-hi:#3d97aa;--color-accent-lo:#053d49;--color-accent-ink:#f5fbfc;--color-focus:#0a6b80;--color-track:#ddd6c3;--color-rule:#d3cdb9;--color-block:#8f8a78;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--bevel:inset 2px 2px 0 #fffdf6,inset -2px -2px 0 #bfb8a0;--bevel-pressed:inset 2px 2px 0 #bfb8a0,inset -2px -2px 0 #fffdf6;--bevel-field:inset 2px 2px 0 #bfb8a0;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}.ds-res{background:var(--color-card);color:var(--color-ink);border:2px solid var(--color-hard);box-shadow:var(--bevel);padding:0 1.5rem 1.5rem;font-family:var(--font-body);} .ds-res-bar{min-height:30px;margin:0 -1.5rem;padding:2px 4px 2px 0.75rem;display:flex;align-items:center;background:var(--color-bar);color:var(--color-bar-ink);border-bottom:2px solid var(--color-hard);font:700 0.875rem/1.2 var(--font-body);} .ds-res-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0.75rem;margin:0 -1.5rem;padding:1.5rem;background:var(--cant-bg);border-bottom:2px solid var(--cant-line);} .ds-res-icon{width:2.25rem;height:2.25rem;color:var(--cant);} .ds-res-verdict{margin:0;font-size:1.375rem;font-weight:700;line-height:1.2;color:var(--cant);} .ds-res-summary{margin:0.5rem 0 0;line-height:1.6;}"
+    },
+    {
+      "name": "Details Window",
+      "kind": "card",
+      "refersTo": "details-bar",
+      "description": "Details as a window: the summary is the title bar, with a chevron and a hard rule under it when open.",
+      "html": "<details class=\"ds-det\" open><summary>Details</summary><p>Calibration: student essays, 2,539 texts.</p></details>",
+      "css": ":root{--color-card:#f4f1e6;--color-field:#fffdf6;--color-paper:#ebe6d6;--color-paper-2:#e2dccb;--color-bevel-hi:#fffdf6;--color-bevel-lo:#bfb8a0;--color-hard:#05080b;--color-bar:#0a6b80;--color-bar-ink:#f5fbfc;--color-bar-off:#d6d0bd;--color-bar-off-ink:#131c24;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#535f69;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-hi:#3d97aa;--color-accent-lo:#053d49;--color-accent-ink:#f5fbfc;--color-focus:#0a6b80;--color-track:#ddd6c3;--color-rule:#d3cdb9;--color-block:#8f8a78;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--bevel:inset 2px 2px 0 #fffdf6,inset -2px -2px 0 #bfb8a0;--bevel-pressed:inset 2px 2px 0 #bfb8a0,inset -2px -2px 0 #fffdf6;--bevel-field:inset 2px 2px 0 #bfb8a0;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}.ds-det{background:var(--color-card);color:var(--color-ink);border:2px solid var(--color-hard);box-shadow:var(--bevel);padding:0 1.5rem 1.5rem;font-family:var(--font-body);} .ds-det:not([open]){padding-bottom:0;} .ds-det>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:36px;margin:0 -1.5rem;padding:2px 0.75rem;background:var(--color-bar-off);color:var(--color-bar-off-ink);font:700 0.875rem/1.2 var(--font-body);} .ds-det>summary::-webkit-details-marker{display:none;} .ds-det>summary::after{content:'';width:0.5rem;height:0.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);} .ds-det[open]>summary::after{transform:rotate(-135deg) translateY(-2px);} .ds-det>summary:hover{background:var(--color-paper-2);} .ds-det>summary:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;} .ds-det[open]>summary{border-bottom:2px solid var(--color-hard);} .ds-det p{margin:1.5rem 0 0;line-height:1.6;}"
+    },
+    {
+      "name": "Taskbar",
+      "kind": "nav",
+      "refersTo": "taskbar",
+      "description": "The bottom navigation: start button with the pixel mark (mark alone on phones), task buttons with the current one pressed in, and the Local only tray.",
+      "html": "<nav class=\"ds-tb\" aria-label=\"Main\"><a class=\"ds-tb-btn ds-tb-start\" href=\"#\">Detechum</a><a class=\"ds-tb-btn\" href=\"#\" aria-current=\"page\">Check a text</a><a class=\"ds-tb-btn\" href=\"#\">Revision</a><a class=\"ds-tb-btn\" href=\"#\">Settings</a><span class=\"ds-tb-tray\">Local only</span></nav>",
+      "css": ":root{--color-card:#f4f1e6;--color-field:#fffdf6;--color-paper:#ebe6d6;--color-paper-2:#e2dccb;--color-bevel-hi:#fffdf6;--color-bevel-lo:#bfb8a0;--color-hard:#05080b;--color-bar:#0a6b80;--color-bar-ink:#f5fbfc;--color-bar-off:#d6d0bd;--color-bar-off-ink:#131c24;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#535f69;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-hi:#3d97aa;--color-accent-lo:#053d49;--color-accent-ink:#f5fbfc;--color-focus:#0a6b80;--color-track:#ddd6c3;--color-rule:#d3cdb9;--color-block:#8f8a78;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--bevel:inset 2px 2px 0 #fffdf6,inset -2px -2px 0 #bfb8a0;--bevel-pressed:inset 2px 2px 0 #bfb8a0,inset -2px -2px 0 #fffdf6;--bevel-field:inset 2px 2px 0 #bfb8a0;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}.ds-tb{display:flex;align-items:center;gap:0.375rem;height:3.25rem;padding:0 0.75rem;background:var(--color-card);border-top:2px solid var(--color-hard);box-shadow:inset 0 2px 0 var(--color-bevel-hi);font-family:var(--font-body);} .ds-tb-btn,.ds-tb-tray{display:inline-flex;align-items:center;min-height:38px;padding:0 0.75rem;border:2px solid var(--color-hard);background:var(--color-card);color:var(--color-ink);box-shadow:var(--bevel);text-decoration:none;font-size:0.875rem;font-weight:500;white-space:nowrap;} .ds-tb-start{font-weight:700;font-size:1rem;margin-right:0.375rem;} .ds-tb-btn:hover{background:var(--color-paper);} .ds-tb-btn:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;} .ds-tb-btn:active{box-shadow:var(--bevel-pressed);transform:translate(1px,1px);} .ds-tb-btn[aria-current=page]{background:var(--color-paper-2);box-shadow:var(--bevel-pressed);font-weight:700;} .ds-tb-tray{margin-left:auto;background:var(--color-field);color:var(--color-muted);box-shadow:var(--bevel-pressed);font-weight:600;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "The text area: a sunken Field Cream well with a hard border.",
+      "html": "<textarea class=\"ds-field\" rows=\"4\" placeholder=\"Paste your text here\"></textarea>",
+      "css": ":root{--color-card:#f4f1e6;--color-field:#fffdf6;--color-paper:#ebe6d6;--color-paper-2:#e2dccb;--color-bevel-hi:#fffdf6;--color-bevel-lo:#bfb8a0;--color-hard:#05080b;--color-bar:#0a6b80;--color-bar-ink:#f5fbfc;--color-bar-off:#d6d0bd;--color-bar-off-ink:#131c24;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#535f69;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-hi:#3d97aa;--color-accent-lo:#053d49;--color-accent-ink:#f5fbfc;--color-focus:#0a6b80;--color-track:#ddd6c3;--color-rule:#d3cdb9;--color-block:#8f8a78;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--bevel:inset 2px 2px 0 #fffdf6,inset -2px -2px 0 #bfb8a0;--bevel-pressed:inset 2px 2px 0 #bfb8a0,inset -2px -2px 0 #fffdf6;--bevel-field:inset 2px 2px 0 #bfb8a0;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}.ds-field{width:100%;box-sizing:border-box;min-height:8rem;padding:1rem;color:var(--color-ink);background:var(--color-field);border:2px solid var(--color-hard);border-radius:0;box-shadow:var(--bevel-field);font-family:var(--font-body);font-size:1rem;line-height:1.65;resize:vertical;} .ds-field::placeholder{color:var(--color-muted);} .ds-field:hover{border-color:var(--color-hard);} .ds-field:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px;}"
+    },
+    {
+      "name": "Sentence Blocks",
+      "kind": "custom",
+      "refersTo": "sentence-blocks",
+      "description": "A light 20-block bar in a 1px Rule frame, filled in Block in proportion to the strongest sentence.",
+      "html": "<div class=\"ds-blocks\" aria-hidden=\"true\"><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>",
+      "css": ":root{--color-card:#f4f1e6;--color-field:#fffdf6;--color-paper:#ebe6d6;--color-paper-2:#e2dccb;--color-bevel-hi:#fffdf6;--color-bevel-lo:#bfb8a0;--color-hard:#05080b;--color-bar:#0a6b80;--color-bar-ink:#f5fbfc;--color-bar-off:#d6d0bd;--color-bar-off-ink:#131c24;--color-ink:#131c24;--color-ink-2:#33414d;--color-muted:#535f69;--color-accent:#0a6b80;--color-accent-strong:#08586a;--color-accent-press:#064654;--color-accent-hi:#3d97aa;--color-accent-lo:#053d49;--color-accent-ink:#f5fbfc;--color-focus:#0a6b80;--color-track:#ddd6c3;--color-rule:#d3cdb9;--color-block:#8f8a78;--cant:#33408f;--cant-bg:#ebedf9;--cant-line:#9ea7dd;--cant-band:#4c5ac2;--bevel:inset 2px 2px 0 #fffdf6,inset -2px -2px 0 #bfb8a0;--bevel-pressed:inset 2px 2px 0 #bfb8a0,inset -2px -2px 0 #fffdf6;--bevel-field:inset 2px 2px 0 #bfb8a0;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}.ds-blocks{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;padding:2px;border:1px solid var(--color-rule);background:var(--color-field);} .ds-blocks span{height:6px;} .ds-blocks span.on{background:var(--color-block);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Night desk",
+    "overview": "Detechum runs as a small desktop on the writer's own computer. The logo's near black tile becomes the desk, dithered in a 6px checker; the logo's cyan lights the title bar of the window that matters; cream windows with bevelled 2px edges hold the work; a taskbar fixed to the bottom of the screen is the main navigation, with the pixel mark and wordmark as its start button and a \"Local only\" tray at its right end. The retro shell is a frame that says \"this is a program on your machine, nothing is sent anywhere\", and it stops at the window edge.\n\nInside each window the content stays calm. Every word of a result is set in the plain system sans at full reading size; the P(AI) dial carries its value and its 90% interval together, with the threshold drawn plainly; the four verdict colours are distinct, quiet hues and none of them is an alarm red. A worried writer should read the verdict and its reasons first and only then notice the desk around them. The shell supplies chrome (title bars, bevels, the taskbar, pixel icons, the stepped window pop, the block bars) and never supplies a tone of voice; even the window names in the title bars are plain words in the body face.\n\nThe system follows the operating system's colour scheme. The desk stays night in both schemes. In the dark scheme the windows turn charcoal (#151b20), the active title bar turns to the bright logo cyan (#4fd0e4) with dark ink, and the verdict hues lift to pastel tints; those values live in the sidecar.",
+    "keyCharacteristics": [
+      "A dithered near black desk with cream windows on it, square corners everywhere.",
+      "2px hard borders (#05080b) plus a 2px inset bevel on every raised surface; pressed states swap the bevel.",
+      "Window title bars carry plain window names (Your text, Result, Why) in the body face; only the active window's bar is cyan.",
+      "A bottom taskbar is the navigation; the current task button looks pressed in.",
+      "Pixel-art icons drawn from grids (the 14 by 14 mark, 12 by 12 verdict icons), rendered with crisp edges.",
+      "Calm content: system sans, the P(AI) dial with its interval inside, four verdict colours, light 20-block sentence bars."
+    ],
+    "rules": [
+      {
+        "name": "The No Alarm Red Rule",
+        "body": "No verdict is ever red, orange or any colour that reads as danger; \"Likely AI\" is plum. Brick belongs to form errors only, never to a result.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour Is Never Alone Rule",
+        "body": "Every verdict carries its pixel icon and its full name in text, and every verdict swatch in a list is a bordered square; \"No verdict\" is told apart by dashed borders and outlines as well as by stone grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Lit Bar Rule",
+        "body": "Only the window that holds the current task (the editor on Check, the result window on Result) gets the cyan title bar; every other bar is inactive cream grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Chrome Only Rule",
+        "body": "The shell never changes the content's type. Title bars name windows in plain words in the body face; monospace appears in code and the template only; the verdict, its summary, the caveat, reasons and quoted sentences stay in the body face at full size. No pixel font is used for text.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Name Rule",
+        "body": "A window is named once. When its own heading matches its bar name, the heading is visually hidden and kept for screen readers, so the eye reads the bar and assistive technology reads the heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Every number that can change (P(AI), interval ends, threshold, effect sizes, facts) uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Bevel Not Blur Rule",
+        "body": "Raised means a light top left edge and a dark bottom right edge; pressed means the reverse. Never add a blurred, offset or coloured drop shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Light Measure Rule",
+        "body": "Sentence block bars sit flat inside a 1px Rule frame with no bevel and no hard border; a measure inside a window stays lighter than the chrome around it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Window Rule",
+        "body": "No rounded corners on any window, control, notice or swatch. A radius appears only on the dial and its legend marks.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Unfoldable Result Rule",
+        "body": "The result window and the editor (Your text) are fixed: they get no fold button, so the verdict can never be hidden.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** set every result word (verdict, summary, caveat, reasons, quoted sentences) in the system sans body face at full size; the shell is chrome only.",
+      "**Do** give every raised surface a 2px #05080b border and the inset bevel, and swap the bevel when it is pressed.",
+      "**Do** name each window in plain words in its title bar (700, 0.875rem, body face), and light only the active window's bar in cyan (#0a6b80, #4fd0e4 in dark).",
+      "**Do** visually hide a window's heading when it repeats the bar name, and keep it for screen readers.",
+      "**Do** keep the result window and the editor fixed, with no fold button.",
+      "**Do** keep the 90% interval inside the dial, directly under the P(AI) value.",
+      "**Do** draw verdict icons and the mark from pixel grids with crisp edges, filled in the current text colour.",
+      "**Do** pair every verdict colour with its pixel icon and full verdict name, and mark \"No verdict\" with dashed edges.",
+      "**Do** use tabular figures for every changing number.",
+      "**Do** keep the taskbar at the bottom as the main navigation, with the current page pressed in, and keep bottom scroll padding so nothing hides behind it.",
+      "**Do** respect reduced motion: the window pop and the spinner stop."
+    ],
+    "donts": [
+      "**Don't** use red, orange or any alarm colour for a verdict; brick (#a3341f) is for form errors only.",
+      "**Don't** round the corners of windows, buttons, fields, notices or swatches; radius belongs to the dial and its legend marks only.",
+      "**Don't** add blurred, offset or coloured drop shadows; depth is bevels.",
+      "**Don't** set window names, result text or anything outside code and the template in monospace, and never use a pixel font for text.",
+      "**Don't** bevel or hard border the sentence block bars; they stay a light 1px frame.",
+      "**Don't** add a fold or close control to the result window.",
+      "**Don't** separate the P(AI) value from its interval.",
+      "**Don't** light more than one title bar in cyan at a time.",
+      "**Don't** let colour carry meaning alone.",
+      "**Don't** fetch web fonts or icon packages; use system faces and inline grids."
+    ]
+  }
+}
