@@ -63,11 +63,12 @@ and there is no hosted service.
 <br>
 
 <div align="center">
-<img src="docs/assets/screenshots/score-cant-tell.svg" width="760" alt="Terminal output of detechum score for a 359 word essay: P(AI) 0.62 with a 90% interval of 0.42 to 0.79, verdict Can't tell reliably, the model revision verified by SHA 256, the calibration used, and three reasons, including that 9 of 2,240 human calibration essays of similar length score as high">
+<img src="docs/assets/screenshots/score-cant-tell.svg" width="760" alt="Terminal output of detechum score for a 359 word essay with the recommended eval_v7 file: P(AI) 0.83 with a 90% interval of 0.70 to 0.92, verdict Can't tell reliably, the model revision verified by SHA 256, the calibration used, and three reasons, including that the interval contains the threshold 0.85 and that 9 of 2,240 human calibration essays of similar length score as high">
 </div>
 
-<sub>An essay written by Gemma 4 E4B in the voice of a Chinese learner of English, from the version 5 test.
-P(AI) leans toward AI at 0.62, but the interval includes the 0.50 threshold, so no label is given. The output
+<sub>An essay written by Gemma 4 E4B in the voice of a Chinese learner of English, from the version 5 test,
+checked with the recommended file. P(AI) is high at 0.83, but its interval includes the student essay
+threshold of 0.85, so no label is given. The output
 comes from Detechum's own report code applied to the essay's saved score
 ([how it was made](docs/assets/build_assets.py)); long lines are wrapped. The essay text is not shown.</sub>
 
@@ -178,7 +179,7 @@ test with one planted AI sentence per essay, the top ranked sentence was the pla
 Detechum's results come from preregistered evaluations. Each can fail, and some checks have.
 
 * **Plans are frozen before test.** Metrics, thresholds, verdict rules and pass criteria are written in
-  [docs/evaluation/plan.md](docs/evaluation/plan.md) and fixed by a tag, `eval_plan_v1` to `eval_plan_v6`.
+  [docs/evaluation/plan.md](docs/evaluation/plan.md) and fixed by a tag, `eval_plan_v1` to `eval_plan_v8`.
   Changing a criterion afterwards needs a new tag and a written reason.
 * **Calibration and test are kept apart.** The calib split fits the probability map, the threshold and the
   conformal layer. The test split is scored once, after the tag, and only for reported numbers. Splits are
@@ -200,29 +201,30 @@ Detechum's results come from preregistered evaluations. Each can fail, and some 
 | [v3](results/eval_v3/report.md) | New learners (ICNALE) and a new generator | Learner gate passed, 16 of 2,585. Chinese learners were labelled AI more often (9 of 397), confirmed on test and later traced, on texts already seen, to a leading space in some files. |
 | [v4](results/eval_v4/report.md) | Formatting sensitivity and learner disparities (PELIC) | Layout normalization and a refitted calibration. Learner gate passed, 9 of 3,447. Chinese learners were still labelled AI more often (5 of 691, p = 0.020), and the refit doubled human student essays labelled AI on texts already seen. |
 | [v5](results/eval_v5/report.md) | A student essay detector for release (TECCL) | Ships indentation removal with the version 2 student essay calibration. 0 of 2,539 Chinese learner texts labelled AI, 803 of 833 AI essays caught. Corrected on 8 Dec 2026: the gain comes from a stricter cutoff, not a better separation. |
-| [v7](results/eval_v7/report.md) | Long academic writing of non-native students (BAWE) and two new generators | Ships a student essay calibration refitted on the scores the tool computes now. 0 of 454 texts by non-native students labelled AI (0 of 181 Chinese), 1 of 917 by native students; 887 of 900 AI essays caught, and Phi and Granite no less often than the reference Qwen. |
 | [v6](results/eval_v6/report.md) | Remaining score overlap and learner groups | Of the 30 learner voice AI essays missed on calib, 15 score no higher than the highest learner essay of their length band; the other 15 are lost to the conservative cutoff (in sample). PELIC by first language: 3 of 3,447 labelled AI (texts already seen). One further check is held until its data licence allows publication. |
+| [v7](results/eval_v7/report.md) | Long academic writing of non-native students (BAWE) and two new generators | Ships a student essay calibration refitted on the scores the tool computes now. 0 of 454 texts by non-native students labelled AI (0 of 181 Chinese), 1 of 917 by native students; 887 of 900 AI essays caught, and Phi and Granite no less often than the reference Qwen. |
 | [v8](results/eval_v8/report.md) | The general calibration (without `--kind`) on fresh text: learner questions, Stack Exchange posts, Wikinews | Recommends the eval_v7 file for all texts. 3 of 1,600 human texts labelled AI (2 of 600 by English learners, up to 1.20%), the same verdicts as eval_v4 on every human text; 881 of 881 AI texts caught. |
 
 ### Two results in figures
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/learner-checks-dark.svg">
-  <img src="docs/assets/charts/learner-checks-light.svg" width="880" alt="Dot plot of learner essays labelled Likely AI on three test splits, with 95% intervals. eval_v3, ICNALE: all learners 16 of 2,585, Chinese learners 9 of 397, whose interval crosses the 2% gate. eval_v4, PELIC: all learners 9 of 3,447, Chinese first language 5 of 691. eval_v5, TECCL: 0 of 2,539. Every all learner interval ends below 2%.">
+  <img src="docs/assets/charts/learner-checks-light.svg" width="880" alt="Dot plot of learner texts labelled Likely AI on five test splits, with 95% intervals. eval_v3, ICNALE: all learners 16 of 2,585, Chinese learners 9 of 397, whose interval crosses the 2% gate. eval_v4, PELIC: all learners 9 of 3,447, Chinese first language 5 of 691. eval_v5, TECCL: 0 of 2,539. eval_v7, BAWE: non-native students 0 of 454, Chinese first language 0 of 181. eval_v8, English Language Learners questions: 2 of 600. Every all learner interval ends below 2%.">
 </picture>
 
-<sub>Each run used the detector shipped at the time, on test texts it had not seen. The 2% gate applies to all
-learners of a run; the Chinese rows were separate checks. In version 3 they exposed a gap that the gate alone
-would have hidden.</sub>
+<sub>Each run checked the detector it put forward for release, on test texts it had not seen. Versions 7 and 8
+checked the recommended file: its student essay calibration on BAWE, its general calibration on the English
+Language Learners questions. The 2% gate applies to all learners of a run; the Chinese rows were separate
+checks. In version 3 they exposed a gap that the gate alone would have hidden.</sub>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/ai-essays-v5-dark.svg">
-  <img src="docs/assets/charts/ai-essays-v5-light.svg" width="880" alt="Dot plot of AI essays labelled Likely AI on the version 5 test, shipped detector against the previous one. All essays 803 of 833 against 815. Plain voice 396 of 396 for both. Voice of a Chinese learner 407 of 437 against 419. Qwen 3.5 4B 446 of 448. Gemma 4 E4B 357 of 385 against 368.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/ai-texts-dark.svg">
+  <img src="docs/assets/charts/ai-texts-light.svg" width="880" alt="Dot plot of AI texts labelled Likely AI by the recommended eval_v7 file against the file before it, with 95% intervals. eval_v7, BAWE assignment prompts with --kind student_essay: all essays 887 of 900 against 873, plain voice 446 of 450 against 441, voice of a learner 441 of 450 against 432. eval_v8, Stack Exchange and Wikinews titles without --kind: all texts 881 of 881 against 880, plain voice 440 of 440 for both, second language voice 441 of 441 against 440.">
 </picture>
 
-<sub>All 30 AI essays the shipped detector misses are written in a learner's voice. Its lower rate than the
-previous detector is the cost of a stricter cutoff. These essays come from two small local models and say
-nothing about larger or newer ones.</sub>
+<sub>On essays, the recommended file catches 14 more AI essays than the file before it; 9 of the 13 it misses
+are written in a learner's voice. On other texts it catches all 881. The texts come from three small local
+models and say nothing about larger or commercial ones.</sub>
 
 The numbers do not cover commercial humanizers, light human edits, languages other than English, or kinds of
 text other than those calibrated. The full record of results and limits for the shipped detector is in
