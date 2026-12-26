@@ -1,3 +1,7 @@
+# Every text file is stored and checked out with LF line ends, on Windows too, so a clone holds the bytes that
+# were committed and the tests see the same files on every system.
+* text=auto eol=lf
+
 # Manifests and results are identified by their SHA 256, so git never converts their line ends, whatever
 # core.autocrlf is set to on the machine that clones them.
 eval/manifests_*/** -text
