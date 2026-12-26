@@ -61,7 +61,7 @@ def score_missing(essays: list, out: Path, models: Path, device: str) -> None:
     except ModelVerificationError as exc:
         raise SystemExit(f"{exc}; rerun eval/fetch_models.py")
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("a") as fh:
+    with out.open("a", encoding="utf-8", newline="\n") as fh:  # the same bytes on Windows as elsewhere
         for start in range(0, len(todo), BATCH):
             batch = todo[start:start + BATCH]
             cleaned = [e["clean"] for e in batch]
